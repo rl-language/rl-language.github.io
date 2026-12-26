@@ -1,0 +1,530 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>string &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=efe4656f" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="rng" href="rng.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Standard library</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="algorithms/index.html">algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/index.html">math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="serialization/index.html">serialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui/index.html">User interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="action.html">action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bounded_arg.html">bounded_arg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enum_utils.html">enum_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hidden.html">hidden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learn.html">learn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine_learning.html">machine_learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="none.html">none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="observation.html">observation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="range.html">range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rng.html">rng</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">string</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">String</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#methods-of-string">Methods of String</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions-on-string">Functions on String</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#stringserializable">StringSerializable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#customgettypename">CustomGetTypeName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#formattable">Formattable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#stringparsable">StringParsable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#functions">Functions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Standard library</a></li>
+      <li class="breadcrumb-item active">string</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/stdlib/string.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="string">
+<h1>string<a class="headerlink" href="#string" title="Link to this heading"></a></h1>
+<p>Strings, and how values are written as text and read back.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">let</span> <span class="n">text</span> <span class="o">=</span> <span class="n">to_string</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="n">from_string</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span> <span class="c1"># other is now the same as value</span>
+</pre></div>
+</div>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">string</span>
+</pre></div>
+</div>
+<p>It also imports <a class="reference internal" href="collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="enum_utils.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enum_utils</span></code></span></a>.</p>
+<p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/string.rl">Source</a></p>
+<section class="rl-type rl-cls" id="id1">
+<h2>String<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">String</span>
+</pre></div>
+</div>
+<p>A sequence of characters terminated by a zero byte. A change to the string
+can reallocate its storage and invalidate references to its characters.</p>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="#formattable"><code class="docutils literal notranslate"><span class="pre">Formattable</span></code></a>, <a class="reference internal" href="algorithms/hash.html#hashable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Hashable</span></code></span></a>, <a class="reference internal" href="#stringparsable"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></a>, <a class="reference internal" href="#stringserializable"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></a>.</p>
+<section id="methods-of-string">
+<h3>Methods of String<a class="headerlink" href="#methods-of-string" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">init</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>A string starts empty.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">append</span><span class="p">(</span><span class="nc">Byte</span> <span class="n">b</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends a character.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">get</span><span class="p">(</span><span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kn">ref</span> <span class="nc">Byte</span>
+</pre></div>
+</div>
+<p>Returns a reference to the character at <code class="docutils literal notranslate"><span class="pre">index</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">substring_matches</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">lit</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">pos</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether the characters from <code class="docutils literal notranslate"><span class="pre">pos</span></code> on are those of <code class="docutils literal notranslate"><span class="pre">lit</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">size</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The number of characters, without the null terminator.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">count</span><span class="p">(</span><span class="nc">Byte</span> <span class="n">b</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>How many times a character appears.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">append</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">str</span><span class="p">)</span>
+<span class="kn">fun</span> <span class="n">append</span><span class="p">(</span><a href="#id1"><span class="nc">String</span></a> <span class="n">str</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends another string.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">append_quoted</span><span class="p">(</span><a href="#id1"><span class="nc">String</span></a> <span class="n">str</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends <code class="docutils literal notranslate"><span class="pre">str</span></code> between double quotes, with a backslash before the quotes
+and the backslashes it contains.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">add</span><span class="p">(</span><a href="#id1"><span class="nc">String</span></a> <span class="n">other</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#id1"><span class="nc">String</span></a>
+<span class="kn">fun</span> <span class="n">add</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">other</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">+</span></code>. Returns the two strings one after the other, without changing them.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">equal</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">other</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span> <span class="n">equal</span><span class="p">(</span><a href="#id1"><span class="nc">String</span></a> <span class="n">other</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether the two strings have the same characters.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">not_equal</span><span class="p">(</span><a href="#id1"><span class="nc">String</span></a> <span class="n">other</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span> <span class="n">not_equal</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">other</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether the two strings differ.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">drop_back</span><span class="p">(</span><span class="nc">Int</span> <span class="n">quantity</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Removes the last <code class="docutils literal notranslate"><span class="pre">quantity</span></code> characters.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">back</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kn">ref</span> <span class="nc">Byte</span>
+</pre></div>
+</div>
+<p>Returns a reference to the last character.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">reverse</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Reverses the string in place.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">to_indented_lines</span><span class="p">()</span> <span class="o">-&gt;</span> <a href="#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Returns the string with a new line after each open parenthesis and
+comma, and before each closed parenthesis, indented by how many
+parentheses are open. What is between double quotes does not change.</p>
+</div>
+</section>
+<section id="functions-on-string">
+<h3>Functions on String<a class="headerlink" href="#functions-on-string" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">ext</span> <span class="kn">fun</span> <span class="n">load_file</span><span class="p">(</span><a href="#id1"><span class="nc">String</span></a> <span class="n">file_name</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">out</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads the file at the path <code class="docutils literal notranslate"><span class="pre">file_name</span></code> into <code class="docutils literal notranslate"><span class="pre">out</span></code>, in place of what it had.
+Returns false, without changing <code class="docutils literal notranslate"><span class="pre">out</span></code>, if the file cannot be opened.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">append_to_string</span><span class="p">(</span><a href="#id1"><span class="nc">String</span></a> <span class="n">x</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends the string between quotes, as <code class="docutils literal notranslate"><span class="pre">append_quoted</span></code> does.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">append_formatted</span><span class="p">(</span><a href="#id1"><span class="nc">String</span></a> <span class="n">value</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Strings are inserted in format strings as they are, without quotes.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">drop_trailing_newline</span><span class="p">(</span><a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Removes the last character of <code class="docutils literal notranslate"><span class="pre">output</span></code> if it is a newline. Format strings
+call it once they are built.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">parse_string</span><span class="p">(</span><a href="#id1"><span class="nc">String</span></a> <span class="n">result</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">buffer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads a string between quotes, as <code class="docutils literal notranslate"><span class="pre">append_quoted</span></code> writes it.</p>
+</div>
+</section>
+</section>
+<section class="rl-type rl-trait" id="stringserializable">
+<h2>StringSerializable<a class="headerlink" href="#stringserializable" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">StringSerializable</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">append_to_string</span><span class="p">(</span><span class="nc">T</span> <span class="n">to_add</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A type that chooses how it is written as text. The others are written
+through their fields, as <code class="docutils literal notranslate"><span class="pre">{x:</span> <span class="pre">1,</span> <span class="pre">y:</span> <span class="pre">2}</span></code>.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="bounded_arg.html#bint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BInt</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Bool</span></code>, <a class="reference internal" href="collections/vector.html#boundedvector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BoundedVector</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Byte</span></code>, <a class="reference internal" href="collections/dictionary.html#dict"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Dict</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Float</span></code>, <a class="reference internal" href="hidden.html#id1"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Hidden</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Int</span></code>, <a class="reference internal" href="bounded_arg.html#linearlydistributedint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LinearlyDistributedInt</span></code></span></a>, <a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">String</span></code></a>, <code class="docutils literal notranslate"><span class="pre">StringLiteral</span></code>, <a class="reference internal" href="collections/vector.html#vector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Vector</span></code></span></a>, every <a class="reference internal" href="enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>.</p>
+</section>
+<section class="rl-type rl-trait" id="customgettypename">
+<h2>CustomGetTypeName<a class="headerlink" href="#customgettypename" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">CustomGetTypeName</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">get_type_name</span><span class="p">(</span><span class="nc">T</span> <span class="n">to_add</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">StringLiteral</span>
+</pre></div>
+</div>
+<p>A type that chooses the name that is written before it in an alternative.</p>
+</section>
+<section class="rl-type rl-trait" id="formattable">
+<h2>Formattable<a class="headerlink" href="#formattable" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Formattable</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">append_formatted</span><span class="p">(</span><span class="nc">T</span> <span class="n">value</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Trait that a type can implement to choose the text that format strings
+insert for it. Types that do not implement it are inserted with the text
+of append_to_string, as to_string would write them.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">String</span></code></a>, <code class="docutils literal notranslate"><span class="pre">StringLiteral</span></code>.</p>
+</section>
+<section class="rl-type rl-trait" id="stringparsable">
+<h2>StringParsable<a class="headerlink" href="#stringparsable" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">StringParsable</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">parse_string</span><span class="p">(</span><span class="nc">T</span> <span class="n">result</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">buffer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>A type that chooses how it is read from text. One that implements
+<code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code> must implement it too, to be read back.</p>
+<p><code class="docutils literal notranslate"><span class="pre">parse_string</span></code> reads from the character at <code class="docutils literal notranslate"><span class="pre">index</span></code> on and moves <code class="docutils literal notranslate"><span class="pre">index</span></code>
+after what it read. It returns false if that is not a value of the type.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="bounded_arg.html#bint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BInt</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Bool</span></code>, <a class="reference internal" href="collections/vector.html#boundedvector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BoundedVector</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Byte</span></code>, <a class="reference internal" href="collections/dictionary.html#dict"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Dict</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Float</span></code>, <a class="reference internal" href="hidden.html#id1"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Hidden</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Int</span></code>, <a class="reference internal" href="bounded_arg.html#linearlydistributedint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LinearlyDistributedInt</span></code></span></a>, <a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">String</span></code></a>, <a class="reference internal" href="collections/vector.html#vector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Vector</span></code></span></a>, every <a class="reference internal" href="enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>.</p>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">s</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">literal</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Turns a literal into a String, as in <code class="docutils literal notranslate"><span class="pre">&quot;hey&quot;s</span> <span class="pre">+</span> <span class="pre">&quot;</span> <span class="pre">bye&quot;s</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">append_to_string</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">x</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends the characters, without quotes.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">ext</span> <span class="kn">fun</span> <span class="n">append_to_string</span><span class="p">(</span><span class="nc">Int</span> <span class="n">x</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+<span class="kn">ext</span> <span class="kn">fun</span> <span class="n">append_to_string</span><span class="p">(</span><span class="nc">Byte</span> <span class="n">x</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+<span class="kn">ext</span> <span class="kn">fun</span> <span class="n">append_to_string</span><span class="p">(</span><span class="nc">Float</span> <span class="n">x</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends a number. A Float has as many digits as it takes to read the same
+number back.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">append_to_string</span><span class="p">(</span><span class="nc">Bool</span> <span class="n">x</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends <code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">X</span><span class="o">&gt;</span> <span class="n">append_to_string</span><span class="p">(</span><span class="nc">T</span><span class="p">[</span><span class="nc">X</span><span class="p">]</span> <span class="n">to_add</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">append_to_string</span><span class="p">(</span><a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">to_add</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">dim</span><span class="o">&gt;</span> <span class="n">append_to_string</span><span class="p">(</span><a href="collections/vector.html#boundedvector"><span class="nc">BoundedVector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="n">dim</span><span class="o">&gt;</span> <span class="n">to_add</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends the elements, as <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">3]</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><a href="enum_utils.html#enum"><span class="nc">Enum</span></a> <span class="nc">T</span><span class="o">&gt;</span> <span class="n">append_to_string</span><span class="p">(</span><span class="nc">T</span> <span class="n">to_add</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends the name of the member of an enum.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">to_string</span><span class="p">(</span><span class="nc">T</span> <span class="n">to_stringyfi</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends to <code class="docutils literal notranslate"><span class="pre">output</span></code> what <code class="docutils literal notranslate"><span class="pre">to_string</span></code> returns.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">to_string</span><span class="p">(</span><span class="nc">T</span> <span class="n">to_stringyfi</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Returns any value as text, which <code class="docutils literal notranslate"><span class="pre">from_string</span></code> can read.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">append_formatted</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">value</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">insert_formatted</span><span class="p">(</span><span class="nc">T</span> <span class="n">value</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Inserts <code class="docutils literal notranslate"><span class="pre">value</span></code> in <code class="docutils literal notranslate"><span class="pre">output</span></code> the way a format string does.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">join</span><span class="p">(</span><a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">values</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">separator</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Concatenates the elements of <code class="docutils literal notranslate"><span class="pre">values</span></code>, written as format strings insert
+them, with <code class="docutils literal notranslate"><span class="pre">separator</span></code> between them.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="n">join</span><span class="p">(</span><span class="nc">T</span><span class="p">[</span><span class="nc">N</span><span class="p">]</span> <span class="n">values</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">separator</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Concatenates the elements of an array, as for a Vector.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">is_space</span><span class="p">(</span><span class="nc">Byte</span> <span class="n">b</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether a character is a space, a new line or a tab.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">ext</span> <span class="kn">fun</span> <span class="n">is_alphanumeric</span><span class="p">(</span><span class="nc">Byte</span> <span class="n">b</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether a character is a letter or a digit.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">is_open_paren</span><span class="p">(</span><span class="nc">Byte</span> <span class="n">b</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether a character is one of <code class="docutils literal notranslate"><span class="pre">([{</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">is_close_paren</span><span class="p">(</span><span class="nc">Byte</span> <span class="n">b</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether a character is one of <code class="docutils literal notranslate"><span class="pre">)]}</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">ext</span> <span class="kn">fun</span> <span class="n">parse_string</span><span class="p">(</span><span class="nc">Int</span> <span class="n">result</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">buffer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">ext</span> <span class="kn">fun</span> <span class="n">parse_string</span><span class="p">(</span><span class="nc">Byte</span> <span class="n">result</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">buffer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">ext</span> <span class="kn">fun</span> <span class="n">parse_string</span><span class="p">(</span><span class="nc">Float</span> <span class="n">result</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">buffer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads a number. Fails if an Int or a Byte is out of its range. A Byte goes
+from -128 to 127.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">length</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">literal</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The number of characters of a literal.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">parse_string</span><span class="p">(</span><span class="nc">Bool</span> <span class="n">result</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">buffer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads <code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">X</span><span class="o">&gt;</span> <span class="n">parse_string</span><span class="p">(</span><span class="nc">T</span><span class="p">[</span><span class="nc">X</span><span class="p">]</span> <span class="n">result</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">buffer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads as many elements as the array has, as <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">3]</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">parse_string</span><span class="p">(</span><a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">result</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">buffer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads the elements, as <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">3]</span></code>, in place of those that the vector has.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">x</span><span class="o">&gt;</span> <span class="n">parse_string</span><span class="p">(</span><a href="collections/vector.html#boundedvector"><span class="nc">BoundedVector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="n">x</span><span class="o">&gt;</span> <span class="n">result</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">buffer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads the elements, as <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">3]</span></code>, in place of those that the vector has.
+Fails if they are more than it can hold.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><a href="enum_utils.html#enum"><span class="nc">Enum</span></a> <span class="nc">T</span><span class="o">&gt;</span> <span class="n">parse_string</span><span class="p">(</span><span class="nc">T</span> <span class="n">result</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">buffer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads the name of a member of an enum.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">from_string</span><span class="p">(</span><span class="nc">T</span> <span class="n">result</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">buffer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads <code class="docutils literal notranslate"><span class="pre">result</span></code> from the text that <code class="docutils literal notranslate"><span class="pre">to_string</span></code> writes. Returns false if
+<code class="docutils literal notranslate"><span class="pre">buffer</span></code> does not start with a value of its type.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">from_string</span><span class="p">(</span><span class="nc">T</span> <span class="n">result</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">buffer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>The same, from the character at <code class="docutils literal notranslate"><span class="pre">index</span></code> on. <code class="docutils literal notranslate"><span class="pre">index</span></code> is moved after what is
+read.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rng.html" class="btn btn-neutral float-left" title="rng" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

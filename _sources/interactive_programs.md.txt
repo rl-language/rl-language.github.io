@@ -1,0 +1,416 @@
+## Abstract Interactive Programs
+
+When people discuss **interactive programs** they usually concerns themselves with the issues such as:
+* How do we present the data to the user?
+* If the user is remote, how do we deliver the data to the user?
+* How do we collect the data from the user?
+
+The nature of I/O systems is eterogeneus, and thus different answers to the previous questions will push the design of the system torward very different solutions. For example, a web framework may have been designed as a MVC system, intetionally limiting the ability of the programer of some regards but with the advantage of standardazing common patterns. That webframework would probably be not well suited to implement a videogame, since videogames I/O mechanism is very different than the typical web mechanism.
+
+This etereoregenity leads to low reusability of interactive libraries and low architectural standardization of interactive systems. As a follow up this leads to inhability to reuse testing techinques from a project to another, low adaptability of programmers to new architectures and similar issues.
+
+Surelly there must exist a theoretical framework able to describe interactive systems regardless of the particular implementation of the system. If that was the case then we would be able cathegories of programs, (for example: the cathegory of programs with finite enumerable inputs,  which can be automatically tested).
+
+This document explains exactly that, a theoretical framework to describe interactive programs, abstracted out from the particular implementation. In particular, we will show:
+* Describe the typical needs of interactive programs, in particular we will focus on the 4 most common needs: *Serializability*, *Precondition checking*, *Inspectability*, *Non-main loop ownership*.
+* How to cathegorize interactive programs into one of various possible **Abstract Interactive programs** cathegories, providing you with formal guarantees about their behaviour.
+* Map that program onto a **CPP** program in a zero overhead implementation. We selected **CPP** over a simpler language such as **Python** because **CPP** allows to show more clearly that the mapping from the theoretical framework onto a concrete implementation does not incurr in overheads. However this document **IS NOT** specific to **CPP** and applies to any imperative language. The **CPP** features used are very basic, and a should be easy for any user of any other language to follow the explanations and apply the content to their language of choise.
+
+### What is a interactive program
+
+We will provide two equivalent definitions for the concept of a **Interactive program**, which separates them from **Non-interactive programs** or **Batch programs**.
+The first definition, a more informal one:
+>> A **interactive program** is a program where **user input** affects the program behaviour, and the program behaviour affects **user input**.
+
+**ToDo** image
+
+Here are a series of examples:
+* In chess a player(**user**) needs to view the state of the game(**program**) to be able to make a decision regarding what to do in the game.
+* On a government web form (**program**), you **user** may be queried to insert some data only if you have children.
+
+Here are examples of things that are **NOT** interactive programs.
+
+* a single webform website. There is no second decision that you have to take after you have filled the form and pressed the send button.
+* a program rendering a video with which you cannot interact.
+* the CPP compiler reading a program and compiling it into a executable.
+
+#### Formal defintion of **abstract interactive programs**
+This informal definition is all one need to start reasoning about interactive programs, but for compleatness this is the formal definition of a **abstract interactive program**:
+
+>> a **abstract interactive program** is a [control flow diagram](https://en.wikipedia.org/wiki/Control-flow_diagram) (or [control flow graph](https://en.wikipedia.org/wiki/Control-flow_graph) for compiler people), annotated with special special blocks, called **action blocks** that specify when users are requested to take a action.
+
+### Running example, rolling dices
+
+For the reminder of this document we will use variations of the same examples to show the various properties of interactive programs:
+>> You roll two dices, then you can decide to roll the again and keep the new result, if the first roll was less than 7.
+
+```{graphviz}
+digraph ControlFlowDice {
+  rankdir=TB;
+  node [fontname="Helvetica", fontsize=12, shape=rectangle];
+
+  start   [shape=oval, label="Start"];
+  roll1   [label="Roll two dice (first roll)"];
+  check7  [shape=diamond, label="Is first roll < 7?"];
+  choose  [shape=diamond, label="Do you choose to roll again?"];
+  roll2   [label="Roll two dice again (second roll)"];
+  keep1   [label="Keep first result"];
+  keep2   [label="Keep new result"];
+  end     [shape=oval, label="End"];
+
+  start -> roll1 -> check7;
+
+  check7 -> keep1 [label="No (≥ 7)"];
+  check7 -> choose [label="Yes (< 7)"];
+
+  choose -> roll2 [label="Yes"];
+  choose -> keep1 [label="No"];
+
+  roll2 -> keep2 -> end;
+  keep1 -> end;
+}
+```
+
+A possible, bad, CPP implementation is
+```cpp
+void runningExample() {
+    int result  = rollTwoDice();
+    if (result < 7 && userWantsToReroll()) {
+        result = rollTwoDice();
+    }
+}
+```
+
+
+### SPIN properties of interactive systems
+
+The description we provided of interactive systems is very abstract, and does not account for typical characteristics of interactive programs. We identify 4 such characteristics that are most common, a subset of which appears in almost all interactive systems, and often they all do. As a acronym to remember then you can think of them as the **SPIN** properties.
+
+### Non-main loop ownership
+
+While N is the last caracter of the **SPIN** acronmyn, we are going to cover it first, the rationale is that typically when you need one of the other properties, you need the **Non-main loop ownership** too.
+This property is the least intuitive of the **SPIN** properties. Think of graphical engines, a graphical engine produces a image, puts that image on screen, queries all I/O systems to see if the user provided any input, and then invokes the main program logic, which must terminate before the next image can be put on screen again.
+
+That means that the rendering mechanism of the program, which is not the interactive part of the system since it is just renderning, owns the main loop.
+
+Think back at the running example. At some point that implementation must wait for the user to decide  if it must reroll the dices. While that is happening, control must be yielded back to the rendering engine to display the decision prompt. One way to solve the problem would be to create a thread where the game can wait indipendenly from the rendering engine. That solution is not zero overhead, so we will ignore it. Another solution that we will not discuss in depth is the usage of CPP coroutines. While CPP coroutines would be vaible solution for this problem, later SPIN requirements are not compatible with them.
+
+The final solution is the simplest, turning the function into a class.
+
+
+```cpp
+struct DiceGame {
+    private:
+    enum State { NotStarted = 0, FirstDoneCanReroll = 1, Finished = 2 };
+
+    State state = NotStarted;
+    int   value = -1;
+
+    public:
+    void do_roll() {
+        assert(state != Finished && "do_roll() after game finished");
+        if (state == NotStarted) {
+            value = rollTwoDice();
+            state = (value < 7) ? FirstDoneCanReroll : Finished;
+        } else { // FirstDoneCanReroll
+            assert(value < 7 && "Reroll only allowed if first < 7");
+            value = rollTwoDice(); // must keep new result
+            state = Finished;
+        }
+    }
+};
+```
+
+
+#### Serializability
+
+Often you want for the state of interactive systems to be stored on disk and later loaded. That property is called **Serializability**, that is, the ability of serialize the state of the program into some format and then reload it.
+
+Thinking back at the dice rolling example, maybe that example is part of a larger game, and the user is able to save and load the game to play later.
+
+You can think of a database of a interactive website as the serializability mechanism of the website.
+
+Think back at the running example, while the interactive program is waiting for the user to decide if it must reroll the dices. Since the roll of the previous dice is relevevant for the decision, you probably want to rewrite the running example as a class that exposes serialize and deserialize.
+
+```cpp
+struct DiceGame {
+    private:
+    enum State { NotStarted = 0, FirstDoneCanReroll = 1, Finished = 2 };
+
+    State state = NotStarted;
+    int   value = -1;
+
+    public:
+    ByteArray serialize() const {
+        ...
+    }
+    void deserialize(const ByteArray& input) {
+        ...
+    }
+
+    void do_roll() {
+        assert(state != Finished && "do_roll() after game finished");
+        if (state == NotStarted) {
+            value = rollTwoDice();
+            state = (value < 7) ? FirstDoneCanReroll : Finished;
+        } else { // FirstDoneCanReroll
+            assert(value < 7 && "Reroll only allowed if first < 7");
+            value = rollTwoDice(); // must keep new result
+            state = Finished;
+        }
+    }
+};
+```
+
+#### Precondition checkability
+Precondition checkability is the ability to check if a user action, in the running example, the dices can be rerolled only if the first roll was less than 7.
+
+We can augument the previous example to enable precondition checkability by inserting a function called `can_do_roll`.
+
+```cpp
+struct DiceGame {
+
+    enum State { NotStarted = 0, FirstDoneCanReroll = 1, Finished = 2 };
+
+    private:
+    State state = NotStarted;
+    int   value = -1;
+
+    public:
+    bool can_do_roll() const {
+        if (state == Finished) return false;
+        if (state == NotStarted) return true;           // first roll always allowed
+        return value < 7;                                // reroll allowed only if first < 7
+    }
+    ...
+};
+```
+
+#### Inspectability
+
+The most common actvity to perform on interactive programs is to inspect their state and provide that information to the user. **Inspectability** is the ability to inspect the state of a program.
+
+While this may seems obvious that is always present, it is not a necessity. For example, a cpp program is not automatically inspectable by another program existing over the network.
+
+Similarly, **inspectability** is not the same as **serializability**. A inspectable program may be impossible to serialize or deserialize, similarly, a program may be serialized and restorable, but you may not see its content.
+
+To achieve inspectability, we turn each field public, of expose accessors.
+
+```cpp
+struct DiceGame {
+    public:
+    enum State { NotStarted = 0, FirstDoneCanReroll = 1, Finished = 2 };
+
+    State state = NotStarted;
+    int   value = -1;
+...
+
+```
+
+## Program complexity
+
+In the previous sections we saw how to enable the **SPIN** properties in a very simple program. The enabling of some properties is somtimes trivial. Once you have turned a function in a class, enabling inspectability only requires to write accessors or turn field public.
+
+The largest complexity lies in turning a arbitrary function into a class.
+Indeed, we can basically rewrite every issue we face in
+
+> Given a arbitrary **interactive abstract program**, how do we turn it into a class?
+
+Remember the definition of **abstract interactive program**, it is a control flow diagram annotated with special nodes that rapresent user action.
+
+We are going to consider 4 possible cathegories of **abstract interactive programs** and how to handle them in such a way that the still have the **SPIN** properties.
+
+### Acyclical interactive programs
+
+Acyclical interactive programs are programs where no user action on the control flow diagram is ever visited twice. Our running example was in this cathegory, the single action performed by the user is performed once.
+Remember how the program looked like when written in a in a blocking style.
+We will add a new piece of code to that example to make it a bit more complicated.
+
+```cpp
+int runningExample(Int player_money) {
+    int result  = rollTwoDice();
+    if (result < 7 && userWantsToReroll()) {
+        result = rollTwoDice();
+    } else {
+        int spent_money = player_spends_money();
+        assert(player_money >= spent_money);
+        result += spent_money;
+        player_money -= spent_money;
+    }
+    return result;
+}
+```
+
+We will now present a algorithm that translates any non cyclical function inot a class that respects the **SPIN** properties.
+
+#### Step 1. isolate user actions into statements
+
+Before converting a function into into a class we need to standardize it. Let us rewrite it so that user actions are isolated in their own statements.
+
+```cpp
+int runningExample(Int player_money) {
+    int result  = rollTwoDice();
+    if (result < 7) {
+        bool decision = userWantsToReroll()
+        if (decision)
+            result = rollTwoDice();
+    } else {
+        int spent_money = player_spends_money();
+        assert(player_money >= spent_money);
+        result += spent_money;
+        player_money -= spent_money;
+    }
+
+    return result;
+}
+```
+
+In this case we could have hoisted `userWantsToReroll` before the if statement because it does not affect the calculation of `result < 7`, but hoisting it inside, after the expression has been calculated is less prone to errors.
+
+#### Step 2. decide which variables are of interet to the user
+
+In this particular case, the only variable of interest to the user is of course `result`. That variable must be exposed somehow if we are to respect the inspectability property.
+
+Let us mark every other variable with the prefix `dont_care` so that we can tell which variables are important and which are not.
+
+```cpp
+int runningExample(Int dont_care_player_money) {
+    int result  = rollTwoDice();
+    if (result < 7) {
+        bool dont_care_decision = userWantsToReroll()
+        if (dont_care_decision)
+            result = rollTwoDice();
+    } else {
+        int dont_care_spent = player_spends_money();
+        assert(dont_care_player_money >= dont_care_spent);
+        result += dont_care_spent;
+        dont_care_player_money -= dont_care_spent;
+    }
+    return result;
+}
+```
+
+#### 3. Discover the variables that must be preserved to achieve non-main loop ownership.
+
+Since we want to stop the execution of the program to yield back to some other piece of code, all variables that are set before one action and used after that action. In this case are are going to mark the variables that respect that condition with the prefix `hoisted`.
+
+The hoisted variables are only marked as such if they where marked as `dont_care` before, otherwise the will be already promoted to class members anyway.
+
+```cpp
+int runningExample(Int hoisted_player_money) {
+    int result  = rollTwoDice();
+    if (result < 7) {
+        bool dont_care_decision = userWantsToReroll()
+        if (dont_care_decision)
+            result = rollTwoDice();
+    } else {
+        int dont_care_spent = player_spends_money();
+        assert(dont_care_player_money >= dont_care_spent);
+        result += dont_care_spent;
+        dont_care_player_money -= dont_care_spent;
+    }
+    return result;
+}
+```
+
+While it is obvious how to perform this step by hand, doing it formally it is a bit more complicated. For compleatness the full algorithm is a [backward dataflow analysis](https://en.wikipedia.org/wiki/Data-flow_analysis).
+
+#### 4. Replace all non `dont_care` variables with acceses to members
+
+We have now discovered all the variables that must be hoisted out, we can replace them with class members. We are going to place the function into a class, called `GameFrame`. `dont_care` marked variables will stay where they are. `hoisted` variables will become private. Every other variable becomes a public variable instead.
+
+Return values are dropped, the result can be now accessed by accessing the variable.
+
+Furthermore we are going to introduce a state variable that we will use later.
+
+```cpp
+class GameFrame {
+    private:
+    int state;
+    int hoisted_player_money;
+
+    public:
+    int result;
+
+    void runningExample(Int player_money) {
+        hoisted_player_money = player_money;
+        result  = rollTwoDice();
+        if (result < 7) {
+            bool dont_care_decision = userWantsToReroll()
+            if (dont_care_decision)
+                result = rollTwoDice();
+        } else {
+            int dont_care_spent = player_spends_money();
+            assert(dont_care_player_money >= dont_care_spent);
+            result += dont_care_spent;
+            dont_care_player_money -= dont_care_spent;
+        }
+        return;
+    }
+};
+
+```
+
+#### 5. Create a suspension mechanism
+# ToDo: show the version without the duff device trick for other language.
+
+Now that we have extracted all the variables that are used across user actions, we have reached a point that when we reach a user action, no variable declared by a function needs to be on the stack. This means we can use a [duff device](https://en.wikipedia.org/wiki/Duff%27s_device) to stop the execution.
+
+```cpp
+class GameFrame {
+    private:
+    int state;
+    int hoisted_player_money;
+
+    public:
+    int result;
+
+    void running(int player_money) {
+        hoisted_player_money = player_money;
+        inner();
+    }
+
+    void inner() {
+        switch (state) {
+            result  = rollTwoDice();
+            if (result < 7) {
+                state = 1;
+                return;
+                case 1:
+                bool dont_care_decision = userWantsToReroll()
+                if (dont_care_decision)
+                    result = rollTwoDice();
+            } else {
+                state = 2;
+                return;
+                case 2:
+                int dont_care_spent = player_spends_money();
+                assert(dont_care_player_money >= dont_care_spent);
+                result += dont_care_spent;
+                dont_care_player_money -= dont_care_spent;
+            }
+            return;
+        }
+    }
+};
+```
+The bizzarre `state = x; return; case x:` can be hidden inside macros
+
+```cpp
+void runningExample() { COROUTINE
+    result = rollTwoDice();
+    if (result < 7) {
+        bool dont_care_decision = WAIT_FOR_USER_INPUT(userWantsToReroll);
+        if (dont_care_decision)
+            result = rollTwoDice();
+    } else {
+        int dont_care_spent = WAIT_FOR_USER_INPUT(playerSpendsMoney);
+        assert(dont_care_player_money >= dont_care_spent);
+        result += dont_care_spent;
+        dont_care_player_money -= dont_care_spent;
+    }
+    return;
+}
+```
+
+### 5.

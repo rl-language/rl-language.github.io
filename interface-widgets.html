@@ -1,0 +1,577 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All the widgets &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e259d695"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Interfaces: the details" href="interface-details.html" />
+    <link rel="prev" title="Show a game on screen" href="game-interfaces.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">All the widgets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#values">Values</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#several-things">Several things</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#things-at-a-position">Things at a position</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#shapes-and-pictures">Shapes and pictures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#looks">Looks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#buttons">Buttons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#only-sometimes">Only sometimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#animations">Animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#without-a-rule">Without a rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#colors">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fonts">Fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#functions-of-the-examples">Functions of the examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stdlib/index.html">Standard library</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">All the widgets</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/interface-widgets.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="all-the-widgets">
+<h1>All the widgets<a class="headerlink" href="#all-the-widgets" title="Link to this heading"></a></h1>
+<p>A widget is what goes on the right side of a rule. If you haven’t written an
+interface yet, start with <a class="reference internal" href="game-interfaces.html"><span class="std std-doc">Show a game on screen</span></a>.</p>
+<p>Every picture comes from the code beside it. They all show a small game with
+these values:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span>    <span class="kn">frm</span> <span class="n">number</span> <span class="o">=</span> <span class="mi">7</span>
+    <span class="kn">frm</span> <span class="n">mark</span> <span class="p">:</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">&gt;</span>              <span class="c1"># 1</span>
+    <span class="kn">frm</span> <span class="n">color</span> <span class="o">=</span> <span class="nc">Color3</span><span class="p">::</span><span class="n">green</span>
+    <span class="kn">frm</span> <span class="n">story</span> <span class="o">=</span> <span class="s2">"The wind is strong today, so the ships stay in the harbor."</span><span class="n">s</span>
+    <span class="kn">frm</span> <span class="n">player</span> <span class="p">:</span> <span class="nc">Player</span>                <span class="c1"># score 12, coins 3</span>
+    <span class="kn">frm</span> <span class="n">board</span> <span class="p">:</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">&gt;</span><span class="p">[</span><span class="mi">4</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span>       <span class="c1"># two rows of four</span>
+    <span class="kn">frm</span> <span class="n">hand</span> <span class="p">:</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">&gt;</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span>
+    <span class="kn">frm</span> <span class="n">tokens</span> <span class="p">:</span> <span class="nc">Token</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>              <span class="c1"># each has x, y and owner</span>
+</pre></div>
+</div>
+<p>RLC checks what you put inside a widget:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Inside</p></th>
+<th class="head"><p>You can put</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Column</span></code>, <code class="docutils literal notranslate"><span class="pre">Row</span></code>, <code class="docutils literal notranslate"><span class="pre">Framed</span></code>, <code class="docutils literal notranslate"><span class="pre">When</span></code> and the others</p></td>
+<td><p>widgets</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Grid</span></code>, <code class="docutils literal notranslate"><span class="pre">List</span></code>, <code class="docutils literal notranslate"><span class="pre">Scatter</span></code>, <code class="docutils literal notranslate"><span class="pre">Placed</span></code>, <code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code></p></td>
+<td><p>a widget for the elements</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Button</span></code>, <code class="docutils literal notranslate"><span class="pre">WithEvents</span></code>, <code class="docutils literal notranslate"><span class="pre">FirstLegal</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OnClick</span></code>, <code class="docutils literal notranslate"><span class="pre">OnRightClick</span></code>, <code class="docutils literal notranslate"><span class="pre">OnHover</span></code> or <code class="docutils literal notranslate"><span class="pre">FirstLegal</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OnClick&lt;action,</span> <span class="pre">...&gt;</span></code></p></td>
+<td><p>values: a position such as <code class="docutils literal notranslate"><span class="pre">I</span></code>, <code class="docutils literal notranslate"><span class="pre">Constant</span></code>, <code class="docutils literal notranslate"><span class="pre">Selected</span></code>, <code class="docutils literal notranslate"><span class="pre">Get</span></code>, <code class="docutils literal notranslate"><span class="pre">Add</span></code> or <code class="docutils literal notranslate"><span class="pre">Call</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Anything else is an error at your rule. <code class="docutils literal notranslate"><span class="pre">Circle</span></code> is only the shape that <code class="docutils literal notranslate"><span class="pre">Ring</span></code> draws,
+so <code class="docutils literal notranslate"><span class="pre">Column&lt;Circle&gt;</span></code> gives:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>error: Circle is not a Drawable, so it cannot be an argument of Column
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Mark</span></code> is a square that shows nothing, X or O. The functions in the examples, such as
+<code class="docutils literal notranslate"><span class="pre">double</span></code>, are <a class="reference internal" href="#functions-of-the-examples">at the end</a>.</p>
+<section id="values">
+<h2>Values<a class="headerlink" href="#values" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Widget</p></th>
+<th class="head"><p>Picture</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;number&quot;&gt;</span></code></p></td>
+<td><p><img alt="7" src="_images/w_field.png" /></p></td>
+<td><p>one field</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;number&quot;,</span> <span class="pre">Label&lt;Text{prefix:</span> <span class="pre">&quot;Turn</span> <span class="pre">&quot;}&gt;&gt;</span></code></p></td>
+<td><p><img alt="Turn 7" src="_images/w_label.png" /></p></td>
+<td><p>a text, with something before or after it (<code class="docutils literal notranslate"><span class="pre">prefix</span></code>, <code class="docutils literal notranslate"><span class="pre">suffix</span></code>). <code class="docutils literal notranslate"><span class="pre">method</span></code> shows what a method returns</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;color&quot;,</span> <span class="pre">EnumLabel&gt;</span></code></p></td>
+<td><p><img alt="green" src="_images/w_enum.png" /></p></td>
+<td><p>the name of an enum value</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Square&lt;Style{text:</span> <span class="pre">&quot;X&quot;,</span> <span class="pre">color:</span> <span class="pre">red}&gt;</span></code></p></td>
+<td><p><img alt="A red square with X" src="_images/w_square.png" /></p></td>
+<td><p>a colored square with a text, always the same</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;mark&quot;,</span> <span class="pre">Mark&gt;</span></code></p></td>
+<td><p><img alt="A red square with X" src="_images/w_switch.png" /></p></td>
+<td><p>one of the widgets of a <code class="docutils literal notranslate"><span class="pre">Switch</span></code>, chosen by a number. <code class="docutils literal notranslate"><span class="pre">Mark</span></code> is a <code class="docutils literal notranslate"><span class="pre">Switch</span></code> with three squares</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;player&quot;,</span> <span class="pre">Fields&lt;&gt;&gt;</span></code></p></td>
+<td><p><img alt="Score and coins" src="_images/w_fields.png" /></p></td>
+<td><p>every field, after its name</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;player&quot;,</span> <span class="pre">NamedFields&lt;[&quot;coins&quot;]&gt;&gt;</span></code></p></td>
+<td><p><img alt="Coins only" src="_images/w_named.png" /></p></td>
+<td><p>only the fields in the list</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;story&quot;,</span> <span class="pre">Paragraph&lt;220&gt;&gt;</span></code></p></td>
+<td><p><img alt="A text on three lines" src="_images/w_paragraph.png" /></p></td>
+<td><p>a text that goes to a new line after that many pixels</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Caption&lt;&quot;Hello&quot;&gt;</span></code></p></td>
+<td><p><img alt="Hello" src="_images/w_caption.png" /></p></td>
+<td><p>always the same text</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Computed&lt;double,</span> <span class="pre">Label&lt;Text{}&gt;&gt;</span></code></p></td>
+<td><p><img alt="14" src="_images/w_computed.png" /></p></td>
+<td><p>what a function returns</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="several-things">
+<h2>Several things<a class="headerlink" href="#several-things" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Widget</p></th>
+<th class="head"><p>Picture</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Row&lt;Caption&lt;&quot;left&quot;&gt;,</span> <span class="pre">Caption&lt;&quot;right&quot;&gt;&gt;</span></code></p></td>
+<td><p><img alt="left right" src="_images/w_row.png" /></p></td>
+<td><p>side by side</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Column&lt;Caption&lt;&quot;over&quot;&gt;,</span> <span class="pre">Caption&lt;&quot;under&quot;&gt;&gt;</span></code></p></td>
+<td><p><img alt="over, under" src="_images/w_column.png" /></p></td>
+<td><p>one under the other</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Layers&lt;Filled&lt;Rectangle{width:</span> <span class="pre">90,</span> <span class="pre">height:</span> <span class="pre">40,</span> <span class="pre">color:</span> <span class="pre">yellow}&gt;,</span> <span class="pre">Caption&lt;&quot;above&quot;&gt;&gt;</span></code></p></td>
+<td><p><img alt="A text on yellow" src="_images/w_layers.png" /></p></td>
+<td><p>one on top of the other, the first at the bottom</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;hand&quot;,</span> <span class="pre">Grid&lt;3,</span> <span class="pre">Mark&gt;&gt;</span></code></p></td>
+<td><p><img alt="Two rows of three" src="_images/w_grid.png" /></p></td>
+<td><p>a list in rows of 3</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;board&quot;,</span> <span class="pre">Grid2D&gt;</span></code></p></td>
+<td><p><img alt="Two rows of four numbers" src="_images/w_grid2d.png" /></p></td>
+<td><p>an array of rows. Its cells follow their own rule</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WithSizes&lt;Sizes{square:</span> <span class="pre">32,</span> <span class="pre">font:</span> <span class="pre">20},</span> <span class="pre">Field&lt;&quot;hand&quot;,</span> <span class="pre">List&lt;Mark&gt;&gt;&gt;</span></code></p></td>
+<td><p><img alt="Six squares, one under the other" src="_images/w_list.png" /></p></td>
+<td><p>a list, one under the other</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WithSizes&lt;Sizes{square:</span> <span class="pre">32,</span> <span class="pre">font:</span> <span class="pre">20},</span> <span class="pre">Wrap&lt;130,</span> <span class="pre">Field&lt;&quot;hand&quot;,</span> <span class="pre">List&lt;Mark&gt;&gt;&gt;&gt;</span></code></p></td>
+<td><p><img alt="Six squares on two lines" src="_images/w_wrap.png" /></p></td>
+<td><p>side by side, with a new line after that many pixels</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="things-at-a-position">
+<h2>Things at a position<a class="headerlink" href="#things-at-a-position" title="Link to this heading"></a></h2>
+<p>These take no room of their own, so put them in <code class="docutils literal notranslate"><span class="pre">Layers</span></code>, over a board or a
+picture.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Widget</p></th>
+<th class="head"><p>Picture</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Layers&lt;Filled&lt;Rectangle{width:</span> <span class="pre">274,</span> <span class="pre">height:</span> <span class="pre">134,</span> <span class="pre">color:</span> <span class="pre">yellow}&gt;,</span> <span class="pre">Field&lt;&quot;tokens&quot;,</span> <span class="pre">Scatter&lt;&quot;x&quot;,</span> <span class="pre">&quot;y&quot;,</span> <span class="pre">Field&lt;&quot;owner&quot;,</span> <span class="pre">Mark&gt;&gt;&gt;&gt;</span></code></p></td>
+<td><p><img alt="Two pieces on squares" src="_images/w_scatter.png" /></p></td>
+<td><p>each element on the square given by two of its fields</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Layers&lt;Filled&lt;Rectangle{width:</span> <span class="pre">130,</span> <span class="pre">height:</span> <span class="pre">50,</span> <span class="pre">color:</span> <span class="pre">yellow}&gt;,</span> <span class="pre">Field&lt;&quot;tokens&quot;,</span> <span class="pre">PlacedAt&lt;token_at,</span> <span class="pre">Ring&lt;Circle{radius:</span> <span class="pre">12,</span> <span class="pre">color:</span> <span class="pre">red}&gt;&gt;&gt;&gt;</span></code></p></td>
+<td><p><img alt="Two red discs" src="_images/w_placed.png" /></p></td>
+<td><p>each element at the pixel that a function returns. <code class="docutils literal notranslate"><span class="pre">Placed</span></code> takes two functions, for x and y</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Layers&lt;Filled&lt;Rectangle{width:</span> <span class="pre">200,</span> <span class="pre">height:</span> <span class="pre">50,</span> <span class="pre">color:</span> <span class="pre">yellow}&gt;,</span> <span class="pre">ActionSpotsAt&lt;GameSail,</span> <span class="pre">place_at,</span> <span class="pre">Ring&lt;Circle{radius:</span> <span class="pre">12,</span> <span class="pre">width:</span> <span class="pre">4,</span> <span class="pre">color:</span> <span class="pre">orange}&gt;&gt;&gt;</span></code></p></td>
+<td><p><img alt="Four orange circles, with a gap" src="_images/w_spots.png" /></p></td>
+<td><p>a target for each legal value of an action. <code class="docutils literal notranslate"><span class="pre">ActionSpots</span></code> takes two functions</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="shapes-and-pictures">
+<h2>Shapes and pictures<a class="headerlink" href="#shapes-and-pictures" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Widget</p></th>
+<th class="head"><p>Picture</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Picture&lt;&quot;ship_0.png&quot;,</span> <span class="pre">40,</span> <span class="pre">40&gt;</span></code></p></td>
+<td><p><img alt="A ship" src="_images/w_picture.png" /></p></td>
+<td><p>a file, at that width and height</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;mark&quot;,</span> <span class="pre">PictureOf&lt;&quot;ship_{}.png&quot;,</span> <span class="pre">40,</span> <span class="pre">40&gt;&gt;</span></code></p></td>
+<td><p><img alt="Another ship" src="_images/w_picture_of.png" /></p></td>
+<td><p>the file whose name has the value in place of <code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ring&lt;Circle{radius:</span> <span class="pre">20,</span> <span class="pre">width:</span> <span class="pre">4,</span> <span class="pre">color:</span> <span class="pre">orange}&gt;</span></code></p></td>
+<td><p><img alt="An orange circle" src="_images/w_ring.png" /></p></td>
+<td><p>a circle. Without <code class="docutils literal notranslate"><span class="pre">width</span></code> it is filled</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Disc&lt;radius,</span> <span class="pre">Circle{color:</span> <span class="pre">yellow},</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
+<td><p><img alt="7 on a yellow disc" src="_images/w_disc.png" /></p></td>
+<td><p>a circle around something. A function gives its radius</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Filled&lt;Rectangle{width:</span> <span class="pre">90,</span> <span class="pre">height:</span> <span class="pre">40,</span> <span class="pre">color:</span> <span class="pre">green}&gt;</span></code></p></td>
+<td><p><img alt="A green rectangle" src="_images/w_filled.png" /></p></td>
+<td><p>a rectangle</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Layers&lt;Filled&lt;Rectangle{width:</span> <span class="pre">60,</span> <span class="pre">height:</span> <span class="pre">54,</span> <span class="pre">color:</span> <span class="pre">yellow}&gt;,</span> <span class="pre">Polygon&lt;corners,</span> <span class="pre">Stroke{color:</span> <span class="pre">blue}&gt;&gt;</span></code></p></td>
+<td><p><img alt="A blue triangle" src="_images/w_polygon.png" /></p></td>
+<td><p>a shape whose corners a function returns</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="looks">
+<h2>Looks<a class="headerlink" href="#looks" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Widget</p></th>
+<th class="head"><p>Picture</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Titled&lt;&quot;Coins:</span> <span class="pre">&quot;,</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
+<td><p><img alt="Coins: 7" src="_images/w_titled.png" /></p></td>
+<td><p>a text before something</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Boxed&lt;Area{padding:</span> <span class="pre">10,</span> <span class="pre">radius:</span> <span class="pre">8,</span> <span class="pre">color:</span> <span class="pre">yellow},</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
+<td><p><img alt="7 in a yellow box" src="_images/w_boxed.png" /></p></td>
+<td><p>a box around something. <code class="docutils literal notranslate"><span class="pre">Area</span></code> also has <code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code>, <code class="docutils literal notranslate"><span class="pre">border</span></code> and <code class="docutils literal notranslate"><span class="pre">centered</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WithSizes&lt;Sizes{font:</span> <span class="pre">44,</span> <span class="pre">weight:</span> <span class="pre">bold},</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
+<td><p><img alt="A large 7" src="_images/w_style.png" /></p></td>
+<td><p>other sizes, font or color</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Framed&lt;Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
+<td><p><img alt="7 on a button" src="_images/w_framed.png" /></p></td>
+<td><p>the background of a button</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="buttons">
+<h2>Buttons<a class="headerlink" href="#buttons" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Widget</p></th>
+<th class="head"><p>Picture</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Button&lt;&quot;Pass&quot;,</span> <span class="pre">OnClick&lt;GameWait&gt;&gt;</span></code></p></td>
+<td><p><img alt="Pass" src="_images/w_button.png" /></p></td>
+<td><p>a button with your text</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ActionButtons&lt;GamePaint&gt;</span></code></p></td>
+<td><p><img alt="Three colors, the first one pale" src="_images/w_action_buttons.png" /></p></td>
+<td><p>a button for each action and value. What is not legal is pale</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LegalButtons&lt;GamePaint&gt;</span></code></p></td>
+<td><p><img alt="Two colors" src="_images/w_legal_buttons.png" /></p></td>
+<td><p>only the legal ones</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="only-sometimes">
+<h2>Only sometimes<a class="headerlink" href="#only-sometimes" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Widget</p></th>
+<th class="head"><p>Picture</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">When&lt;is_big,</span> <span class="pre">Caption&lt;&quot;big&quot;&gt;,</span> <span class="pre">Caption&lt;&quot;small&quot;&gt;&gt;</span></code></p></td>
+<td><p><img alt="big" src="_images/w_when.png" /></p></td>
+<td><p>the first if a function returns true, or else the second</p></td>
+</tr>
+</tbody>
+</table>
+<p>These have no picture here:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Widget</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OwnerOnly&lt;mine,</span> <span class="pre">others&gt;</span></code></p></td>
+<td><p>shows <code class="docutils literal notranslate"><span class="pre">mine</span></code> to the owner of a value and <code class="docutils literal notranslate"><span class="pre">others</span></code> to everyone else. See <a class="reference internal" href="game-interfaces.html#hide-what-others-must-not-see"><span class="std std-ref">the recipe</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ComputedFor&lt;function,</span> <span class="pre">widget,</span> <span class="pre">arguments...&gt;</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Computed</span></code> with arguments, such as what is selected</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Tooltip&lt;&quot;name&quot;,</span> <span class="pre">widget&gt;</span></code></p></td>
+<td><p>a box beside the mouse. See <a class="reference internal" href="game-interfaces.html#show-details-under-the-mouse"><span class="std std-ref">the recipe</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Unmarked&lt;widget&gt;</span></code></p></td>
+<td><p>leaves out the green borders, for when nearly everything can be clicked</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Unseen</span></code></p></td>
+<td><p>nothing at all</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="animations">
+<h2>Animations<a class="headerlink" href="#animations" title="Link to this heading"></a></h2>
+<p>These go in what an <a class="reference internal" href="game-interfaces.html#animate-a-move"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Animation</span></code></span></a> shows.
+<code class="docutils literal notranslate"><span class="pre">&quot;start&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;end&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;at&quot;</span></code> are fields of the value, with an <code class="docutils literal notranslate"><span class="pre">x</span></code> and a <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Widget</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Lasts&lt;400,</span> <span class="pre">widget&gt;</span></code></p></td>
+<td><p>shows it for 400 milliseconds. Everything in an animation must be in a <code class="docutils literal notranslate"><span class="pre">Lasts</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Delayed&lt;400,</span> <span class="pre">widget&gt;</span></code></p></td>
+<td><p>starts 400 milliseconds later</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Travels&lt;&quot;start&quot;,</span> <span class="pre">&quot;end&quot;,</span> <span class="pre">widget&gt;</span></code></p></td>
+<td><p>goes in a straight line</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Rises&lt;&quot;at&quot;,</span> <span class="pre">30,</span> <span class="pre">widget&gt;</span></code></p></td>
+<td><p>goes up by 30 pixels, like a number of points</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Expands&lt;&quot;at&quot;,</span> <span class="pre">Circle{radius:</span> <span class="pre">20,</span> <span class="pre">color:</span> <span class="pre">red}&gt;</span></code></p></td>
+<td><p>a circle that grows</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Follows&lt;function,</span> <span class="pre">widget&gt;</span></code></p></td>
+<td><p>goes where a function says, for the value and a progress from 0 to 1000</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="without-a-rule">
+<h2>Without a rule<a class="headerlink" href="#without-a-rule" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>What you see</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Int</span></code>, <code class="docutils literal notranslate"><span class="pre">Float</span></code>, <code class="docutils literal notranslate"><span class="pre">Bool</span></code>, <code class="docutils literal notranslate"><span class="pre">String</span></code>, <code class="docutils literal notranslate"><span class="pre">BInt</span></code></p></td>
+<td><p>its text</p></td>
+</tr>
+<tr class="row-odd"><td><p>an enum</p></td>
+<td><p>the name of its value</p></td>
+</tr>
+<tr class="row-even"><td><p>a class</p></td>
+<td><p>all of its fields</p></td>
+</tr>
+<tr class="row-odd"><td><p>an array</p></td>
+<td><p>its elements in one row</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Vector</span></code>, <code class="docutils literal notranslate"><span class="pre">BoundedVector</span></code></p></td>
+<td><p>its elements, one under the other</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HiddenInformation</span></code></p></td>
+<td><p>its value, only for its owner</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Hidden</span></code></p></td>
+<td><p>nothing</p></td>
+</tr>
+</tbody>
+</table>
+<p>A class of yours that holds a list needs a rule to look like one. For a class
+<code class="docutils literal notranslate"><span class="pre">Deck</span></code> with methods <code class="docutils literal notranslate"><span class="pre">get</span></code> and <code class="docutils literal notranslate"><span class="pre">size</span></code>, write
+<code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">scene_element:</span> <span class="pre">for&lt;T&gt;</span> <span class="pre">Deck&lt;T&gt;</span> <span class="pre">-&gt;</span> <span class="pre">T</span></code>.</p>
+</section>
+<section id="colors">
+<h2>Colors<a class="headerlink" href="#colors" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Colors</span></code> in <code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">to_theme</span></code> has <code class="docutils literal notranslate"><span class="pre">background</span></code>, <code class="docutils literal notranslate"><span class="pre">text</span></code> and <code class="docutils literal notranslate"><span class="pre">button</span></code>, and the borders:
+<code class="docutils literal notranslate"><span class="pre">active</span></code> for what can be clicked, <code class="docutils literal notranslate"><span class="pre">secondary</span></code> for the right button, <code class="docutils literal notranslate"><span class="pre">hover</span></code> for
+what is under the mouse, and <code class="docutils literal notranslate"><span class="pre">selected</span></code>. What you leave out keeps its usual
+color.</p>
+<p>A color is a name such as <code class="docutils literal notranslate"><span class="pre">red</span></code>, or <code class="docutils literal notranslate"><span class="pre">Rgb{r:</span> <span class="pre">47,</span> <span class="pre">g:</span> <span class="pre">56,</span> <span class="pre">b:</span> <span class="pre">73}</span></code>.</p>
+</section>
+<section id="fonts">
+<h2>Fonts<a class="headerlink" href="#fonts" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">WithSizes&lt;Sizes{font_name:</span> <span class="pre">&quot;fonts/map.ttf&quot;,</span> <span class="pre">font:</span> <span class="pre">32},</span> <span class="pre">widget&gt;</span></code> uses a font file from the
+folder of the pictures. <code class="docutils literal notranslate"><span class="pre">font_name</span></code> can also list fonts of the computer, as
+<code class="docutils literal notranslate"><span class="pre">&quot;Georgia,</span> <span class="pre">serif&quot;</span></code>. The first one found is used.</p>
+</section>
+<section id="functions-of-the-examples">
+<h2>Functions of the examples<a class="headerlink" href="#functions-of-the-examples" title="Link to this heading"></a></h2>
+<!-- code widgets_functions -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Mark</span> <span class="o">=</span> <span class="nc">Switch</span><span class="o">&lt;</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{}</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"X"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">red</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"O"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">orange</span><span class="p">}</span><span class="o">&gt;</span>
+<span class="o">&gt;</span>
+
+<span class="kn">cls</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">x</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+
+<span class="kn">fun</span> <span class="n">pixel</span><span class="p">(</span><span class="nc">Int</span> <span class="n">x</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">y</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">result</span> <span class="p">:</span> <span class="nc">Pixel</span>
+    <span class="n">result</span><span class="p">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
+    <span class="n">result</span><span class="p">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">y</span>
+    <span class="kr">return</span> <span class="n">result</span>
+
+<span class="kn">fun</span> <span class="n">double</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">game</span><span class="p">.</span><span class="n">number</span> <span class="o">*</span> <span class="mi">2</span>
+
+<span class="kn">fun</span> <span class="n">is_big</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">game</span><span class="p">.</span><span class="n">number</span> <span class="o">&gt;</span> <span class="mi">5</span>
+
+<span class="kn">fun</span> <span class="n">radius</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">game</span><span class="p">.</span><span class="n">number</span> <span class="o">*</span> <span class="mi">4</span>
+
+<span class="kn">fun</span> <span class="n">corners</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">Pixel</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">points</span> <span class="p">:</span> <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">Pixel</span><span class="o">&gt;</span>
+    <span class="n">points</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">pixel</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">points</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">pixel</span><span class="p">(</span><span class="mi">56</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+    <span class="n">points</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">pixel</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+    <span class="kr">return</span> <span class="n">points</span>
+
+<span class="kn">fun</span> <span class="n">token_at</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">token</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">pixel</span><span class="p">(</span><span class="mi">30</span> <span class="o">+</span> <span class="n">token</span> <span class="o">*</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
+
+<span class="kn">fun</span> <span class="n">place_at</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">place</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">pixel</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="n">place</span> <span class="o">*</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
+
+<span class="kn">map</span> <span class="n">argument</span><span class="p">:</span>
+    <span class="nc">GamePaint</span><span class="p">.</span><span class="n">color</span> <span class="o">-&gt;</span> <span class="nc">OwnValue</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="game-interfaces.html" class="btn btn-neutral float-left" title="Show a game on screen" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="interface-details.html" class="btn btn-neutral float-right" title="Interfaces: the details" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

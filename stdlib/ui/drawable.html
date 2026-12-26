@@ -1,0 +1,1415 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ui.drawable &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ui.event" href="event.html" />
+    <link rel="prev" title="ui.scene" href="scene.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">serialization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">User interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="scene.html">ui.scene</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ui.drawable</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#drawable">Drawable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#clickable">Clickable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#showing-one-variable">Showing one variable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#shapes-and-pictures">Shapes and pictures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#parts-of-the-game">Parts of the game</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#showing-part-of-the-time-and-to-one-player">Showing part of the time, and to one player</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#layout">Layout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#decoration">Decoration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#clicks">Clicks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buttons-made-from-actions">Buttons made from actions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#animations">Animations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#defaults">Defaults</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="event.html">ui.event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ui_value.html">ui.ui_value</a></li>
+<li class="toctree-l3"><a class="reference internal" href="theme.html">ui.theme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emittable.html">ui.emittable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emitter.html">ui.emitter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interface.html">ui.interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_shown.html">ui.emit_shown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_parts.html">ui.emit_parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_actions.html">ui.emit_actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_animations.html">ui.emit_animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clicks.html">ui.clicks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signatures.html">ui.signatures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="values.html">ui.values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inspect.html">ui.inspect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pygame_entry.html">ui.pygame_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="canvas_entry.html">ui.canvas_entry</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../action.html">action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bounded_arg.html">bounded_arg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn.html">learn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Standard library</a></li>
+          <li class="breadcrumb-item"><a href="index.html">User interfaces</a></li>
+      <li class="breadcrumb-item active">ui.drawable</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/stdlib/ui/drawable.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ui-drawable">
+<h1>ui.drawable<a class="headerlink" href="#ui-drawable" title="Link to this heading"></a></h1>
+<p>What you can draw: texts, boards, pictures, buttons and animations. These are
+the widgets that you write in the rules of <code class="docutils literal notranslate"><span class="pre">to_scene</span></code>. <code class="docutils literal notranslate"><span class="pre">ui.scene</span></code> imports this.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">drawable</span>
+</pre></div>
+</div>
+<p>It also imports <a class="reference internal" href="../string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>, <a class="reference internal" href="../bounded_arg.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">bounded_arg</span></code></span></a>, <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="../hidden.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">hidden</span></code></span></a>, <a class="reference internal" href="theme.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.theme</span></code></span></a>, <a class="reference internal" href="event.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.event</span></code></span></a>, <a class="reference internal" href="ui_value.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.ui_value</span></code></span></a>.</p>
+<p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/ui/drawable.rl">Source</a></p>
+<section class="rl-type rl-trait" id="drawable">
+<h2>Drawable<a class="headerlink" href="#drawable" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Drawable</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">is_drawable</span><span class="p">(</span><span class="nc">T</span> <span class="n">kind</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Everything that can be drawn: <code class="docutils literal notranslate"><span class="pre">Label</span></code>, <code class="docutils literal notranslate"><span class="pre">Column</span></code>, <code class="docutils literal notranslate"><span class="pre">Button</span></code> and the others on
+this page. We call them widgets. A widget of your own needs this function
+before you can put it inside of another widget. It does nothing.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">HealthBar</span><span class="p">:</span>
+    <span class="nc">Bool</span> <span class="n">unused</span>
+
+<span class="kn">fun</span> <span class="n">is_drawable</span><span class="p">(</span><span class="nc">HealthBar</span> <span class="n">kind</span><span class="p">):</span>
+    <span class="kr">return</span>
+</pre></div>
+</div>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="#actionbuttons"><code class="docutils literal notranslate"><span class="pre">ActionButtons</span></code></a>, <a class="reference internal" href="#actionspots"><code class="docutils literal notranslate"><span class="pre">ActionSpots</span></code></a>, <a class="reference internal" href="#actionspotsat"><code class="docutils literal notranslate"><span class="pre">ActionSpotsAt</span></code></a>, <a class="reference internal" href="#actiontitle"><code class="docutils literal notranslate"><span class="pre">ActionTitle</span></code></a>, <a class="reference internal" href="#animation"><code class="docutils literal notranslate"><span class="pre">Animation</span></code></a>, <a class="reference internal" href="#boxed"><code class="docutils literal notranslate"><span class="pre">Boxed</span></code></a>, <a class="reference internal" href="#button"><code class="docutils literal notranslate"><span class="pre">Button</span></code></a>, <a class="reference internal" href="#caption"><code class="docutils literal notranslate"><span class="pre">Caption</span></code></a>, <a class="reference internal" href="#column"><code class="docutils literal notranslate"><span class="pre">Column</span></code></a>, <a class="reference internal" href="#computed"><code class="docutils literal notranslate"><span class="pre">Computed</span></code></a>, <a class="reference internal" href="#computedfor"><code class="docutils literal notranslate"><span class="pre">ComputedFor</span></code></a>, <a class="reference internal" href="#delayed"><code class="docutils literal notranslate"><span class="pre">Delayed</span></code></a>, <a class="reference internal" href="#disc"><code class="docutils literal notranslate"><span class="pre">Disc</span></code></a>, <a class="reference internal" href="#enumlabel"><code class="docutils literal notranslate"><span class="pre">EnumLabel</span></code></a>, <a class="reference internal" href="#everyindex"><code class="docutils literal notranslate"><span class="pre">EveryIndex</span></code></a>, <a class="reference internal" href="#expands"><code class="docutils literal notranslate"><span class="pre">Expands</span></code></a>, <a class="reference internal" href="#field"><code class="docutils literal notranslate"><span class="pre">Field</span></code></a>, <a class="reference internal" href="#fields"><code class="docutils literal notranslate"><span class="pre">Fields</span></code></a>, <a class="reference internal" href="#filled"><code class="docutils literal notranslate"><span class="pre">Filled</span></code></a>, <a class="reference internal" href="#follows"><code class="docutils literal notranslate"><span class="pre">Follows</span></code></a>, <a class="reference internal" href="#framed"><code class="docutils literal notranslate"><span class="pre">Framed</span></code></a>, <a class="reference internal" href="#grid"><code class="docutils literal notranslate"><span class="pre">Grid</span></code></a>, <a class="reference internal" href="#grid2d"><code class="docutils literal notranslate"><span class="pre">Grid2D</span></code></a>, <a class="reference internal" href="#label"><code class="docutils literal notranslate"><span class="pre">Label</span></code></a>, <a class="reference internal" href="#lasts"><code class="docutils literal notranslate"><span class="pre">Lasts</span></code></a>, <a class="reference internal" href="#layers"><code class="docutils literal notranslate"><span class="pre">Layers</span></code></a>, <a class="reference internal" href="#legalbuttons"><code class="docutils literal notranslate"><span class="pre">LegalButtons</span></code></a>, <a class="reference internal" href="#list"><code class="docutils literal notranslate"><span class="pre">List</span></code></a>, <a class="reference internal" href="#namedfields"><code class="docutils literal notranslate"><span class="pre">NamedFields</span></code></a>, <a class="reference internal" href="#owneronly"><code class="docutils literal notranslate"><span class="pre">OwnerOnly</span></code></a>, <a class="reference internal" href="#paragraph"><code class="docutils literal notranslate"><span class="pre">Paragraph</span></code></a>, <a class="reference internal" href="#picture"><code class="docutils literal notranslate"><span class="pre">Picture</span></code></a>, <a class="reference internal" href="#pictureof"><code class="docutils literal notranslate"><span class="pre">PictureOf</span></code></a>, <a class="reference internal" href="#placed"><code class="docutils literal notranslate"><span class="pre">Placed</span></code></a>, <a class="reference internal" href="#placedat"><code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code></a>, <a class="reference internal" href="#polygon"><code class="docutils literal notranslate"><span class="pre">Polygon</span></code></a>, <a class="reference internal" href="#ring"><code class="docutils literal notranslate"><span class="pre">Ring</span></code></a>, <a class="reference internal" href="#rises"><code class="docutils literal notranslate"><span class="pre">Rises</span></code></a>, <a class="reference internal" href="#row"><code class="docutils literal notranslate"><span class="pre">Row</span></code></a>, <a class="reference internal" href="#scatter"><code class="docutils literal notranslate"><span class="pre">Scatter</span></code></a>, <a class="reference internal" href="#square"><code class="docutils literal notranslate"><span class="pre">Square</span></code></a>, <a class="reference internal" href="#stacked"><code class="docutils literal notranslate"><span class="pre">Stacked</span></code></a>, <a class="reference internal" href="#switch"><code class="docutils literal notranslate"><span class="pre">Switch</span></code></a>, <a class="reference internal" href="#titled"><code class="docutils literal notranslate"><span class="pre">Titled</span></code></a>, <a class="reference internal" href="#tooltip"><code class="docutils literal notranslate"><span class="pre">Tooltip</span></code></a>, <a class="reference internal" href="#travels"><code class="docutils literal notranslate"><span class="pre">Travels</span></code></a>, <a class="reference internal" href="#unmarked"><code class="docutils literal notranslate"><span class="pre">Unmarked</span></code></a>, <a class="reference internal" href="#unseen"><code class="docutils literal notranslate"><span class="pre">Unseen</span></code></a>, <a class="reference internal" href="#when"><code class="docutils literal notranslate"><span class="pre">When</span></code></a>, <a class="reference internal" href="#withevents"><code class="docutils literal notranslate"><span class="pre">WithEvents</span></code></a>, <a class="reference internal" href="#withsizes"><code class="docutils literal notranslate"><span class="pre">WithSizes</span></code></a>, <a class="reference internal" href="#wrap"><code class="docutils literal notranslate"><span class="pre">Wrap</span></code></a>.</p>
+</section>
+<section class="rl-type rl-trait" id="clickable">
+<h2>Clickable<a class="headerlink" href="#clickable" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Clickable</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">is_clickable</span><span class="p">(</span><span class="nc">T</span> <span class="n">kind</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A widget that can take the clicks of a rule of <code class="docutils literal notranslate"><span class="pre">simulation_events</span></code>, such as
+<code class="docutils literal notranslate"><span class="pre">Square</span></code> and <code class="docutils literal notranslate"><span class="pre">Button</span></code>. If the part of the game in the rule is drawn by several
+widgets, one inside of the other, the first of these takes the click.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Row</span></code>, <code class="docutils literal notranslate"><span class="pre">Label</span></code> and most of the others do not take clicks. Write this function
+to let one of them do it:</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Score</span> <span class="o">=</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"Score "</span><span class="p">}</span><span class="o">&gt;</span>
+
+<span class="kn">fun</span> <span class="n">is_clickable</span><span class="p">(</span><span class="nc">Score</span> <span class="n">kind</span><span class="p">):</span>
+    <span class="kr">return</span>
+</pre></div>
+</div>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="#button"><code class="docutils literal notranslate"><span class="pre">Button</span></code></a>, <a class="reference internal" href="#disc"><code class="docutils literal notranslate"><span class="pre">Disc</span></code></a>, <a class="reference internal" href="#filled"><code class="docutils literal notranslate"><span class="pre">Filled</span></code></a>, <a class="reference internal" href="#framed"><code class="docutils literal notranslate"><span class="pre">Framed</span></code></a>, <a class="reference internal" href="#pictureof"><code class="docutils literal notranslate"><span class="pre">PictureOf</span></code></a>, <a class="reference internal" href="#ring"><code class="docutils literal notranslate"><span class="pre">Ring</span></code></a>, <a class="reference internal" href="#square"><code class="docutils literal notranslate"><span class="pre">Square</span></code></a>, <a class="reference internal" href="#switch"><code class="docutils literal notranslate"><span class="pre">Switch</span></code></a>.</p>
+</section>
+<section id="showing-one-variable">
+<h2>Showing one variable<a class="headerlink" href="#showing-one-variable" title="Link to this heading"></a></h2>
+<p>Each of these draws one variable of the game. The rule says which one: in
+<code class="docutils literal notranslate"><span class="pre">Game.turn</span> <span class="pre">-&gt;</span> <span class="pre">Label&lt;Text{}&gt;</span></code>, it is <code class="docutils literal notranslate"><span class="pre">turn</span></code>. In <code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;turn&quot;,</span> <span class="pre">Label&lt;Text{}&gt;&gt;</span></code>,
+it is <code class="docutils literal notranslate"><span class="pre">turn</span></code> too.</p>
+<section class="rl-type rl-cls" id="text">
+<h3>Text<a class="headerlink" href="#text" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Text</span><span class="p">:</span>
+    <span class="nc">StringLiteral</span> <span class="n">prefix</span>
+    <span class="nc">StringLiteral</span> <span class="n">method</span>
+    <span class="nc">StringLiteral</span> <span class="n">suffix</span>
+</pre></div>
+</div>
+<p>The text of a <code class="docutils literal notranslate"><span class="pre">Label</span></code>. <code class="docutils literal notranslate"><span class="pre">prefix</span></code> is written before the variable, and <code class="docutils literal notranslate"><span class="pre">suffix</span></code>
+after it. In the example, when <code class="docutils literal notranslate"><span class="pre">turn</span></code> is 3 you see “Turn 3 of 10”.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">method</span></code>, the label calls that method of the variable and writes what
+it returns. <code class="docutils literal notranslate"><span class="pre">Text{method:</span> <span class="pre">&quot;size&quot;}</span></code> on a list writes how many elements it
+has.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">turn</span> <span class="o">-&gt;</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"Turn "</span><span class="p">,</span> <span class="n">suffix</span><span class="p">:</span> <span class="s2">" of 10"</span><span class="p">}</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section class="rl-type rl-cls" id="label">
+<h3>Label<a class="headerlink" href="#label" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a> <span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Label</span>
+</pre></div>
+</div>
+<p>Writes a variable of the game as text. In the example, you see “Turn 3” and
+under it “2 units”.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#column"><span class="nc">Column</span></a><span class="o">&lt;</span>
+        <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"turn"</span><span class="p">,</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"Turn "</span><span class="p">}</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+        <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"units"</span><span class="p">,</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{</span><span class="n">method</span><span class="p">:</span> <span class="s2">"size"</span><span class="p">,</span> <span class="n">suffix</span><span class="p">:</span> <span class="s2">" units"</span><span class="p">}</span><span class="o">&gt;&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="paragraph">
+<h3>Paragraph<a class="headerlink" href="#paragraph" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">Width</span><span class="o">&gt;</span> <span class="nc">Paragraph</span>
+</pre></div>
+</div>
+<p>Writes a text on several lines. A new line starts after <code class="docutils literal notranslate"><span class="pre">Width</span></code> pixels.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"story"</span><span class="p">,</span> <a href="#paragraph"><span class="nc">Paragraph</span></a><span class="o">&lt;</span><span class="mi">220</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="enumlabel">
+<h3>EnumLabel<a class="headerlink" href="#enumlabel" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">EnumLabel</span>
+</pre></div>
+</div>
+<p>Writes a variable whose type is an enum, by its name. In the example, when
+<code class="docutils literal notranslate"><span class="pre">color</span></code> is <code class="docutils literal notranslate"><span class="pre">Color::red</span></code> you see “red”.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"color"</span><span class="p">,</span> <a href="#enumlabel"><span class="nc">EnumLabel</span></a><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="style">
+<h3>Style<a class="headerlink" href="#style" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Style</span><span class="p">:</span>
+    <span class="nc">StringLiteral</span> <span class="n">text</span>
+    <a href="theme.html#color"><span class="nc">Color</span></a> <span class="n">color</span>
+</pre></div>
+</div>
+<p>The text and the background color of a <code class="docutils literal notranslate"><span class="pre">Square</span></code>. Leave out what you do not
+need: <code class="docutils literal notranslate"><span class="pre">Style{}</span></code> is an empty square with the usual color.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#row"><span class="nc">Row</span></a><span class="o">&lt;</span><a href="#square"><span class="nc">Square</span></a><span class="o">&lt;</span><a href="#style"><span class="nc">Style</span></a><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"X"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">red</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"turn"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+</section>
+<section class="rl-type rl-cls" id="square">
+<h3>Square<a class="headerlink" href="#square" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#style"><span class="nc">Style</span></a> <span class="nc">S</span><span class="o">&gt;</span> <span class="nc">Square</span>
+</pre></div>
+</div>
+<p>Draws a colored square with a text in the middle. It is always the same, and
+shows no variable of the game. In a <code class="docutils literal notranslate"><span class="pre">Switch</span></code>, a variable chooses which square
+you see.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#row"><span class="nc">Row</span></a><span class="o">&lt;</span><a href="#square"><span class="nc">Square</span></a><span class="o">&lt;</span><a href="#style"><span class="nc">Style</span></a><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"X"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">red</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"turn"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#clickable"><code class="docutils literal notranslate"><span class="pre">Clickable</span></code></a>, <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="caption">
+<h3>Caption<a class="headerlink" href="#caption" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">Title</span><span class="o">&gt;</span> <span class="nc">Caption</span>
+</pre></div>
+</div>
+<p>Writes a text that is always the same.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#column"><span class="nc">Column</span></a><span class="o">&lt;</span><a href="#caption"><span class="nc">Caption</span></a><span class="o">&lt;</span><span class="s2">"My game"</span><span class="o">&gt;</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="unseen">
+<h3>Unseen<a class="headerlink" href="#unseen" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Unseen</span>
+</pre></div>
+</div>
+<p>Shows nothing. In a <code class="docutils literal notranslate"><span class="pre">Column</span></code> or a <code class="docutils literal notranslate"><span class="pre">Row</span></code> it leaves no gap.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Unit</span><span class="p">.</span><span class="n">id</span> <span class="o">-&gt;</span> <a href="#unseen"><span class="nc">Unseen</span></a>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+</section>
+<section id="shapes-and-pictures">
+<h2>Shapes and pictures<a class="headerlink" href="#shapes-and-pictures" title="Link to this heading"></a></h2>
+<section class="rl-type rl-cls" id="circle">
+<h3>Circle<a class="headerlink" href="#circle" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Circle</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">radius</span>
+    <span class="nc">Int</span> <span class="n">width</span>
+    <a href="theme.html#color"><span class="nc">Color</span></a> <span class="n">color</span>
+</pre></div>
+</div>
+<p>A circle, with its radius in pixels. <code class="docutils literal notranslate"><span class="pre">width</span></code> is how thick the line is: with
+0, the circle is filled. The example shows a red disc, and a circle of which
+only the border is red.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#row"><span class="nc">Row</span></a><span class="o">&lt;</span>
+        <a href="#ring"><span class="nc">Ring</span></a><span class="o">&lt;</span><a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">red</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span>
+        <a href="#ring"><span class="nc">Ring</span></a><span class="o">&lt;</span><a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">red</span><span class="p">}</span><span class="o">&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section class="rl-type rl-cls" id="ring">
+<h3>Ring<a class="headerlink" href="#ring" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#circle"><span class="nc">Circle</span></a> <span class="nc">C</span><span class="o">&gt;</span> <span class="nc">Ring</span>
+</pre></div>
+</div>
+<p>Draws a circle. It is always the same, and shows no variable of the game.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#row"><span class="nc">Row</span></a><span class="o">&lt;</span><a href="#ring"><span class="nc">Ring</span></a><span class="o">&lt;</span><a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">orange</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"turn"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#clickable"><code class="docutils literal notranslate"><span class="pre">Clickable</span></code></a>, <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="rectangle">
+<h3>Rectangle<a class="headerlink" href="#rectangle" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Rectangle</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">width</span>
+    <span class="nc">Int</span> <span class="n">height</span>
+    <a href="theme.html#color"><span class="nc">Color</span></a> <span class="n">color</span>
+</pre></div>
+</div>
+<p>A rectangle, with its size in pixels. Without a color, it has the color of
+an empty <code class="docutils literal notranslate"><span class="pre">Square</span></code>.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#filled"><span class="nc">Filled</span></a><span class="o">&lt;</span><a href="#rectangle"><span class="nc">Rectangle</span></a><span class="p">{</span><span class="n">width</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">green</span><span class="p">}</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section class="rl-type rl-cls" id="filled">
+<h3>Filled<a class="headerlink" href="#filled" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#rectangle"><span class="nc">Rectangle</span></a> <span class="nc">R</span><span class="o">&gt;</span> <span class="nc">Filled</span>
+</pre></div>
+</div>
+<p>Draws a rectangle filled with a color. In the example it is a green table
+under the board.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span>
+        <a href="#filled"><span class="nc">Filled</span></a><span class="o">&lt;</span><a href="#rectangle"><span class="nc">Rectangle</span></a><span class="p">{</span><span class="n">width</span><span class="p">:</span> <span class="mi">880</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="mi">600</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">green</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span>
+        <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#clickable"><code class="docutils literal notranslate"><span class="pre">Clickable</span></code></a>, <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="picture">
+<h3>Picture<a class="headerlink" href="#picture" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">File</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Width</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Height</span><span class="o">&gt;</span> <span class="nc">Picture</span>
+</pre></div>
+</div>
+<p>Shows an image file, resized to <code class="docutils literal notranslate"><span class="pre">Width</span></code> by <code class="docutils literal notranslate"><span class="pre">Height</span></code> pixels. If the file is
+missing, you see a box with its name.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span><a href="#picture"><span class="nc">Picture</span></a><span class="o">&lt;</span><span class="s2">"map.png"</span><span class="p">,</span> <span class="mi">880</span><span class="p">,</span> <span class="mi">600</span><span class="o">&gt;</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="pictureof">
+<h3>PictureOf<a class="headerlink" href="#pictureof" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">Pattern</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Width</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Height</span><span class="o">&gt;</span> <span class="nc">PictureOf</span>
+</pre></div>
+</div>
+<p>Draws a variable of the game as an image. What the variable contains
+replaces the <code class="docutils literal notranslate"><span class="pre">{}</span></code> in the name of the file: in the example, when a card is 7
+you see cards/7.png.</p>
+<p>The variable can be a number, a text or an enum. For an enum, its name is
+used.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"card"</span><span class="p">,</span> <a href="#pictureof"><span class="nc">PictureOf</span></a><span class="o">&lt;</span><span class="s2">"cards/{}.png"</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">190</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#clickable"><code class="docutils literal notranslate"><span class="pre">Clickable</span></code></a>, <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+</section>
+<section id="parts-of-the-game">
+<h2>Parts of the game<a class="headerlink" href="#parts-of-the-game" title="Link to this heading"></a></h2>
+<section class="rl-type rl-cls" id="field">
+<h3>Field<a class="headerlink" href="#field" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">Name</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Kinds</span><span class="o">&gt;</span> <span class="nc">Field</span><span class="p">:</span>
+    <span class="nc">Kinds</span> <span class="n">children</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Shows one field of a class. It looks as the rule for that field says. To
+choose another look only here, write a widget after the name.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#column"><span class="nc">Column</span></a><span class="o">&lt;</span>
+        <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span><span class="p">,</span>
+        <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"turn"</span><span class="p">,</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"Turn "</span><span class="p">}</span><span class="o">&gt;&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="namedfields">
+<h3>NamedFields<a class="headerlink" href="#namedfields" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">Count</span><span class="p">,</span> <span class="nc">StringLiteral</span><span class="p">[</span><span class="nc">Count</span><span class="p">]</span> <span class="nc">Names</span><span class="o">&gt;</span> <span class="nc">NamedFields</span>
+</pre></div>
+</div>
+<p>Shows some fields of a class, in the order of the list. The name of each
+field is written before it.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#namedfields"><span class="nc">NamedFields</span></a><span class="o">&lt;</span><span class="p">[</span><span class="s2">"turn"</span><span class="p">,</span> <span class="s2">"score"</span><span class="p">]</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="fields">
+<h3>Fields<a class="headerlink" href="#fields" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Kinds</span><span class="o">&gt;</span> <span class="nc">Fields</span><span class="p">:</span>
+    <span class="nc">Kinds</span> <span class="n">children</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Shows all the fields of a class, with their names. This is what a class
+without a rule looks like, so you rarely write it. When you do, give one
+widget for each field, in order.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="c1"># the four fields of a Player: name, health, coins, color</span>
+    <span class="nc">Player</span> <span class="o">-&gt;</span> <a href="#fields"><span class="nc">Fields</span></a><span class="o">&lt;</span><a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{}</span><span class="o">&gt;</span><span class="p">,</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{}</span><span class="o">&gt;</span><span class="p">,</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{}</span><span class="o">&gt;</span><span class="p">,</span> <a href="#enumlabel"><span class="nc">EnumLabel</span></a><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+</section>
+<section id="showing-part-of-the-time-and-to-one-player">
+<h2>Showing part of the time, and to one player<a class="headerlink" href="#showing-part-of-the-time-and-to-one-player" title="Link to this heading"></a></h2>
+<p>These widgets call a function that you write. It takes the game, or the part of
+the game that the rule is about: for <code class="docutils literal notranslate"><span class="pre">Unit</span> <span class="pre">-&gt;</span> <span class="pre">...</span></code>, it takes a <code class="docutils literal notranslate"><span class="pre">Unit</span></code>.</p>
+<p>If players must see different things, add an <code class="docutils literal notranslate"><span class="pre">Int</span></code> as the last argument. It
+is the number of the player who is looking. It is -1 for somebody who sees
+only what is public, and -2 for somebody who sees everything. The functions
+that return a pixel can have it too.</p>
+<section class="rl-type rl-cls" id="when">
+<h3>When<a class="headerlink" href="#when" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Otherwise</span><span class="o">&gt;</span> <span class="nc">When</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+    <span class="nc">Otherwise</span> <span class="n">otherwise</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Shows the first widget while a function returns true, and the second one
+while it returns false. Without a second widget, it shows nothing instead.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">is_last</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">game</span><span class="p">.</span><span class="n">turn</span> <span class="o">==</span> <span class="mi">10</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#when"><span class="nc">When</span></a><span class="o">&lt;</span><span class="n">is_last</span><span class="p">,</span> <a href="#caption"><span class="nc">Caption</span></a><span class="o">&lt;</span><span class="s2">"Last turn"</span><span class="o">&gt;</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"turn"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="switch">
+<h3>Switch<a class="headerlink" href="#switch" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Kinds</span><span class="o">&gt;</span> <span class="nc">Switch</span><span class="p">:</span>
+    <span class="nc">Kinds</span> <span class="n">children</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Shows one of its widgets. A variable of the game chooses which one.</p>
+<p>In the example, each square of <code class="docutils literal notranslate"><span class="pre">board</span></code> is a <code class="docutils literal notranslate"><span class="pre">BInt&lt;0,</span> <span class="pre">3&gt;</span></code>, so it is 0, 1 or 2.
+When it is 0 you see the first widget, an empty square. When it is 1 you see the
+second, a red X, and when it is 2 the third, an O.</p>
+<p>The variable must be a <code class="docutils literal notranslate"><span class="pre">BInt</span></code> or an enum. Write one widget for each number that
+it can be, starting from the smallest, or for each name of the enum, in order.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Mark</span> <span class="o">=</span> <a href="#switch"><span class="nc">Switch</span></a><span class="o">&lt;</span>
+    <a href="#square"><span class="nc">Square</span></a><span class="o">&lt;</span><a href="#style"><span class="nc">Style</span></a><span class="p">{}</span><span class="o">&gt;</span><span class="p">,</span>
+    <a href="#square"><span class="nc">Square</span></a><span class="o">&lt;</span><a href="#style"><span class="nc">Style</span></a><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"X"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">red</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span>
+    <a href="#square"><span class="nc">Square</span></a><span class="o">&lt;</span><a href="#style"><span class="nc">Style</span></a><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"O"</span><span class="p">}</span><span class="o">&gt;</span>
+<span class="o">&gt;</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">[</span><span class="nc">Int</span><span class="p">][</span><span class="nc">Int</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">Mark</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#clickable"><code class="docutils literal notranslate"><span class="pre">Clickable</span></code></a>, <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="computed">
+<h3>Computed<a class="headerlink" href="#computed" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">Computed</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Shows what a function returns, using the widget <code class="docutils literal notranslate"><span class="pre">K</span></code>. If the function has a
+precondition, nothing is shown while it is false.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">turns_left</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="mi">10</span> <span class="o">-</span> <span class="n">game</span><span class="p">.</span><span class="n">turn</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#computed"><span class="nc">Computed</span></a><span class="o">&lt;</span><span class="n">turns_left</span><span class="p">,</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{</span><span class="n">suffix</span><span class="p">:</span> <span class="s2">" turns left"</span><span class="p">}</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="computedfor">
+<h3>ComputedFor<a class="headerlink" href="#computedfor" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="p">,</span> <a href="ui_value.html#uivalue"><span class="nc">UIValue</span></a><span class="p">...</span> <span class="nc">Args</span><span class="o">&gt;</span> <span class="nc">ComputedFor</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+    <span class="nc">Args</span> <span class="n">args</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Shows what a function returns, as <code class="docutils literal notranslate"><span class="pre">Computed</span></code> does, but the function takes
+more numbers after the game. They are written as the arguments of a click
+are. In the example, the number is the selected unit, so this shows its
+health.</p>
+<p>While no unit is selected, nothing is shown.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">health_of</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">unit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="n">unit</span><span class="p">].</span><span class="n">health</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#computedfor"><span class="nc">ComputedFor</span></a><span class="o">&lt;</span><span class="n">health_of</span><span class="p">,</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"Health "</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span> <a href="ui_value.html#selected"><span class="nc">Selected</span></a><span class="o">&lt;</span><span class="s2">"unit"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="disc">
+<h3>Disc<a class="headerlink" href="#disc" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <a href="#circle"><span class="nc">Circle</span></a> <span class="nc">C</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">Disc</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Draws a circle with a widget in the middle. A function gives the radius in
+pixels, and the radius of <code class="docutils literal notranslate"><span class="pre">C</span></code> is not used. In the example, a unit with more
+health gets a larger circle.</p>
+<p>If the function has a precondition, nothing is shown while it is false.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">size_of</span><span class="p">(</span><span class="nc">Unit</span> <span class="n">unit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="mi">10</span> <span class="o">+</span> <span class="n">unit</span><span class="p">.</span><span class="n">health</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Unit</span> <span class="o">-&gt;</span> <a href="#disc"><span class="nc">Disc</span></a><span class="o">&lt;</span><span class="n">size_of</span><span class="p">,</span> <a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">color</span><span class="p">:</span> <span class="n">blue</span><span class="p">},</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"health"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#clickable"><code class="docutils literal notranslate"><span class="pre">Clickable</span></code></a>, <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="stroke">
+<h3>Stroke<a class="headerlink" href="#stroke" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Stroke</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">width</span>
+    <a href="theme.html#color"><span class="nc">Color</span></a> <span class="n">color</span>
+</pre></div>
+</div>
+<p>How to draw a <code class="docutils literal notranslate"><span class="pre">Polygon</span></code>. <code class="docutils literal notranslate"><span class="pre">width</span></code> is how thick the line is: with 0, the shape
+is filled.</p>
+</section>
+<section class="rl-type rl-cls" id="polygon">
+<h3>Polygon<a class="headerlink" href="#polygon" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <a href="#stroke"><span class="nc">Stroke</span></a> <span class="nc">S</span><span class="o">&gt;</span> <span class="nc">Polygon</span>
+</pre></div>
+</div>
+<p>Draws a shape. A function returns its corners, in order, as a list of any
+class with the fields <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>. In the example it is a blue triangle.</p>
+<p>The corners are pixels from the top left of the <code class="docutils literal notranslate"><span class="pre">Layers</span></code> that holds the
+shape. In a <code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code> they are counted from the place of the element. If
+the function has a precondition, nothing is shown while it is false.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">shore</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Pixel</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">corners</span> <span class="p">:</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Pixel</span><span class="o">&gt;</span>
+    <span class="n">corners</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">pixel</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">corners</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">pixel</span><span class="p">(</span><span class="mi">56</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+    <span class="n">corners</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">pixel</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+    <span class="kr">return</span> <span class="n">corners</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span><a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span><span class="p">,</span> <a href="#polygon"><span class="nc">Polygon</span></a><span class="o">&lt;</span><span class="n">shore</span><span class="p">,</span> <a href="#stroke"><span class="nc">Stroke</span></a><span class="p">{</span><span class="n">color</span><span class="p">:</span> <span class="n">blue</span><span class="p">}</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="owneronly">
+<h3>OwnerOnly<a class="headerlink" href="#owneronly" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Otherwise</span><span class="o">&gt;</span> <span class="nc">OwnerOnly</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+    <span class="nc">Otherwise</span> <span class="n">otherwise</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Shows the first widget to the player who owns something, and the second one
+to the others. Without a second widget, the others see nothing. Use it for
+the cards in a hand.</p>
+<p>What is drawn must have a field <code class="docutils literal notranslate"><span class="pre">owner</span></code>, with the number of the player, or
+-1 when everyone can see it. <code class="docutils literal notranslate"><span class="pre">HiddenInformation</span></code> has one.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <a href="../hidden.html#hiddeninformation"><span class="nc">HiddenInformation</span></a><span class="o">&lt;</span><span class="nc">Card</span><span class="o">&gt;</span> <span class="o">-&gt;</span> <span class="nc">OwnerOnly</span><span class="o">&lt;</span><a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"value"</span><span class="o">&gt;</span><span class="p">,</span> <a href="#caption"><span class="nc">Caption</span></a><span class="o">&lt;</span><span class="s2">"a card"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+</section>
+<section id="layout">
+<h2>Layout<a class="headerlink" href="#layout" title="Link to this heading"></a></h2>
+<section class="rl-type rl-cls" id="column">
+<h3>Column<a class="headerlink" href="#column" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Kinds</span><span class="o">&gt;</span> <span class="nc">Column</span><span class="p">:</span>
+    <span class="nc">Kinds</span> <span class="n">children</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Puts widgets one under the other.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#column"><span class="nc">Column</span></a><span class="o">&lt;</span><a href="#caption"><span class="nc">Caption</span></a><span class="o">&lt;</span><span class="s2">"My game"</span><span class="o">&gt;</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"score"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="row">
+<h3>Row<a class="headerlink" href="#row" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Kinds</span><span class="o">&gt;</span> <span class="nc">Row</span><span class="p">:</span>
+    <span class="nc">Kinds</span> <span class="n">children</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Puts widgets side by side.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#row"><span class="nc">Row</span></a><span class="o">&lt;</span><a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"score"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="wrap">
+<h3>Wrap<a class="headerlink" href="#wrap" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">Width</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Kinds</span><span class="o">&gt;</span> <span class="nc">Wrap</span><span class="p">:</span>
+    <span class="nc">Kinds</span> <span class="n">children</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Puts widgets side by side, and starts a new line after <code class="docutils literal notranslate"><span class="pre">Width</span></code> pixels. A
+list or a row of buttons inside of it can also continue on the next line.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#wrap"><span class="nc">Wrap</span></a><span class="o">&lt;</span><span class="mi">300</span><span class="p">,</span> <a href="#legalbuttons"><span class="nc">LegalButtons</span></a><span class="o">&lt;</span><span class="nc">GameWait</span><span class="p">,</span> <span class="nc">GamePaint</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="layers">
+<h3>Layers<a class="headerlink" href="#layers" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Kinds</span><span class="o">&gt;</span> <span class="nc">Layers</span><span class="p">:</span>
+    <span class="nc">Kinds</span> <span class="n">children</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Draws widgets on top of each other. The first is at the bottom.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span><a href="#picture"><span class="nc">Picture</span></a><span class="o">&lt;</span><span class="s2">"map.png"</span><span class="p">,</span> <span class="mi">880</span><span class="p">,</span> <span class="mi">600</span><span class="o">&gt;</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"score"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="grid">
+<h3>Grid<a class="headerlink" href="#grid" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">Columns</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Kinds</span><span class="o">&gt;</span> <span class="nc">Grid</span><span class="p">:</span>
+    <span class="nc">Kinds</span> <span class="n">children</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Shows an array in rows, with <code class="docutils literal notranslate"><span class="pre">Columns</span></code> elements in each. The elements look
+as their rule says, or as the widget after <code class="docutils literal notranslate"><span class="pre">Columns</span></code>.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="c1"># two rows of three</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">hand</span> <span class="o">-&gt;</span> <a href="#grid"><span class="nc">Grid</span></a><span class="o">&lt;</span><span class="mi">3</span><span class="p">,</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{}</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="grid2d">
+<h3>Grid2D<a class="headerlink" href="#grid2d" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Grid2D</span>
+</pre></div>
+</div>
+<p>Shows a board: an array of rows, such as <code class="docutils literal notranslate"><span class="pre">Int[3][3]</span></code>. The squares look as
+their own rule says.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span> <span class="o">-&gt;</span> <a href="#grid2d"><span class="nc">Grid2D</span></a>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">[</span><span class="nc">Int</span><span class="p">][</span><span class="nc">Int</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{}</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="list">
+<h3>List<a class="headerlink" href="#list" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Kinds</span><span class="o">&gt;</span> <span class="nc">List</span><span class="p">:</span>
+    <span class="nc">Kinds</span> <span class="n">children</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Shows the elements of a list one under the other. They look as their rule
+says, or as the widget that you write here.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"units"</span><span class="p">,</span> <a href="#list"><span class="nc">List</span></a><span class="o">&lt;</span><a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"health"</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="scatter">
+<h3>Scatter<a class="headerlink" href="#scatter" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Y</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Kinds</span><span class="o">&gt;</span> <span class="nc">Scatter</span><span class="p">:</span>
+    <span class="nc">Kinds</span> <span class="n">children</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Puts each element of a list on a square of a board. <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">Y</span></code> are the
+names of the fields of the element that hold its column and its row. Write
+it after the board in <code class="docutils literal notranslate"><span class="pre">Layers</span></code>, to draw the pieces over it.</p>
+<p>The elements look as their rule says, or as the widget after <code class="docutils literal notranslate"><span class="pre">Y</span></code>.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span>
+        <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="p">,</span> <a href="#grid2d"><span class="nc">Grid2D</span></a><span class="o">&gt;</span><span class="p">,</span>
+        <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"units"</span><span class="p">,</span> <a href="#scatter"><span class="nc">Scatter</span></a><span class="o">&lt;</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"health"</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="placed">
+<h3>Placed<a class="headerlink" href="#placed" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Function</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">Y</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Kinds</span><span class="o">&gt;</span> <span class="nc">Placed</span><span class="p">:</span>
+    <span class="nc">Kinds</span> <span class="n">children</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Puts each element of a list at a pixel, for example on a map. Two functions
+give the pixel: one returns x and the other y. They take the game and the
+number of the element, starting from 0.</p>
+<p>Elements at the same pixel go side by side, unless it is in a <code class="docutils literal notranslate"><span class="pre">Stacked</span></code>. If
+a function has a precondition, the elements for which it is false are not
+shown.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">unit_x</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">unit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="n">unit</span><span class="p">].</span><span class="n">x</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+
+<span class="kn">fun</span> <span class="n">unit_y</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">unit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="n">unit</span><span class="p">].</span><span class="n">y</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span>
+        <a href="#picture"><span class="nc">Picture</span></a><span class="o">&lt;</span><span class="s2">"map.png"</span><span class="p">,</span> <span class="mi">880</span><span class="p">,</span> <span class="mi">600</span><span class="o">&gt;</span><span class="p">,</span>
+        <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"units"</span><span class="p">,</span> <a href="#placed"><span class="nc">Placed</span></a><span class="o">&lt;</span><span class="n">unit_x</span><span class="p">,</span> <span class="n">unit_y</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"health"</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>, <a class="reference internal" href="#placement"><code class="docutils literal notranslate"><span class="pre">Placement</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="placedat">
+<h3>PlacedAt<a class="headerlink" href="#placedat" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a><span class="p">...</span> <span class="nc">Kinds</span><span class="o">&gt;</span> <span class="nc">PlacedAt</span><span class="p">:</span>
+    <span class="nc">Kinds</span> <span class="n">children</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Puts each element of a list at a pixel, as <code class="docutils literal notranslate"><span class="pre">Placed</span></code> does, but with one
+function. It returns any class with the fields <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">x</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+
+<span class="kn">fun</span> <span class="n">unit_at</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">unit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">place</span> <span class="p">:</span> <span class="nc">Pixel</span>
+    <span class="n">place</span><span class="p">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="n">unit</span><span class="p">].</span><span class="n">x</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+    <span class="n">place</span><span class="p">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="n">unit</span><span class="p">].</span><span class="n">y</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+    <span class="kr">return</span> <span class="n">place</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span>
+        <a href="#picture"><span class="nc">Picture</span></a><span class="o">&lt;</span><span class="s2">"map.png"</span><span class="p">,</span> <span class="mi">880</span><span class="p">,</span> <span class="mi">600</span><span class="o">&gt;</span><span class="p">,</span>
+        <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"units"</span><span class="p">,</span> <a href="#placedat"><span class="nc">PlacedAt</span></a><span class="o">&lt;</span><span class="n">unit_at</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"health"</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>, <a class="reference internal" href="#placement"><code class="docutils literal notranslate"><span class="pre">Placement</span></code></a>.</p>
+</section>
+<section class="rl-type rl-trait" id="placement">
+<h3>Placement<a class="headerlink" href="#placement" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Placement</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">is_placement</span><span class="p">(</span><span class="nc">T</span> <span class="n">kind</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>What you can put in a <code class="docutils literal notranslate"><span class="pre">Stacked</span></code> or in an <code class="docutils literal notranslate"><span class="pre">EveryIndex</span></code>: a <code class="docutils literal notranslate"><span class="pre">Placed</span></code>, a <code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code>,
+or the other of the two.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="#everyindex"><code class="docutils literal notranslate"><span class="pre">EveryIndex</span></code></a>, <a class="reference internal" href="#placed"><code class="docutils literal notranslate"><span class="pre">Placed</span></code></a>, <a class="reference internal" href="#placedat"><code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code></a>, <a class="reference internal" href="#stacked"><code class="docutils literal notranslate"><span class="pre">Stacked</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="stacked">
+<h3>Stacked<a class="headerlink" href="#stacked" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#placement"><span class="nc">Placement</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">Stacked</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Draws the elements of a <code class="docutils literal notranslate"><span class="pre">Placed</span></code> or a <code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code> that are at the same pixel
+on top of each other. Without it, they go side by side. <code class="docutils literal notranslate"><span class="pre">unit_at</span></code> is the
+function in the example of <code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code>.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">units</span> <span class="o">-&gt;</span> <a href="#stacked"><span class="nc">Stacked</span></a><span class="o">&lt;</span><a href="#placedat"><span class="nc">PlacedAt</span></a><span class="o">&lt;</span><span class="n">unit_at</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"health"</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>, <a class="reference internal" href="#placement"><code class="docutils literal notranslate"><span class="pre">Placement</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="everyindex">
+<h3>EveryIndex<a class="headerlink" href="#everyindex" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#placement"><span class="nc">Placement</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">EveryIndex</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>For a list inside of a list. The function of a <code class="docutils literal notranslate"><span class="pre">Placed</span></code> or a <code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code>
+normally takes only the number of the element. In an <code class="docutils literal notranslate"><span class="pre">EveryIndex</span></code> it also
+takes the numbers of the lists around it, first the outermost. In the
+example, <code class="docutils literal notranslate"><span class="pre">card_at</span></code> takes the number of the player and the number of the
+card.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">card_at</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">player</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">card</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">place</span> <span class="p">:</span> <span class="nc">Pixel</span>
+    <span class="n">place</span><span class="p">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">card</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+    <span class="n">place</span><span class="p">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">player</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+    <span class="kr">return</span> <span class="n">place</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">players</span><span class="p">[</span><span class="nc">Int</span><span class="p">].</span><span class="n">cards</span> <span class="o">-&gt;</span> <a href="#everyindex"><span class="nc">EveryIndex</span></a><span class="o">&lt;</span><a href="#placedat"><span class="nc">PlacedAt</span></a><span class="o">&lt;</span><span class="n">card_at</span><span class="p">,</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{}</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>, <a class="reference internal" href="#placement"><code class="docutils literal notranslate"><span class="pre">Placement</span></code></a>.</p>
+</section>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Columns</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Rows</span><span class="o">&gt;</span> <span class="n">matrix_layout</span><span class="p">(</span>
+    <span class="nc">T</span><span class="p">[</span><span class="nc">Columns</span><span class="p">][</span><span class="nc">Rows</span><span class="p">]</span> <span class="n">matrix</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="#grid"><span class="nc">Grid</span></a><span class="o">&lt;</span><span class="mi">1</span><span class="p">,</span> <a href="#grid"><span class="nc">Grid</span></a><span class="o">&lt;</span><span class="nc">Columns</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p>Returns the two grids that draw a <code class="docutils literal notranslate"><span class="pre">Grid2D</span></code>: one for the rows, and one for the
+squares of a row.</p>
+</div>
+</section>
+</section>
+<section id="decoration">
+<h2>Decoration<a class="headerlink" href="#decoration" title="Link to this heading"></a></h2>
+<section class="rl-type rl-cls" id="titled">
+<h3>Titled<a class="headerlink" href="#titled" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">Title</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">Titled</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Writes a text before a widget.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#titled"><span class="nc">Titled</span></a><span class="o">&lt;</span><span class="s2">"Turn "</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"turn"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="area">
+<h3>Area<a class="headerlink" href="#area" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Area</span><span class="p">:</span>
+    <span class="c1"># the smallest size of the box</span>
+    <span class="nc">Int</span> <span class="n">width</span>
+    <span class="nc">Int</span> <span class="n">height</span>
+    <span class="c1"># the space between the border and what is inside</span>
+    <span class="nc">Int</span> <span class="n">padding</span>
+    <span class="c1"># how round the corners are</span>
+    <span class="nc">Int</span> <span class="n">radius</span>
+    <span class="c1"># the background. Without it, you see what is behind the box</span>
+    <a href="theme.html#color"><span class="nc">Color</span></a> <span class="n">color</span>
+    <span class="c1"># the line around the box. Without it, there is no line</span>
+    <a href="theme.html#color"><span class="nc">Color</span></a> <span class="n">border</span>
+    <span class="c1"># whether what is inside goes in the middle, instead of the top left</span>
+    <span class="nc">Bool</span> <span class="n">centered</span>
+</pre></div>
+</div>
+<p>The box of a <code class="docutils literal notranslate"><span class="pre">Boxed</span></code>, in pixels.</p>
+</section>
+<section class="rl-type rl-cls" id="boxed">
+<h3>Boxed<a class="headerlink" href="#boxed" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#area"><span class="nc">Area</span></a> <span class="nc">A</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">Boxed</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Draws a box around a widget.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#boxed"><span class="nc">Boxed</span></a><span class="o">&lt;</span><a href="#area"><span class="nc">Area</span></a><span class="p">{</span><span class="n">padding</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">yellow</span><span class="p">},</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"score"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="withsizes">
+<h3>WithSizes<a class="headerlink" href="#withsizes" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="theme.html#id1"><span class="nc">Sizes</span></a> <span class="nc">S</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">WithSizes</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Changes the sizes, the font or the text color of the widgets inside.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#withsizes"><span class="nc">WithSizes</span></a><span class="o">&lt;</span><a href="theme.html#id1"><span class="nc">Sizes</span></a><span class="p">{</span><span class="n">font</span><span class="p">:</span> <span class="mi">44</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="n">bold</span><span class="p">},</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"score"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="framed">
+<h3>Framed<a class="headerlink" href="#framed" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">Framed</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Draws a widget on the background of a button. With a <code class="docutils literal notranslate"><span class="pre">WithEvents</span></code> around it,
+you get a button that shows anything, not only a text.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#withevents"><span class="nc">WithEvents</span></a><span class="o">&lt;</span><a href="#framed"><span class="nc">Framed</span></a><span class="o">&lt;</span><a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"score"</span><span class="o">&gt;&gt;</span><span class="p">,</span> <a href="event.html#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">GameWait</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#clickable"><code class="docutils literal notranslate"><span class="pre">Clickable</span></code></a>, <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="unmarked">
+<h3>Unmarked<a class="headerlink" href="#unmarked" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">Unmarked</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Leaves out the borders that show what can be clicked. Use it when nearly
+everything can. The borders of what is selected and of what is under the
+mouse stay.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#unmarked"><span class="nc">Unmarked</span></a><span class="o">&lt;</span><a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="tooltip">
+<h3>Tooltip<a class="headerlink" href="#tooltip" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">Name</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">Tooltip</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Shows a widget beside the mouse, while the mouse is over something. An
+<code class="docutils literal notranslate"><span class="pre">OnHover</span></code> with the same name says over what. In the example, you see the
+health of the unit under the mouse.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">health_of</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">unit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="n">unit</span><span class="p">].</span><span class="n">health</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span>
+        <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"units"</span><span class="o">&gt;</span><span class="p">,</span>
+        <a href="#tooltip"><span class="nc">Tooltip</span></a><span class="o">&lt;</span><span class="s2">"looked"</span><span class="p">,</span> <a href="#computedfor"><span class="nc">ComputedFor</span></a><span class="o">&lt;</span><span class="n">health_of</span><span class="p">,</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{}</span><span class="o">&gt;</span><span class="p">,</span> <a href="ui_value.html#selected"><span class="nc">Selected</span></a><span class="o">&lt;</span><span class="s2">"looked"</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;</span>
+    <span class="nc">Unit</span> <span class="o">-&gt;</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"color"</span><span class="p">,</span> <a href="#switch"><span class="nc">Switch</span></a><span class="o">&lt;</span><a href="#square"><span class="nc">Square</span></a><span class="o">&lt;</span><a href="#style"><span class="nc">Style</span></a><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"R"</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span> <a href="#square"><span class="nc">Square</span></a><span class="o">&lt;</span><a href="#style"><span class="nc">Style</span></a><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"B"</span><span class="p">}</span><span class="o">&gt;&gt;&gt;</span>
+
+<span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">I</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="nc">I</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="event.html#onhover"><span class="nc">OnHover</span></a><span class="o">&lt;</span><a href="event.html#select"><span class="nc">Select</span></a><span class="o">&lt;</span><span class="s2">"looked"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">I</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+</section>
+<section id="clicks">
+<h2>Clicks<a class="headerlink" href="#clicks" title="Link to this heading"></a></h2>
+<section class="rl-type rl-cls" id="button">
+<h3>Button<a class="headerlink" href="#button" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">Title</span><span class="p">,</span> <a href="event.html#event"><span class="nc">Event</span></a><span class="p">...</span> <span class="nc">Handlers</span><span class="o">&gt;</span> <span class="nc">Button</span><span class="p">:</span>
+    <span class="nc">Handlers</span> <span class="n">handlers</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>A button with a text. The events after the text say what it does.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#column"><span class="nc">Column</span></a><span class="o">&lt;</span><a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span><span class="p">,</span> <a href="#button"><span class="nc">Button</span></a><span class="o">&lt;</span><span class="s2">"I am done"</span><span class="p">,</span> <a href="event.html#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">GameWait</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#clickable"><code class="docutils literal notranslate"><span class="pre">Clickable</span></code></a>, <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>, <a class="reference internal" href="emittable.html#hasevents"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">HasEvents</span></code></span></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="withevents">
+<h3>WithEvents<a class="headerlink" href="#withevents" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="p">,</span> <a href="event.html#event"><span class="nc">Event</span></a><span class="p">...</span> <span class="nc">Handlers</span><span class="o">&gt;</span> <span class="nc">WithEvents</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+    <span class="nc">Handlers</span> <span class="n">handlers</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Makes a widget clickable. Use it for a widget that shows no part of the
+game. For a part of the game, write a rule of <code class="docutils literal notranslate"><span class="pre">simulation_events</span></code> instead.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#withevents"><span class="nc">WithEvents</span></a><span class="o">&lt;</span><a href="#ring"><span class="nc">Ring</span></a><span class="o">&lt;</span><a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">red</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span> <a href="event.html#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">GameWait</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>, <a class="reference internal" href="emittable.html#hasevents"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">HasEvents</span></code></span></a>.</p>
+</section>
+</section>
+<section id="buttons-made-from-actions">
+<h2>Buttons made from actions<a class="headerlink" href="#buttons-made-from-actions" title="Link to this heading"></a></h2>
+<section class="rl-type rl-cls" id="actionbuttons">
+<h3>ActionButtons<a class="headerlink" href="#actionbuttons" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Actions</span><span class="p">...</span><span class="o">&gt;</span> <span class="nc">ActionButtons</span><span class="p">:</span>
+    <span class="nc">Actions</span> <span class="n">items</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Makes buttons for actions. The text comes from the name of the action:
+<code class="docutils literal notranslate"><span class="pre">GameEndMove</span></code> gives “End move”.</p>
+<p>If the action has an argument, you get a button for each of its values. If
+it has more than one, <code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">argument</span></code> must say where the others come from. A
+button that is not legal now is pale.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#column"><span class="nc">Column</span></a><span class="o">&lt;</span><a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span><span class="p">,</span> <a href="#actionbuttons"><span class="nc">ActionButtons</span></a><span class="o">&lt;</span><span class="nc">GameEndMove</span><span class="p">,</span> <span class="nc">GamePaint</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="legalbuttons">
+<h3>LegalButtons<a class="headerlink" href="#legalbuttons" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Actions</span><span class="p">...</span><span class="o">&gt;</span> <span class="nc">LegalButtons</span><span class="p">:</span>
+    <span class="nc">Actions</span> <span class="n">items</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>Makes the same buttons as <code class="docutils literal notranslate"><span class="pre">ActionButtons</span></code>, but leaves out those that are not
+legal now.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#column"><span class="nc">Column</span></a><span class="o">&lt;</span><a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span><span class="p">,</span> <a href="#legalbuttons"><span class="nc">LegalButtons</span></a><span class="o">&lt;</span><span class="nc">GameEndMove</span><span class="p">,</span> <span class="nc">GamePaint</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="actionspots">
+<h3>ActionSpots<a class="headerlink" href="#actionspots" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Action</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">Y</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">ActionSpots</span><span class="p">:</span>
+    <span class="nc">Action</span> <span class="n">action</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Shows where an action can be made, and makes it when you click there. Every
+legal choice of the arguments gets a spot. In the example, there is a circle
+on each square that can be marked.</p>
+<p>Two functions give the pixel of a spot, one for x and one for y. They take
+the game and the arguments of the action. Spots at the same pixel go side by
+side. If <code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">argument</span></code> has a rule for an argument, the spots use only that
+value.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">square_x</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">y</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+
+<span class="kn">fun</span> <span class="n">square_y</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">y</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span>
+        <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span><span class="p">,</span>
+        <a href="#actionspots"><span class="nc">ActionSpots</span></a><span class="o">&lt;</span><span class="nc">GameMark</span><span class="p">,</span> <span class="n">square_x</span><span class="p">,</span> <span class="n">square_y</span><span class="p">,</span> <a href="#ring"><span class="nc">Ring</span></a><span class="o">&lt;</span><a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span><span class="o">&gt;&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="actionspotsat">
+<h3>ActionSpotsAt<a class="headerlink" href="#actionspotsat" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Action</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">ActionSpotsAt</span><span class="p">:</span>
+    <span class="nc">Action</span> <span class="n">action</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Shows where an action can be made, as <code class="docutils literal notranslate"><span class="pre">ActionSpots</span></code> does, but with one
+function for the pixel. It returns any class with the fields <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>, as
+in <code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code>.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">square_at</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">y</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">place</span> <span class="p">:</span> <span class="nc">Pixel</span>
+    <span class="n">place</span><span class="p">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+    <span class="n">place</span><span class="p">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+    <span class="kr">return</span> <span class="n">place</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span>
+        <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span><span class="p">,</span>
+        <a href="#actionspotsat"><span class="nc">ActionSpotsAt</span></a><span class="o">&lt;</span><span class="nc">GameMark</span><span class="p">,</span> <span class="n">square_at</span><span class="p">,</span> <a href="#ring"><span class="nc">Ring</span></a><span class="o">&lt;</span><a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span><span class="o">&gt;&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="actiontitle">
+<h3>ActionTitle<a class="headerlink" href="#actiontitle" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ActionTitle</span>
+</pre></div>
+</div>
+<p>Writes the name of an action, such as “End move” for <code class="docutils literal notranslate"><span class="pre">GameEndMove</span></code>. Use it
+in <code class="docutils literal notranslate"><span class="pre">button_content</span></code> and in <code class="docutils literal notranslate"><span class="pre">ActionSpots</span></code>, which show actions.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">button_content</span><span class="p">:</span>
+    <span class="nc">GameEndMove</span> <span class="o">-&gt;</span> <a href="#row"><span class="nc">Row</span></a><span class="o">&lt;</span><a href="#picture"><span class="nc">Picture</span></a><span class="o">&lt;</span><span class="s2">"flag.png"</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="o">&gt;</span><span class="p">,</span> <a href="#actiontitle"><span class="nc">ActionTitle</span></a><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-map" id="button-content">
+<h3>button_content<a class="headerlink" href="#button-content" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">button_content</span> <span class="o">-&gt;</span> <a href="#drawable"><span class="nc">Drawable</span></a><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">T</span> <span class="o">-&gt;</span> <a href="#actiontitle"><span class="nc">ActionTitle</span></a>
+</pre></div>
+</div>
+<p>What a button of <code class="docutils literal notranslate"><span class="pre">ActionButtons</span></code> shows. Without a rule, it is the name of the
+action. The widget shows the action, so a <code class="docutils literal notranslate"><span class="pre">Field</span></code> shows one of its arguments. In
+the example, each button of <code class="docutils literal notranslate"><span class="pre">GamePaint</span></code> shows its color.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">button_content</span><span class="p">:</span>
+    <span class="nc">GameWait</span> <span class="o">-&gt;</span> <a href="#caption"><span class="nc">Caption</span></a><span class="o">&lt;</span><span class="s2">"Stay in the harbor"</span><span class="o">&gt;</span>
+    <span class="nc">GamePaint</span> <span class="o">-&gt;</span> <a href="#row"><span class="nc">Row</span></a><span class="o">&lt;</span><a href="#caption"><span class="nc">Caption</span></a><span class="o">&lt;</span><span class="s2">"Use"</span><span class="o">&gt;</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"color"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="animations">
+<h2>Animations<a class="headerlink" href="#animations" title="Link to this heading"></a></h2>
+<section class="rl-type rl-cls" id="animation">
+<h3>Animation<a class="headerlink" href="#animation" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Action</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="nc">Animation</span><span class="p">:</span>
+    <span class="nc">Action</span> <span class="n">action</span>
+</pre></div>
+</div>
+<p>Plays an animation when an action is made. Put it in a <code class="docutils literal notranslate"><span class="pre">Layers</span></code>, over the board.</p>
+<p>You write a function that returns what to show. It takes the game before the
+action, and the action. What it returns is drawn by the rule for its type. If it
+returns a list, all of its elements play at the same time. In the example, a
+shot goes from one unit to another, and then explodes.</p>
+<p>Pixels are counted from the top left of the <code class="docutils literal notranslate"><span class="pre">Layers</span></code>. The game does not wait for
+the animation, and you can click through it. If the function has a precondition,
+nothing plays while it is false.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">x</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+
+<span class="kn">cls</span> <span class="nc">Shot</span><span class="p">:</span>
+    <span class="nc">Pixel</span> <span class="n">start</span>
+    <span class="nc">Pixel</span> <span class="n">end</span>
+
+<span class="kn">fun</span> <span class="n">pixel_of</span><span class="p">(</span><span class="nc">Unit</span> <span class="n">unit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">place</span> <span class="p">:</span> <span class="nc">Pixel</span>
+    <span class="n">place</span><span class="p">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">unit</span><span class="p">.</span><span class="n">x</span> <span class="o">*</span> <span class="mi">40</span>
+    <span class="n">place</span><span class="p">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">unit</span><span class="p">.</span><span class="n">y</span> <span class="o">*</span> <span class="mi">40</span>
+    <span class="kr">return</span> <span class="n">place</span>
+
+<span class="kn">fun</span> <span class="n">shot</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">GameShoot</span> <span class="n">action</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Shot</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">result</span> <span class="p">:</span> <span class="nc">Shot</span>
+    <span class="n">result</span><span class="p">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">pixel_of</span><span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="n">action</span><span class="p">.</span><span class="n">unit</span><span class="p">])</span>
+    <span class="n">result</span><span class="p">.</span><span class="n">end</span> <span class="o">=</span> <span class="n">pixel_of</span><span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="n">action</span><span class="p">.</span><span class="n">target</span><span class="p">])</span>
+    <span class="kr">return</span> <span class="n">result</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span><a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span><span class="p">,</span> <a href="#animation"><span class="nc">Animation</span></a><span class="o">&lt;</span><span class="nc">GameShoot</span><span class="p">,</span> <span class="n">shot</span><span class="o">&gt;&gt;</span>
+    <span class="nc">Shot</span> <span class="o">-&gt;</span> <a href="#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span>
+        <a href="#lasts"><span class="nc">Lasts</span></a><span class="o">&lt;</span><span class="mi">400</span><span class="p">,</span> <a href="#travels"><span class="nc">Travels</span></a><span class="o">&lt;</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <a href="#ring"><span class="nc">Ring</span></a><span class="o">&lt;</span><a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">yellow</span><span class="p">}</span><span class="o">&gt;&gt;&gt;</span><span class="p">,</span>
+        <a href="#delayed"><span class="nc">Delayed</span></a><span class="o">&lt;</span><span class="mi">400</span><span class="p">,</span> <a href="#lasts"><span class="nc">Lasts</span></a><span class="o">&lt;</span><span class="mi">250</span><span class="p">,</span> <a href="#expands"><span class="nc">Expands</span></a><span class="o">&lt;</span><span class="s2">"end"</span><span class="p">,</span> <a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">orange</span><span class="p">}</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-map" id="animated-value">
+<h3>animated_value<a class="headerlink" href="#animated-value" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">animated_value</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">T</span> <span class="o">-&gt;</span> <span class="nc">T</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="o">-&gt;</span> <span class="nc">T</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="nc">T</span><span class="p">[</span><span class="nc">N</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">T</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="nc">BoundedVector</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="o">-&gt;</span> <span class="nc">T</span>
+</pre></div>
+</div>
+<p>What an <code class="docutils literal notranslate"><span class="pre">Animation</span></code> draws: what its function returns or, if that is a list, each
+of its elements.</p>
+</section>
+<section class="rl-type rl-cls" id="lasts">
+<h3>Lasts<a class="headerlink" href="#lasts" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">Milliseconds</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">Lasts</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Shows a widget for some milliseconds, then removes it. Everything in an
+animation must be in a <code class="docutils literal notranslate"><span class="pre">Lasts</span></code>, or it is not shown. <code class="docutils literal notranslate"><span class="pre">Shot</span></code> is the class in
+the example of <code class="docutils literal notranslate"><span class="pre">Animation</span></code>.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Shot</span> <span class="o">-&gt;</span> <a href="#lasts"><span class="nc">Lasts</span></a><span class="o">&lt;</span><span class="mi">400</span><span class="p">,</span> <a href="#travels"><span class="nc">Travels</span></a><span class="o">&lt;</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <a href="#ring"><span class="nc">Ring</span></a><span class="o">&lt;</span><a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">yellow</span><span class="p">}</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="delayed">
+<h3>Delayed<a class="headerlink" href="#delayed" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">Milliseconds</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">Delayed</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Waits some milliseconds before it shows a widget. In the example, the
+explosion starts when the shot arrives.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Shot</span> <span class="o">-&gt;</span> <a href="#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span>
+        <a href="#lasts"><span class="nc">Lasts</span></a><span class="o">&lt;</span><span class="mi">400</span><span class="p">,</span> <a href="#travels"><span class="nc">Travels</span></a><span class="o">&lt;</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <a href="#ring"><span class="nc">Ring</span></a><span class="o">&lt;</span><a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span><span class="o">&gt;&gt;&gt;</span><span class="p">,</span>
+        <a href="#delayed"><span class="nc">Delayed</span></a><span class="o">&lt;</span><span class="mi">400</span><span class="p">,</span> <a href="#lasts"><span class="nc">Lasts</span></a><span class="o">&lt;</span><span class="mi">250</span><span class="p">,</span> <a href="#expands"><span class="nc">Expands</span></a><span class="o">&lt;</span><span class="s2">"end"</span><span class="p">,</span> <a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">orange</span><span class="p">}</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="travels">
+<h3>Travels<a class="headerlink" href="#travels" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">Start</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">End</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">Travels</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Moves a widget in a straight line. <code class="docutils literal notranslate"><span class="pre">Start</span></code> and <code class="docutils literal notranslate"><span class="pre">End</span></code> are the names of two
+fields that hold pixels. In the example, a <code class="docutils literal notranslate"><span class="pre">Shot</span></code> has the fields <code class="docutils literal notranslate"><span class="pre">start</span></code> and
+<code class="docutils literal notranslate"><span class="pre">end</span></code>, and the arrow goes from one to the other.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Shot</span> <span class="o">-&gt;</span> <a href="#lasts"><span class="nc">Lasts</span></a><span class="o">&lt;</span><span class="mi">400</span><span class="p">,</span> <a href="#travels"><span class="nc">Travels</span></a><span class="o">&lt;</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <a href="#picture"><span class="nc">Picture</span></a><span class="o">&lt;</span><span class="s2">"arrow.png"</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="rises">
+<h3>Rises<a class="headerlink" href="#rises" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">At</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Pixels</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">Rises</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Shows a widget that moves up by some pixels, like the points you win. <code class="docutils literal notranslate"><span class="pre">At</span></code>
+is the name of the field that holds the first pixel. In the example it is
+the field <code class="docutils literal notranslate"><span class="pre">end</span></code> of a <code class="docutils literal notranslate"><span class="pre">Shot</span></code>.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Shot</span> <span class="o">-&gt;</span> <a href="#lasts"><span class="nc">Lasts</span></a><span class="o">&lt;</span><span class="mi">800</span><span class="p">,</span> <a href="#rises"><span class="nc">Rises</span></a><span class="o">&lt;</span><span class="s2">"end"</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <a href="#caption"><span class="nc">Caption</span></a><span class="o">&lt;</span><span class="s2">"Hit!"</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="follows">
+<h3>Follows<a class="headerlink" href="#follows" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <a href="#drawable"><span class="nc">Drawable</span></a> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">Follows</span><span class="p">:</span>
+    <span class="nc">K</span> <span class="n">child</span>
+</pre></div>
+</div>
+<p>Moves a widget along any path. A function gives the pixel at each moment. It
+takes what is drawn, here a <code class="docutils literal notranslate"><span class="pre">Shot</span></code>, and a number that goes from 0 at the
+start to 1000 at the end. In the example, the circle falls faster and
+faster.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">falls</span><span class="p">(</span><span class="nc">Shot</span> <span class="n">shot</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">progress</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">place</span> <span class="o">=</span> <span class="n">shot</span><span class="p">.</span><span class="n">start</span>
+    <span class="n">place</span><span class="p">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">place</span><span class="p">.</span><span class="n">y</span> <span class="o">+</span> <span class="p">((</span><span class="n">progress</span> <span class="o">*</span> <span class="n">progress</span><span class="p">)</span> <span class="o">/</span> <span class="mi">10000</span><span class="p">)</span>
+    <span class="kr">return</span> <span class="n">place</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Shot</span> <span class="o">-&gt;</span> <a href="#lasts"><span class="nc">Lasts</span></a><span class="o">&lt;</span><span class="mi">600</span><span class="p">,</span> <a href="#follows"><span class="nc">Follows</span></a><span class="o">&lt;</span><span class="n">falls</span><span class="p">,</span> <a href="#ring"><span class="nc">Ring</span></a><span class="o">&lt;</span><a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">6</span><span class="p">}</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="expands">
+<h3>Expands<a class="headerlink" href="#expands" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">At</span><span class="p">,</span> <a href="#circle"><span class="nc">Circle</span></a> <span class="nc">C</span><span class="o">&gt;</span> <span class="nc">Expands</span>
+</pre></div>
+</div>
+<p>Draws a circle that grows from nothing to the radius of <code class="docutils literal notranslate"><span class="pre">C</span></code>. <code class="docutils literal notranslate"><span class="pre">At</span></code> is the
+name of the field that holds the center. In the example it is the field
+<code class="docutils literal notranslate"><span class="pre">end</span></code> of a <code class="docutils literal notranslate"><span class="pre">Shot</span></code>.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Shot</span> <span class="o">-&gt;</span> <a href="#lasts"><span class="nc">Lasts</span></a><span class="o">&lt;</span><span class="mi">250</span><span class="p">,</span> <a href="#expands"><span class="nc">Expands</span></a><span class="o">&lt;</span><span class="s2">"end"</span><span class="p">,</span> <a href="#circle"><span class="nc">Circle</span></a><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">orange</span><span class="p">}</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>
+</section>
+</section>
+<section id="defaults">
+<h2>Defaults<a class="headerlink" href="#defaults" title="Link to this heading"></a></h2>
+<section class="rl-type rl-map" id="to-scene">
+<h3>to_scene<a class="headerlink" href="#to-scene" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span> <span class="o">-&gt;</span> <a href="#drawable"><span class="nc">Drawable</span></a><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">T</span> <span class="o">-&gt;</span> <span class="n">default_scene</span><span class="p">(</span><span class="nc">T</span><span class="p">)</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="nc">T</span><span class="p">[</span><span class="nc">N</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="#grid"><span class="nc">Grid</span></a><span class="o">&lt;</span><span class="nc">N</span><span class="o">&gt;</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="o">-&gt;</span> <a href="#list"><span class="nc">List</span></a><span class="o">&lt;&gt;</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">M</span><span class="o">&gt;</span> <span class="nc">BoundedVector</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">M</span><span class="o">&gt;</span> <span class="o">-&gt;</span> <a href="#list"><span class="nc">List</span></a><span class="o">&lt;&gt;</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">B</span><span class="o">&gt;</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">B</span><span class="o">&gt;</span> <span class="o">-&gt;</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"value"</span><span class="o">&gt;</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Hidden</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="o">-&gt;</span> <a href="#unseen"><span class="nc">Unseen</span></a>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">HiddenInformation</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="o">-&gt;</span> <a href="#owneronly"><span class="nc">OwnerOnly</span></a><span class="o">&lt;</span><a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"value"</span><span class="o">&gt;&gt;</span>
+    <span class="nc">Int</span><span class="p">,</span> <span class="nc">Float</span><span class="p">,</span> <span class="nc">Bool</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="o">-&gt;</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{}</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>How each type, or each part, of the game is drawn. You add rules to it, and they
+win over the ones here. Rules for a part of the game win over rules for a type.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#column"><span class="nc">Column</span></a><span class="o">&lt;</span><a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"turn"</span><span class="o">&gt;</span><span class="p">,</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;&gt;</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">turn</span> <span class="o">-&gt;</span> <a href="#label"><span class="nc">Label</span></a><span class="o">&lt;</span><a href="#text"><span class="nc">Text</span></a><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"Turn "</span><span class="p">}</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section class="rl-type rl-map" id="scene-element">
+<h3>scene_element<a class="headerlink" href="#scene-element" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">scene_element</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="nc">T</span><span class="p">[</span><span class="nc">N</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">T</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="nc">BoundedVector</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="o">-&gt;</span> <span class="nc">T</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="o">-&gt;</span> <span class="nc">T</span>
+</pre></div>
+</div>
+<p>The type of the elements of a list. If you wrote a list class of your own, with
+the methods <code class="docutils literal notranslate"><span class="pre">get</span></code> and <code class="docutils literal notranslate"><span class="pre">size</span></code>, add a rule for it, so that <code class="docutils literal notranslate"><span class="pre">List</span></code> and the others
+can show it.</p>
+</section>
+<section id="id1">
+<h3>Functions<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">default_scene</span><span class="p">(</span><span class="n">type</span> <span class="nc">T</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">type</span>
+</pre></div>
+</div>
+<p>Returns the widget for a type without a rule: the name for an enum, and
+all of the fields for a class.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="scene.html" class="btn btn-neutral float-left" title="ui.scene" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="event.html" class="btn btn-neutral float-right" title="ui.event" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>serialization.to_byte_vector &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="User interfaces" href="../ui/index.html" />
+    <link rel="prev" title="serialization.print" href="print.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">serialization</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="print.html">serialization.print</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">serialization.to_byte_vector</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#bytevectorserializable">ByteVectorSerializable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bytevectorparsable">ByteVectorParsable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../ui/index.html">User interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../action.html">action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bounded_arg.html">bounded_arg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn.html">learn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Standard library</a></li>
+          <li class="breadcrumb-item"><a href="index.html">serialization</a></li>
+      <li class="breadcrumb-item active">serialization.to_byte_vector</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/stdlib/serialization/to_byte_vector.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="serialization-to-byte-vector">
+<h1>serialization.to_byte_vector<a class="headerlink" href="#serialization-to-byte-vector" title="Link to this heading"></a></h1>
+<p>How values are written as bytes and read back. States are saved, and actions
+sent, this way.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">serialization</span><span class="p">.</span><span class="n">to_byte_vector</span>
+</pre></div>
+</div>
+<p>It also imports <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="../enum_utils.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enum_utils</span></code></span></a>, <a class="reference internal" href="../string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>.</p>
+<p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/serialization/to_byte_vector.rl">Source</a></p>
+<section class="rl-type rl-trait" id="bytevectorserializable">
+<h2>ByteVectorSerializable<a class="headerlink" href="#bytevectorserializable" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">ByteVectorSerializable</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">append_to_vector</span><span class="p">(</span><span class="nc">T</span> <span class="n">to_add</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A type that chooses how it is written as bytes. The others are written
+through their fields.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="../bounded_arg.html#bint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BInt</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Bool</span></code>, <code class="docutils literal notranslate"><span class="pre">Byte</span></code>, <a class="reference internal" href="../collections/dictionary.html#dict"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Dict</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Float</span></code>, <a class="reference internal" href="../hidden.html#id1"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Hidden</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Int</span></code>, <a class="reference internal" href="../bounded_arg.html#linearlydistributedint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LinearlyDistributedInt</span></code></span></a>, <a class="reference internal" href="../collections/vector.html#vector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Vector</span></code></span></a>, every <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>.</p>
+</section>
+<section class="rl-type rl-trait" id="bytevectorparsable">
+<h2>ByteVectorParsable<a class="headerlink" href="#bytevectorparsable" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">ByteVectorParsable</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">parse_from_vector</span><span class="p">(</span><span class="nc">T</span> <span class="n">result</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>A type that chooses how it is read from bytes. One that implements
+<code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code> must implement it too, to be read back.</p>
+<p><code class="docutils literal notranslate"><span class="pre">parse_from_vector</span></code> reads from the byte at <code class="docutils literal notranslate"><span class="pre">index</span></code> on and moves <code class="docutils literal notranslate"><span class="pre">index</span></code>
+after what it read. It returns false if that is not possible.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="../bounded_arg.html#bint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BInt</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Bool</span></code>, <a class="reference internal" href="../collections/vector.html#boundedvector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BoundedVector</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Byte</span></code>, <a class="reference internal" href="../collections/dictionary.html#dict"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Dict</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Float</span></code>, <a class="reference internal" href="../hidden.html#id1"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Hidden</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Int</span></code>, <a class="reference internal" href="../bounded_arg.html#linearlydistributedint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LinearlyDistributedInt</span></code></span></a>, <a class="reference internal" href="../string.html#id1"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">String</span></code></span></a>, <a class="reference internal" href="../collections/vector.html#vector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Vector</span></code></span></a>, every <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>.</p>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">append_to_vector</span><span class="p">(</span><span class="nc">Int</span> <span class="n">to_add</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">)</span>
+<span class="kn">fun</span> <span class="n">append_to_vector</span><span class="p">(</span><span class="nc">Float</span> <span class="n">to_add</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends the eight bytes of the number.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">append_to_vector</span><span class="p">(</span><span class="nc">Bool</span> <span class="n">to_add</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">)</span>
+<span class="kn">fun</span> <span class="n">append_to_vector</span><span class="p">(</span><span class="nc">Byte</span> <span class="n">to_add</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends one byte.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><a href="../enum_utils.html#enum"><span class="nc">Enum</span></a> <span class="nc">T</span><span class="o">&gt;</span> <span class="n">append_to_vector</span><span class="p">(</span><span class="nc">T</span> <span class="n">to_add</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends the position of the member, in one byte if there are at most 256
+members and in eight otherwise.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">append_to_vector</span><span class="p">(</span><a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">to_add</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends the number of elements, as an Int, and then the elements.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">X</span><span class="o">&gt;</span> <span class="n">append_to_vector</span><span class="p">(</span><span class="nc">T</span><span class="p">[</span><span class="nc">X</span><span class="p">]</span> <span class="n">to_add</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends the elements.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">append_to_byte_vector</span><span class="p">(</span><span class="nc">T</span> <span class="n">to_convert</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends to <code class="docutils literal notranslate"><span class="pre">out</span></code> what <code class="docutils literal notranslate"><span class="pre">as_byte_vector</span></code> returns.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">as_byte_vector</span><span class="p">(</span><span class="nc">T</span> <span class="n">to_convert</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Returns a value of any type as bytes, which <code class="docutils literal notranslate"><span class="pre">from_byte_vector</span></code> can read. An
+alternative is the position of its type, as for an enum, and then the value.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">wrapped</span><span class="p">(</span><span class="nc">Int</span> <span class="n">value</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">size</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The remainder of <code class="docutils literal notranslate"><span class="pre">value</span></code> divided by <code class="docutils literal notranslate"><span class="pre">size</span></code>, which is never negative.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">parse_from_vector</span><span class="p">(</span><span class="nc">Int</span> <span class="n">result</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span> <span class="n">parse_from_vector</span><span class="p">(</span><span class="nc">Float</span> <span class="n">result</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads eight bytes.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">parse_from_vector</span><span class="p">(</span><span class="nc">Bool</span> <span class="n">result</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads one byte, which is false if it is zero and true otherwise.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">parse_from_vector</span><span class="p">(</span><span class="nc">Byte</span> <span class="n">result</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads one byte.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">parse_from_vector</span><span class="p">(</span><a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads the elements, in place of those that the vector has.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">max_size</span><span class="o">&gt;</span> <span class="n">parse_from_vector</span><span class="p">(</span>
+    <a href="../collections/vector.html#boundedvector"><span class="nc">BoundedVector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="n">max_size</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads the elements. Fails if there are more than <code class="docutils literal notranslate"><span class="pre">max_size</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">parse_from_vector</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads a string. Fails if the null terminator is missing.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><a href="../enum_utils.html#enum"><span class="nc">Enum</span></a> <span class="nc">X</span><span class="o">&gt;</span> <span class="n">parse_from_vector</span><span class="p">(</span><span class="nc">X</span> <span class="n">to_add</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads a member of an enum. Any number gives one.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">X</span><span class="o">&gt;</span> <span class="n">parse_from_vector</span><span class="p">(</span><span class="nc">T</span><span class="p">[</span><span class="nc">X</span><span class="p">]</span> <span class="n">to_add</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads as many elements as the array has.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">from_byte_vector</span><span class="p">(</span><span class="nc">T</span> <span class="n">result</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads <code class="docutils literal notranslate"><span class="pre">result</span></code> from the bytes that <code class="docutils literal notranslate"><span class="pre">as_byte_vector</span></code> returns. Returns false
+if that is not possible.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">from_byte_vector</span><span class="p">(</span><span class="nc">T</span> <span class="n">result</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">read_bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>The same, from the byte at <code class="docutils literal notranslate"><span class="pre">read_bytes</span></code> on. <code class="docutils literal notranslate"><span class="pre">read_bytes</span></code> is moved after what
+is read.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="print.html" class="btn btn-neutral float-left" title="serialization.print" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../ui/index.html" class="btn btn-neutral float-right" title="User interfaces" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

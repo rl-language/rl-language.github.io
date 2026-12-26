@@ -1,0 +1,1471 @@
+# ui.drawable
+
+What you can draw: texts, boards, pictures, buttons and animations. These are
+the widgets that you write in the rules of `to_scene`. `ui.scene` imports this.
+
+```rlc
+import ui.drawable
+```
+
+It also imports [`string`](../string.md), [`bounded_arg`](../bounded_arg.md), [`collections.vector`](../collections/vector.md), [`hidden`](../hidden.md), [`ui.theme`](../ui/theme.md), [`ui.event`](../ui/event.md), [`ui.ui_value`](../ui/ui_value.md).
+
+[Source](https://github.com/rl-language/rlc/blob/master/stdlib/ui/drawable.rl)
+
+## Drawable
+
+```rlc
+trait<T> Drawable:
+    fun is_drawable(T kind)
+```
+
+Everything that can be drawn: `Label`, `Column`, `Button` and the others on
+this page. We call them widgets. A widget of your own needs this function
+before you can put it inside of another widget. It does nothing.
+
+**Example:**
+
+```rl
+cls HealthBar:
+    Bool unused
+
+fun is_drawable(HealthBar kind):
+    return
+```
+
+**Satisfied by:** [`ActionButtons`](#actionbuttons), [`ActionSpots`](#actionspots), [`ActionSpotsAt`](#actionspotsat), [`ActionTitle`](#actiontitle), [`Animation`](#animation), [`Boxed`](#boxed), [`Button`](#button), [`Caption`](#caption), [`Column`](#column), [`Computed`](#computed), [`ComputedFor`](#computedfor), [`Delayed`](#delayed), [`Disc`](#disc), [`EnumLabel`](#enumlabel), [`EveryIndex`](#everyindex), [`Expands`](#expands), [`Field`](#field), [`Fields`](#fields), [`Filled`](#filled), [`Follows`](#follows), [`Framed`](#framed), [`Grid`](#grid), [`Grid2D`](#grid2d), [`Label`](#label), [`Lasts`](#lasts), [`Layers`](#layers), [`LegalButtons`](#legalbuttons), [`List`](#list), [`NamedFields`](#namedfields), [`OwnerOnly`](#owneronly), [`Paragraph`](#paragraph), [`Picture`](#picture), [`PictureOf`](#pictureof), [`Placed`](#placed), [`PlacedAt`](#placedat), [`Polygon`](#polygon), [`Ring`](#ring), [`Rises`](#rises), [`Row`](#row), [`Scatter`](#scatter), [`Square`](#square), [`Stacked`](#stacked), [`Switch`](#switch), [`Titled`](#titled), [`Tooltip`](#tooltip), [`Travels`](#travels), [`Unmarked`](#unmarked), [`Unseen`](#unseen), [`When`](#when), [`WithEvents`](#withevents), [`WithSizes`](#withsizes), [`Wrap`](#wrap).
+
+## Clickable
+
+```rlc
+trait<T> Clickable:
+    fun is_clickable(T kind)
+```
+
+A widget that can take the clicks of a rule of `simulation_events`, such as
+`Square` and `Button`. If the part of the game in the rule is drawn by several
+widgets, one inside of the other, the first of these takes the click.
+
+`Row`, `Label` and most of the others do not take clicks. Write this function
+to let one of them do it:
+
+**Example:**
+
+```rl
+using Score = Label<Text{prefix: "Score "}>
+
+fun is_clickable(Score kind):
+    return
+```
+
+**Satisfied by:** [`Button`](#button), [`Disc`](#disc), [`Filled`](#filled), [`Framed`](#framed), [`PictureOf`](#pictureof), [`Ring`](#ring), [`Square`](#square), [`Switch`](#switch).
+
+## Showing one variable
+
+Each of these draws one variable of the game. The rule says which one: in
+`Game.turn -> Label<Text{}>`, it is `turn`. In `Field<"turn", Label<Text{}>>`,
+it is `turn` too.
+
+### Text
+
+```rlc
+cls Text:
+    StringLiteral prefix
+    StringLiteral method
+    StringLiteral suffix
+```
+
+The text of a `Label`. `prefix` is written before the variable, and `suffix`
+after it. In the example, when `turn` is 3 you see "Turn 3 of 10".
+
+With `method`, the label calls that method of the variable and writes what
+it returns. `Text{method: "size"}` on a list writes how many elements it
+has.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game.turn -> Label<Text{prefix: "Turn ", suffix: " of 10"}>
+```
+
+### Label
+
+```rlc
+cls<Text T> Label
+```
+
+Writes a variable of the game as text. In the example, you see "Turn 3" and
+under it "2 units".
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Column<
+        Field<"turn", Label<Text{prefix: "Turn "}>>,
+        Field<"units", Label<Text{method: "size", suffix: " units"}>>
+    >
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Paragraph
+
+```rlc
+cls<Int Width> Paragraph
+```
+
+Writes a text on several lines. A new line starts after `Width` pixels.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Field<"story", Paragraph<220>>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### EnumLabel
+
+```rlc
+cls EnumLabel
+```
+
+Writes a variable whose type is an enum, by its name. In the example, when
+`color` is `Color::red` you see "red".
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Field<"color", EnumLabel>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Style
+
+```rlc
+cls Style:
+    StringLiteral text
+    Color color
+```
+
+The text and the background color of a `Square`. Leave out what you do not
+need: `Style{}` is an empty square with the usual color.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Row<Square<Style{text: "X", color: red}>, Field<"turn">>
+```
+
+### Square
+
+```rlc
+cls<Style S> Square
+```
+
+Draws a colored square with a text in the middle. It is always the same, and
+shows no variable of the game. In a `Switch`, a variable chooses which square
+you see.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Row<Square<Style{text: "X", color: red}>, Field<"turn">>
+```
+
+**Satisfies:** [`Clickable`](#clickable), [`Drawable`](#drawable).
+
+### Caption
+
+```rlc
+cls<StringLiteral Title> Caption
+```
+
+Writes a text that is always the same.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Column<Caption<"My game">, Field<"board">>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Unseen
+
+```rlc
+cls Unseen
+```
+
+Shows nothing. In a `Column` or a `Row` it leaves no gap.
+
+**Example:**
+
+```rl
+map to_scene:
+    Unit.id -> Unseen
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+## Shapes and pictures
+
+### Circle
+
+```rlc
+cls Circle:
+    Int radius
+    Int width
+    Color color
+```
+
+A circle, with its radius in pixels. `width` is how thick the line is: with
+0, the circle is filled. The example shows a red disc, and a circle of which
+only the border is red.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Row<
+        Ring<Circle{radius: 20, color: red}>,
+        Ring<Circle{radius: 20, width: 4, color: red}>
+    >
+```
+
+### Ring
+
+```rlc
+cls<Circle C> Ring
+```
+
+Draws a circle. It is always the same, and shows no variable of the game.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Row<Ring<Circle{radius: 20, width: 4, color: orange}>, Field<"turn">>
+```
+
+**Satisfies:** [`Clickable`](#clickable), [`Drawable`](#drawable).
+
+### Rectangle
+
+```rlc
+cls Rectangle:
+    Int width
+    Int height
+    Color color
+```
+
+A rectangle, with its size in pixels. Without a color, it has the color of
+an empty `Square`.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Filled<Rectangle{width: 90, height: 40, color: green}>
+```
+
+### Filled
+
+```rlc
+cls<Rectangle R> Filled
+```
+
+Draws a rectangle filled with a color. In the example it is a green table
+under the board.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Layers<
+        Filled<Rectangle{width: 880, height: 600, color: green}>,
+        Field<"board">
+    >
+```
+
+**Satisfies:** [`Clickable`](#clickable), [`Drawable`](#drawable).
+
+### Picture
+
+```rlc
+cls<StringLiteral File, Int Width, Int Height> Picture
+```
+
+Shows an image file, resized to `Width` by `Height` pixels. If the file is
+missing, you see a box with its name.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Layers<Picture<"map.png", 880, 600>, Field<"board">>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### PictureOf
+
+```rlc
+cls<StringLiteral Pattern, Int Width, Int Height> PictureOf
+```
+
+Draws a variable of the game as an image. What the variable contains
+replaces the `{}` in the name of the file: in the example, when a card is 7
+you see cards/7.png.
+
+The variable can be a number, a text or an enum. For an enum, its name is
+used.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Field<"card", PictureOf<"cards/{}.png", 120, 190>>
+```
+
+**Satisfies:** [`Clickable`](#clickable), [`Drawable`](#drawable).
+
+## Parts of the game
+
+### Field
+
+```rlc
+cls<StringLiteral Name, Drawable... Kinds> Field:
+    Kinds children...
+```
+
+Shows one field of a class. It looks as the rule for that field says. To
+choose another look only here, write a widget after the name.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Column<
+        Field<"board">,
+        Field<"turn", Label<Text{prefix: "Turn "}>>
+    >
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### NamedFields
+
+```rlc
+cls<Int Count, StringLiteral[Count] Names> NamedFields
+```
+
+Shows some fields of a class, in the order of the list. The name of each
+field is written before it.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> NamedFields<["turn", "score"]>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Fields
+
+```rlc
+cls<Drawable... Kinds> Fields:
+    Kinds children...
+```
+
+Shows all the fields of a class, with their names. This is what a class
+without a rule looks like, so you rarely write it. When you do, give one
+widget for each field, in order.
+
+**Example:**
+
+```rl
+map to_scene:
+    # the four fields of a Player: name, health, coins, color
+    Player -> Fields<Label<Text{}>, Label<Text{}>, Label<Text{}>, EnumLabel>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+## Showing part of the time, and to one player
+
+These widgets call a function that you write. It takes the game, or the part of
+the game that the rule is about: for `Unit -> ...`, it takes a `Unit`.
+
+If players must see different things, add an `Int` as the last argument. It
+is the number of the player who is looking. It is -1 for somebody who sees
+only what is public, and -2 for somebody who sees everything. The functions
+that return a pixel can have it too.
+
+### When
+
+```rlc
+cls<Function F, Drawable K, Drawable... Otherwise> When:
+    K child
+    Otherwise otherwise...
+```
+
+Shows the first widget while a function returns true, and the second one
+while it returns false. Without a second widget, it shows nothing instead.
+
+**Example:**
+
+```rl
+fun is_last(Game game) -> Bool:
+    return game.turn == 10
+
+map to_scene:
+    Game -> When<is_last, Caption<"Last turn">, Field<"turn">>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Switch
+
+```rlc
+cls<Drawable... Kinds> Switch:
+    Kinds children...
+```
+
+Shows one of its widgets. A variable of the game chooses which one.
+
+In the example, each square of `board` is a `BInt<0, 3>`, so it is 0, 1 or 2.
+When it is 0 you see the first widget, an empty square. When it is 1 you see the
+second, a red X, and when it is 2 the third, an O.
+
+The variable must be a `BInt` or an enum. Write one widget for each number that
+it can be, starting from the smallest, or for each name of the enum, in order.
+
+**Example:**
+
+```rl
+using Mark = Switch<
+    Square<Style{}>,
+    Square<Style{text: "X", color: red}>,
+    Square<Style{text: "O"}>
+>
+
+map to_scene:
+    Game.board[Int][Int] -> Mark
+```
+
+**Satisfies:** [`Clickable`](#clickable), [`Drawable`](#drawable).
+
+### Computed
+
+```rlc
+cls<Function F, Drawable K> Computed:
+    K child
+```
+
+Shows what a function returns, using the widget `K`. If the function has a
+precondition, nothing is shown while it is false.
+
+**Example:**
+
+```rl
+fun turns_left(Game game) -> Int:
+    return 10 - game.turn
+
+map to_scene:
+    Game -> Computed<turns_left, Label<Text{suffix: " turns left"}>>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### ComputedFor
+
+```rlc
+cls<Function F, Drawable K, UIValue... Args> ComputedFor:
+    K child
+    Args args...
+```
+
+Shows what a function returns, as `Computed` does, but the function takes
+more numbers after the game. They are written as the arguments of a click
+are. In the example, the number is the selected unit, so this shows its
+health.
+
+While no unit is selected, nothing is shown.
+
+**Example:**
+
+```rl
+fun health_of(Game game, Int unit) -> Int:
+    return game.units[unit].health
+
+map to_scene:
+    Game -> ComputedFor<health_of, Label<Text{prefix: "Health "}>, Selected<"unit">>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Disc
+
+```rlc
+cls<Function F, Circle C, Drawable K> Disc:
+    K child
+```
+
+Draws a circle with a widget in the middle. A function gives the radius in
+pixels, and the radius of `C` is not used. In the example, a unit with more
+health gets a larger circle.
+
+If the function has a precondition, nothing is shown while it is false.
+
+**Example:**
+
+```rl
+fun size_of(Unit unit) -> Int:
+    return 10 + unit.health
+
+map to_scene:
+    Unit -> Disc<size_of, Circle{color: blue}, Field<"health">>
+```
+
+**Satisfies:** [`Clickable`](#clickable), [`Drawable`](#drawable).
+
+### Stroke
+
+```rlc
+cls Stroke:
+    Int width
+    Color color
+```
+
+How to draw a `Polygon`. `width` is how thick the line is: with 0, the shape
+is filled.
+
+### Polygon
+
+```rlc
+cls<Function F, Stroke S> Polygon
+```
+
+Draws a shape. A function returns its corners, in order, as a list of any
+class with the fields `x` and `y`. In the example it is a blue triangle.
+
+The corners are pixels from the top left of the `Layers` that holds the
+shape. In a `PlacedAt` they are counted from the place of the element. If
+the function has a precondition, nothing is shown while it is false.
+
+**Example:**
+
+```rl
+fun shore(Game game) -> Vector<Pixel>:
+    let corners : Vector<Pixel>
+    corners.append(pixel(30, 4))
+    corners.append(pixel(56, 50))
+    corners.append(pixel(4, 50))
+    return corners
+
+map to_scene:
+    Game -> Layers<Field<"board">, Polygon<shore, Stroke{color: blue}>>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### OwnerOnly
+
+```rlc
+cls<Drawable K, Drawable... Otherwise> OwnerOnly:
+    K child
+    Otherwise otherwise...
+```
+
+Shows the first widget to the player who owns something, and the second one
+to the others. Without a second widget, the others see nothing. Use it for
+the cards in a hand.
+
+What is drawn must have a field `owner`, with the number of the player, or
+-1 when everyone can see it. `HiddenInformation` has one.
+
+**Example:**
+
+```rl
+map to_scene:
+    HiddenInformation<Card> -> OwnerOnly<Field<"value">, Caption<"a card">>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+## Layout
+
+### Column
+
+```rlc
+cls<Drawable... Kinds> Column:
+    Kinds children...
+```
+
+Puts widgets one under the other.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Column<Caption<"My game">, Field<"board">, Field<"score">>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Row
+
+```rlc
+cls<Drawable... Kinds> Row:
+    Kinds children...
+```
+
+Puts widgets side by side.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Row<Field<"board">, Field<"score">>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Wrap
+
+```rlc
+cls<Int Width, Drawable... Kinds> Wrap:
+    Kinds children...
+```
+
+Puts widgets side by side, and starts a new line after `Width` pixels. A
+list or a row of buttons inside of it can also continue on the next line.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Wrap<300, LegalButtons<GameWait, GamePaint>>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Layers
+
+```rlc
+cls<Drawable... Kinds> Layers:
+    Kinds children...
+```
+
+Draws widgets on top of each other. The first is at the bottom.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Layers<Picture<"map.png", 880, 600>, Field<"score">>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Grid
+
+```rlc
+cls<Int Columns, Drawable... Kinds> Grid:
+    Kinds children...
+```
+
+Shows an array in rows, with `Columns` elements in each. The elements look
+as their rule says, or as the widget after `Columns`.
+
+**Example:**
+
+```rl
+map to_scene:
+    # two rows of three
+    Game.hand -> Grid<3, Label<Text{}>>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Grid2D
+
+```rlc
+cls Grid2D
+```
+
+Shows a board: an array of rows, such as `Int[3][3]`. The squares look as
+their own rule says.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game.board -> Grid2D
+    Game.board[Int][Int] -> Label<Text{}>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### List
+
+```rlc
+cls<Drawable... Kinds> List:
+    Kinds children...
+```
+
+Shows the elements of a list one under the other. They look as their rule
+says, or as the widget that you write here.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Field<"units", List<Field<"health">>>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Scatter
+
+```rlc
+cls<StringLiteral X, StringLiteral Y, Drawable... Kinds> Scatter:
+    Kinds children...
+```
+
+Puts each element of a list on a square of a board. `X` and `Y` are the
+names of the fields of the element that hold its column and its row. Write
+it after the board in `Layers`, to draw the pieces over it.
+
+The elements look as their rule says, or as the widget after `Y`.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Layers<
+        Field<"board", Grid2D>,
+        Field<"units", Scatter<"x", "y", Field<"health">>>
+    >
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Placed
+
+```rlc
+cls<Function X, Function Y, Drawable... Kinds> Placed:
+    Kinds children...
+```
+
+Puts each element of a list at a pixel, for example on a map. Two functions
+give the pixel: one returns x and the other y. They take the game and the
+number of the element, starting from 0.
+
+Elements at the same pixel go side by side, unless it is in a `Stacked`. If
+a function has a precondition, the elements for which it is false are not
+shown.
+
+**Example:**
+
+```rl
+fun unit_x(Game game, Int unit) -> Int:
+    return 20 + (game.units[unit].x * 40)
+
+fun unit_y(Game game, Int unit) -> Int:
+    return 20 + (game.units[unit].y * 40)
+
+map to_scene:
+    Game -> Layers<
+        Picture<"map.png", 880, 600>,
+        Field<"units", Placed<unit_x, unit_y, Field<"health">>>
+    >
+```
+
+**Satisfies:** [`Drawable`](#drawable), [`Placement`](#placement).
+
+### PlacedAt
+
+```rlc
+cls<Function F, Drawable... Kinds> PlacedAt:
+    Kinds children...
+```
+
+Puts each element of a list at a pixel, as `Placed` does, but with one
+function. It returns any class with the fields `x` and `y`.
+
+**Example:**
+
+```rl
+cls Pixel:
+    Int x
+    Int y
+
+fun unit_at(Game game, Int unit) -> Pixel:
+    let place : Pixel
+    place.x = 20 + (game.units[unit].x * 40)
+    place.y = 20 + (game.units[unit].y * 40)
+    return place
+
+map to_scene:
+    Game -> Layers<
+        Picture<"map.png", 880, 600>,
+        Field<"units", PlacedAt<unit_at, Field<"health">>>
+    >
+```
+
+**Satisfies:** [`Drawable`](#drawable), [`Placement`](#placement).
+
+### Placement
+
+```rlc
+trait<T> Placement:
+    fun is_placement(T kind)
+```
+
+What you can put in a `Stacked` or in an `EveryIndex`: a `Placed`, a `PlacedAt`,
+or the other of the two.
+
+**Satisfied by:** [`EveryIndex`](#everyindex), [`Placed`](#placed), [`PlacedAt`](#placedat), [`Stacked`](#stacked).
+
+### Stacked
+
+```rlc
+cls<Placement K> Stacked:
+    K child
+```
+
+Draws the elements of a `Placed` or a `PlacedAt` that are at the same pixel
+on top of each other. Without it, they go side by side. `unit_at` is the
+function in the example of `PlacedAt`.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game.units -> Stacked<PlacedAt<unit_at, Field<"health">>>
+```
+
+**Satisfies:** [`Drawable`](#drawable), [`Placement`](#placement).
+
+### EveryIndex
+
+```rlc
+cls<Placement K> EveryIndex:
+    K child
+```
+
+For a list inside of a list. The function of a `Placed` or a `PlacedAt`
+normally takes only the number of the element. In an `EveryIndex` it also
+takes the numbers of the lists around it, first the outermost. In the
+example, `card_at` takes the number of the player and the number of the
+card.
+
+**Example:**
+
+```rl
+fun card_at(Game game, Int player, Int card) -> Pixel:
+    let place : Pixel
+    place.x = 20 + (card * 40)
+    place.y = 20 + (player * 60)
+    return place
+
+map to_scene:
+    Game.players[Int].cards -> EveryIndex<PlacedAt<card_at, Label<Text{}>>>
+```
+
+**Satisfies:** [`Drawable`](#drawable), [`Placement`](#placement).
+
+### Functions
+
+```rlc
+fun<T, Int Columns, Int Rows> matrix_layout(
+    T[Columns][Rows] matrix
+) -> Grid<1, Grid<Columns>>
+```
+
+Returns the two grids that draw a `Grid2D`: one for the rows, and one for the
+squares of a row.
+
+## Decoration
+
+### Titled
+
+```rlc
+cls<StringLiteral Title, Drawable K> Titled:
+    K child
+```
+
+Writes a text before a widget.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Titled<"Turn ", Field<"turn">>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Area
+
+```rlc
+cls Area:
+    # the smallest size of the box
+    Int width
+    Int height
+    # the space between the border and what is inside
+    Int padding
+    # how round the corners are
+    Int radius
+    # the background. Without it, you see what is behind the box
+    Color color
+    # the line around the box. Without it, there is no line
+    Color border
+    # whether what is inside goes in the middle, instead of the top left
+    Bool centered
+```
+
+The box of a `Boxed`, in pixels.
+
+### Boxed
+
+```rlc
+cls<Area A, Drawable K> Boxed:
+    K child
+```
+
+Draws a box around a widget.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Boxed<Area{padding: 10, radius: 8, color: yellow}, Field<"score">>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### WithSizes
+
+```rlc
+cls<Sizes S, Drawable K> WithSizes:
+    K child
+```
+
+Changes the sizes, the font or the text color of the widgets inside.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> WithSizes<Sizes{font: 44, weight: bold}, Field<"score">>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Framed
+
+```rlc
+cls<Drawable K> Framed:
+    K child
+```
+
+Draws a widget on the background of a button. With a `WithEvents` around it,
+you get a button that shows anything, not only a text.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> WithEvents<Framed<Field<"score">>, OnClick<GameWait>>
+```
+
+**Satisfies:** [`Clickable`](#clickable), [`Drawable`](#drawable).
+
+### Unmarked
+
+```rlc
+cls<Drawable K> Unmarked:
+    K child
+```
+
+Leaves out the borders that show what can be clicked. Use it when nearly
+everything can. The borders of what is selected and of what is under the
+mouse stay.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Unmarked<Field<"board">>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Tooltip
+
+```rlc
+cls<StringLiteral Name, Drawable K> Tooltip:
+    K child
+```
+
+Shows a widget beside the mouse, while the mouse is over something. An
+`OnHover` with the same name says over what. In the example, you see the
+health of the unit under the mouse.
+
+**Example:**
+
+```rl
+fun health_of(Game game, Int unit) -> Int:
+    return game.units[unit].health
+
+map to_scene:
+    Game -> Layers<
+        Field<"units">,
+        Tooltip<"looked", ComputedFor<health_of, Label<Text{}>, Selected<"looked">>>
+    >
+    Unit -> Field<"color", Switch<Square<Style{text: "R"}>, Square<Style{text: "B"}>>>
+
+map simulation_events:
+    for<I> Game.units[I] -> OnHover<Select<"looked">, I>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+## Clicks
+
+### Button
+
+```rlc
+cls<StringLiteral Title, Event... Handlers> Button:
+    Handlers handlers...
+```
+
+A button with a text. The events after the text say what it does.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Column<Field<"board">, Button<"I am done", OnClick<GameWait>>>
+```
+
+**Satisfies:** [`Clickable`](#clickable), [`Drawable`](#drawable), [`HasEvents`](../ui/emittable.md#hasevents).
+
+### WithEvents
+
+```rlc
+cls<Drawable K, Event... Handlers> WithEvents:
+    K child
+    Handlers handlers...
+```
+
+Makes a widget clickable. Use it for a widget that shows no part of the
+game. For a part of the game, write a rule of `simulation_events` instead.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> WithEvents<Ring<Circle{radius: 20, color: red}>, OnClick<GameWait>>
+```
+
+**Satisfies:** [`Drawable`](#drawable), [`HasEvents`](../ui/emittable.md#hasevents).
+
+## Buttons made from actions
+
+### ActionButtons
+
+```rlc
+cls<Actions...> ActionButtons:
+    Actions items...
+```
+
+Makes buttons for actions. The text comes from the name of the action:
+`GameEndMove` gives "End move".
+
+If the action has an argument, you get a button for each of its values. If
+it has more than one, `map argument` must say where the others come from. A
+button that is not legal now is pale.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Column<Field<"board">, ActionButtons<GameEndMove, GamePaint>>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### LegalButtons
+
+```rlc
+cls<Actions...> LegalButtons:
+    Actions items...
+```
+
+Makes the same buttons as `ActionButtons`, but leaves out those that are not
+legal now.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Column<Field<"board">, LegalButtons<GameEndMove, GamePaint>>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### ActionSpots
+
+```rlc
+cls<Action, Function X, Function Y, Drawable K> ActionSpots:
+    Action action
+    K child
+```
+
+Shows where an action can be made, and makes it when you click there. Every
+legal choice of the arguments gets a spot. In the example, there is a circle
+on each square that can be marked.
+
+Two functions give the pixel of a spot, one for x and one for y. They take
+the game and the arguments of the action. Spots at the same pixel go side by
+side. If `map argument` has a rule for an argument, the spots use only that
+value.
+
+**Example:**
+
+```rl
+fun square_x(Game game, Int x, Int y) -> Int:
+    return 20 + (x * 40)
+
+fun square_y(Game game, Int x, Int y) -> Int:
+    return 20 + (y * 40)
+
+map to_scene:
+    Game -> Layers<
+        Field<"board">,
+        ActionSpots<GameMark, square_x, square_y, Ring<Circle{radius: 16, width: 4}>>
+    >
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### ActionSpotsAt
+
+```rlc
+cls<Action, Function F, Drawable K> ActionSpotsAt:
+    Action action
+    K child
+```
+
+Shows where an action can be made, as `ActionSpots` does, but with one
+function for the pixel. It returns any class with the fields `x` and `y`, as
+in `PlacedAt`.
+
+**Example:**
+
+```rl
+fun square_at(Game game, Int x, Int y) -> Pixel:
+    let place : Pixel
+    place.x = 20 + (x * 40)
+    place.y = 20 + (y * 40)
+    return place
+
+map to_scene:
+    Game -> Layers<
+        Field<"board">,
+        ActionSpotsAt<GameMark, square_at, Ring<Circle{radius: 16, width: 4}>>
+    >
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### ActionTitle
+
+```rlc
+cls ActionTitle
+```
+
+Writes the name of an action, such as "End move" for `GameEndMove`. Use it
+in `button_content` and in `ActionSpots`, which show actions.
+
+**Example:**
+
+```rl
+map button_content:
+    GameEndMove -> Row<Picture<"flag.png", 20, 20>, ActionTitle>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### button_content
+
+```rlc
+map button_content -> Drawable:
+    for<T> T -> ActionTitle
+```
+
+What a button of `ActionButtons` shows. Without a rule, it is the name of the
+action. The widget shows the action, so a `Field` shows one of its arguments. In
+the example, each button of `GamePaint` shows its color.
+
+**Example:**
+
+```rl
+map button_content:
+    GameWait -> Caption<"Stay in the harbor">
+    GamePaint -> Row<Caption<"Use">, Field<"color">>
+```
+
+## Animations
+
+### Animation
+
+```rlc
+cls<Action, Function F> Animation:
+    Action action
+```
+
+Plays an animation when an action is made. Put it in a `Layers`, over the board.
+
+You write a function that returns what to show. It takes the game before the
+action, and the action. What it returns is drawn by the rule for its type. If it
+returns a list, all of its elements play at the same time. In the example, a
+shot goes from one unit to another, and then explodes.
+
+Pixels are counted from the top left of the `Layers`. The game does not wait for
+the animation, and you can click through it. If the function has a precondition,
+nothing plays while it is false.
+
+**Example:**
+
+```rl
+cls Pixel:
+    Int x
+    Int y
+
+cls Shot:
+    Pixel start
+    Pixel end
+
+fun pixel_of(Unit unit) -> Pixel:
+    let place : Pixel
+    place.x = unit.x * 40
+    place.y = unit.y * 40
+    return place
+
+fun shot(Game game, GameShoot action) -> Shot:
+    let result : Shot
+    result.start = pixel_of(game.units[action.unit])
+    result.end = pixel_of(game.units[action.target])
+    return result
+
+map to_scene:
+    Game -> Layers<Field<"board">, Animation<GameShoot, shot>>
+    Shot -> Layers<
+        Lasts<400, Travels<"start", "end", Ring<Circle{radius: 4, color: yellow}>>>,
+        Delayed<400, Lasts<250, Expands<"end", Circle{radius: 20, color: orange}>>>
+    >
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### animated_value
+
+```rlc
+map animated_value:
+    for<T> T -> T
+    for<T> Vector<T> -> T
+    for<T, Int N> T[N] -> T
+    for<T, Int N> BoundedVector<T, N> -> T
+```
+
+What an `Animation` draws: what its function returns or, if that is a list, each
+of its elements.
+
+### Lasts
+
+```rlc
+cls<Int Milliseconds, Drawable K> Lasts:
+    K child
+```
+
+Shows a widget for some milliseconds, then removes it. Everything in an
+animation must be in a `Lasts`, or it is not shown. `Shot` is the class in
+the example of `Animation`.
+
+**Example:**
+
+```rl
+map to_scene:
+    Shot -> Lasts<400, Travels<"start", "end", Ring<Circle{radius: 4, color: yellow}>>>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Delayed
+
+```rlc
+cls<Int Milliseconds, Drawable K> Delayed:
+    K child
+```
+
+Waits some milliseconds before it shows a widget. In the example, the
+explosion starts when the shot arrives.
+
+**Example:**
+
+```rl
+map to_scene:
+    Shot -> Layers<
+        Lasts<400, Travels<"start", "end", Ring<Circle{radius: 4}>>>,
+        Delayed<400, Lasts<250, Expands<"end", Circle{radius: 20, color: orange}>>>
+    >
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Travels
+
+```rlc
+cls<StringLiteral Start, StringLiteral End, Drawable K> Travels:
+    K child
+```
+
+Moves a widget in a straight line. `Start` and `End` are the names of two
+fields that hold pixels. In the example, a `Shot` has the fields `start` and
+`end`, and the arrow goes from one to the other.
+
+**Example:**
+
+```rl
+map to_scene:
+    Shot -> Lasts<400, Travels<"start", "end", Picture<"arrow.png", 30, 30>>>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Rises
+
+```rlc
+cls<StringLiteral At, Int Pixels, Drawable K> Rises:
+    K child
+```
+
+Shows a widget that moves up by some pixels, like the points you win. `At`
+is the name of the field that holds the first pixel. In the example it is
+the field `end` of a `Shot`.
+
+**Example:**
+
+```rl
+map to_scene:
+    Shot -> Lasts<800, Rises<"end", 30, Caption<"Hit!">>>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Follows
+
+```rlc
+cls<Function F, Drawable K> Follows:
+    K child
+```
+
+Moves a widget along any path. A function gives the pixel at each moment. It
+takes what is drawn, here a `Shot`, and a number that goes from 0 at the
+start to 1000 at the end. In the example, the circle falls faster and
+faster.
+
+**Example:**
+
+```rl
+fun falls(Shot shot, Int progress) -> Pixel:
+    let place = shot.start
+    place.y = place.y + ((progress * progress) / 10000)
+    return place
+
+map to_scene:
+    Shot -> Lasts<600, Follows<falls, Ring<Circle{radius: 6}>>>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+### Expands
+
+```rlc
+cls<StringLiteral At, Circle C> Expands
+```
+
+Draws a circle that grows from nothing to the radius of `C`. `At` is the
+name of the field that holds the center. In the example it is the field
+`end` of a `Shot`.
+
+**Example:**
+
+```rl
+map to_scene:
+    Shot -> Lasts<250, Expands<"end", Circle{radius: 20, width: 3, color: orange}>>
+```
+
+**Satisfies:** [`Drawable`](#drawable).
+
+## Defaults
+
+### to_scene
+
+```rlc
+map to_scene -> Drawable:
+    for<T> T -> default_scene(T)
+    for<T, Int N> T[N] -> Grid<N>
+    for<T> Vector<T> -> List<>
+    for<T, Int M> BoundedVector<T, M> -> List<>
+    for<Int A, Int B> BInt<A, B> -> Field<"value">
+    for<T> Hidden<T> -> Unseen
+    for<T> HiddenInformation<T> -> OwnerOnly<Field<"value">>
+    Int, Float, Bool, String -> Label<Text{}>
+```
+
+How each type, or each part, of the game is drawn. You add rules to it, and they
+win over the ones here. Rules for a part of the game win over rules for a type.
+
+**Example:**
+
+```rl
+map to_scene:
+    Game -> Column<Field<"turn">, Field<"board">>
+    Game.turn -> Label<Text{prefix: "Turn "}>
+```
+
+### scene_element
+
+```rlc
+map scene_element:
+    for<T, Int N> T[N] -> T
+    for<T, Int N> BoundedVector<T, N> -> T
+    for<T> Vector<T> -> T
+```
+
+The type of the elements of a list. If you wrote a list class of your own, with
+the methods `get` and `size`, add a rule for it, so that `List` and the others
+can show it.
+
+### Functions
+
+```rlc
+fun default_scene(type T) -> type
+```
+
+Returns the widget for a type without a rule: the name for an enum, and
+all of the fields for a class.

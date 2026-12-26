@@ -1,0 +1,300 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rulebook documentation &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e259d695"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Language Tour" href="language_tour.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stdlib/index.html">Standard library</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Rulebook documentation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="rulebook-documentation">
+<h1>Rulebook documentation<a class="headerlink" href="#rulebook-documentation" title="Link to this heading"></a></h1>
+<p>Rulebook lets you describe a turn as a sequence of decisions. An action function
+pauses when it needs input. The caller can check a proposed move against the
+current rules before resuming the function. A graphical client and a learning
+agent can drive the same simulation.</p>
+<p>Start with the <a class="reference internal" href="language_tour.html"><span class="doc">Language Tour</span></a> to see how action functions work.</p>
+<section id="build-a-game">
+<h2>Build a game<a class="headerlink" href="#build-a-game" title="Link to this heading"></a></h2>
+<p>Follow a turn from the rules to the screen in <a class="reference internal" href="game-interfaces.html"><span class="doc">Show a game on screen</span></a>.
+See <a class="reference internal" href="interface_generation.html"><span class="doc">How an interface is generated</span></a> for how that screen is made, step by step,
+and <a class="reference internal" href="ui_gameplay.html"><span class="doc">UI, Controller, and Gameplay</span></a> for ways to separate input and rendering from the
+simulation, or explore a complete example in <a class="reference internal" href="4hammer.html"><span class="doc">4Hammer</span></a>.</p>
+</section>
+<section id="train-an-agent">
+<h2>Train an agent<a class="headerlink" href="#train-an-agent" title="Link to this heading"></a></h2>
+<p>Use the <a class="reference internal" href="tutorial.html"><span class="doc">environment tutorial</span></a> to define a game and score
+its outcomes. If you already have a training loop, the
+<a class="reference internal" href="gym_tutorial.html"><span class="doc">Gym guide</span></a> shows how to obtain observations, mask
+illegal actions and compute rewards in Python.</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="game-interfaces.html">Show a game on screen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="game-interfaces.html#start">Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="game-interfaces.html#your-first-interface">Your first interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="game-interfaces.html#how-rules-are-chosen">How rules are chosen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="game-interfaces.html#recipes">Recipes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="game-interfaces.html#play">Play</a></li>
+<li class="toctree-l2"><a class="reference internal" href="game-interfaces.html#if-something-goes-wrong">If something goes wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="game-interfaces.html#next">Next</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interface-widgets.html">All the widgets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="interface-widgets.html#values">Values</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-widgets.html#several-things">Several things</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-widgets.html#things-at-a-position">Things at a position</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-widgets.html#shapes-and-pictures">Shapes and pictures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-widgets.html#looks">Looks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-widgets.html#buttons">Buttons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-widgets.html#only-sometimes">Only sometimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-widgets.html#animations">Animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-widgets.html#without-a-rule">Without a rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-widgets.html#colors">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-widgets.html#fonts">Fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-widgets.html#functions-of-the-examples">Functions of the examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interface-details.html">Interfaces: the details</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#start-faster">Start faster</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#chance-and-other-players">Chance and other players</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#one-screen-for-everyone">One screen for everyone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#make-a-video">Make a video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#the-browser">The browser</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#clicks">Clicks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#arguments-of-an-action">Arguments of an action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#buttons">Buttons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#functions">Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#positions">Positions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#places">Places</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#your-own-widget">Your own widget</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#report-an-error">Report an error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#test-an-interface-without-a-window">Test an interface without a window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface-details.html#a-large-example">A large example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interface_generation.html">How an interface is generated</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="interface_generation.html#by-hand">By hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface_generation.html#by-rlc">By RLC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface_generation.html#where-the-data-is">Where the data is</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface_generation.html#how-a-class-draws">How a class draws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface_generation.html#from-the-simulation-to-the-ui-classes">From the simulation to the UI classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface_generation.html#the-base-classes">The base classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface_generation.html#see-the-tree-before-it-is-generated">See the tree before it is generated</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface_generation.html#see-your-own-ui-py">See your own ui.py</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface_generation.html#how-rlc-writes-it">How RLC writes it</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ui_gameplay.html">UI, Controller, and Gameplay</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ui_gameplay.html#mvc">MVC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_gameplay.html#mvc-model-view-controller">MVC: Model, View, Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_gameplay.html#the-viewrulebook-pattern">The View–Rulebook Pattern</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_gameplay.html#efficient-viewrulebook-pattern">Efficient VIEW–Rulebook Pattern</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_gameplay.html#viewrulebookmodel-pattern">View–Rulebook–Model Pattern</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_gameplay.html#viewmulti-rulebook-controller-pattern">View–Multi Rulebook Controller Pattern</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_gameplay.html#multilayer-rulebook-controllers">Multilayer Rulebook Controllers</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="4hammer.html">4Hammer</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="4hammer.html#the-size-of-the-problem">The Size of the Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4hammer.html#software-architecture">Software architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4hammer.html#self-configuring-ui">Self configuring UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4hammer.html#remote-execution">Remote execution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4hammer.html#id1">Python drivers</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="board_games.html">Board games — build Battleship</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="board_games.html#write-a-game-you-can-play-in-the-terminal">1. Write a game you can play in the terminal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_games.html#give-the-tools-a-list-of-possible-moves">2. Give the tools a list of possible moves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_games.html#turn-the-board-into-a-clickable-window">3. Turn the board into a clickable window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_games.html#let-the-fuzzer-look-for-bugs">4. Let the fuzzer look for bugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_games.html#train-a-computer-player">5. Train a computer player</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_games.html#finished-files">Finished files</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Build a reinforcement learning environment</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#training-and-running">Training and Running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#building-on-top-of-it">Building on Top of It</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#conclusions">Conclusions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gym_tutorial.html">Build a Gym-style environment in Python</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#installing-rl-language-core">Installing <code class="docutils literal notranslate"><span class="pre">rl_language_core</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#example-program">Example Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#loading-the-program">Loading the Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#understanding-singlerlcenvironment">Understanding <code class="docutils literal notranslate"><span class="pre">SingleRLCEnvironment</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#dumping-the-state">Dumping the State</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#action-tables">Action tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#valid-actions">Valid Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#applying-actions">Applying actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#score">Score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#end-of-the-game">End of the Game</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#multiplayer">Multiplayer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#multiplayer-end-of-game">Multiplayer End of Game</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#random-actions">Random Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#hidden-information">Hidden Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gym_tutorial.html#custom-tensor-representation">Custom Tensor Representation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language-reference.html">Rulebook language reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="language-reference.html#rlc">RLC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="language-reference.html#rulebook-language">Rulebook Language</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="stdlib/index.html">Standard library</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="language_tour.html" class="btn btn-neutral float-right" title="Language Tour" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

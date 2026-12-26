@@ -1,0 +1,580 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ui.emit_parts &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ui.emit_actions" href="emit_actions.html" />
+    <link rel="prev" title="ui.emit_shown" href="emit_shown.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">serialization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">User interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="scene.html">ui.scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="drawable.html">ui.drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="event.html">ui.event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ui_value.html">ui.ui_value</a></li>
+<li class="toctree-l3"><a class="reference internal" href="theme.html">ui.theme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emittable.html">ui.emittable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emitter.html">ui.emitter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interface.html">ui.interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_shown.html">ui.emit_shown</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ui.emit_parts</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#layout">Layout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-a-function-returns-and-what-one-player-sees">What a function returns, and what one player sees</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fields">Fields</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#collections">Collections</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#elements-at-the-pixels-that-functions-of-the-game-give">Elements at the pixels that functions of the game give</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="emit_actions.html">ui.emit_actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_animations.html">ui.emit_animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clicks.html">ui.clicks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signatures.html">ui.signatures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="values.html">ui.values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inspect.html">ui.inspect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pygame_entry.html">ui.pygame_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="canvas_entry.html">ui.canvas_entry</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../action.html">action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bounded_arg.html">bounded_arg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn.html">learn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Standard library</a></li>
+          <li class="breadcrumb-item"><a href="index.html">User interfaces</a></li>
+      <li class="breadcrumb-item active">ui.emit_parts</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/stdlib/ui/emit_parts.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ui-emit-parts">
+<h1>ui.emit_parts<a class="headerlink" href="#ui-emit-parts" title="Link to this heading"></a></h1>
+<p>What the widgets that arrange others write: rows and columns, fields,
+collections, and those that show something part of the time.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">emit_parts</span>
+</pre></div>
+</div>
+<p>It also imports <a class="reference internal" href="emittable.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emittable</span></code></span></a>, <a class="reference internal" href="emit_shown.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_shown</span></code></span></a>, <a class="reference internal" href="signatures.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.signatures</span></code></span></a>.</p>
+<p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/ui/emit_parts.rl">Source</a></p>
+<section id="layout">
+<h2>Layout<a class="headerlink" href="#layout" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#column"><span class="nc">Column</span></a><span class="o">&lt;</span><span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#row"><span class="nc">Row</span></a><span class="o">&lt;</span><span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span><span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#framed"><span class="nc">Framed</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#unmarked"><span class="nc">Unmarked</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Width</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#wrap"><span class="nc">Wrap</span></a><span class="o">&lt;</span><span class="nc">Width</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Title</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#titled"><span class="nc">Titled</span></a><span class="o">&lt;</span><span class="nc">Title</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">titled_class</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">title</span><span class="p">,</span> <a href="emitter.html#child"><span class="nc">Child</span></a> <span class="n">child</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+<p>Starts the class of a widget with a text before it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">add_pixels</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">entries</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span>
+    <a href="theme.html#size"><span class="nc">Size</span></a> <span class="n">given</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Adds a size that is not that of the theme.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <a href="theme.html#id1"><span class="nc">Sizes</span></a> <span class="nc">S</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#withsizes"><span class="nc">WithSizes</span></a><span class="o">&lt;</span><span class="nc">S</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <a href="drawable.html#area"><span class="nc">Area</span></a> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#boxed"><span class="nc">Boxed</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Name</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#tooltip"><span class="nc">Tooltip</span></a><span class="o">&lt;</span><span class="nc">Name</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">Handlers</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#withevents"><span class="nc">WithEvents</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">Handlers</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="what-a-function-returns-and-what-one-player-sees">
+<h2>What a function returns, and what one player sees<a class="headerlink" href="#what-a-function-returns-and-what-one-player-sees" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">asks_game</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="ui_value.html#call"><span class="nc">Call</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="o">&gt;</span> <span class="n">asked</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether F takes the whole game instead of the shown value.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">add_function</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="emitter.html#emitted"><span class="nc">Emitted</span></a> <span class="n">made</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="ui_value.html#call"><span class="nc">Call</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="o">&gt;</span> <span class="n">asked</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Adds the function that a widget calls, F, and what it takes.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">add_one_or_other</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="emitter.html#emitted"><span class="nc">Emitted</span></a> <span class="n">made</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Adds the widgets of one that shows the first or the second.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">Otherwise</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#when"><span class="nc">When</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">Otherwise</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#switch"><span class="nc">Switch</span></a><span class="o">&lt;</span><span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">Otherwise</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#owneronly"><span class="nc">OwnerOnly</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">Otherwise</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">add_result</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="emitter.html#emitted"><span class="nc">Emitted</span></a> <span class="n">made</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <a href="ui_value.html#call"><span class="nc">Call</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="o">&gt;</span> <span class="n">asked</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Adds the widget of what F returns.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#computed"><span class="nc">Computed</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#computedfor"><span class="nc">ComputedFor</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <a href="drawable.html#circle"><span class="nc">Circle</span></a> <span class="nc">Drawn</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#disc"><span class="nc">Disc</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">Drawn</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <a href="drawable.html#stroke"><span class="nc">Stroke</span></a> <span class="nc">S</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#polygon"><span class="nc">Polygon</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">S</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="#fields" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Name</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="nc">Name</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+<p>A field is not a widget: its parent passes the field to the widget of
+the field.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#fields"><span class="nc">Fields</span></a><span class="o">&lt;</span><span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+<p>Each field but the frame’s resume index after its name, in a column.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Count</span><span class="p">,</span> <span class="nc">StringLiteral</span><span class="p">[</span><span class="nc">Count</span><span class="p">]</span> <span class="nc">Names</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#namedfields"><span class="nc">NamedFields</span></a><span class="o">&lt;</span><span class="nc">Count</span><span class="p">,</span> <span class="nc">Names</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+<p>The fields Names, as Fields shows them.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">titled_field</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">F</span> <span class="n">field</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">name</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="collections">
+<h2>Collections<a class="headerlink" href="#collections" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">emit_element</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">element</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+<p>Writes the class of a part of a value, with the widget given in <code class="docutils literal notranslate"><span class="pre">widget</span></code> if
+there is one, otherwise with that of its type.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">item_of</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">element</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">code</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#child"><span class="nc">Child</span></a>
+</pre></div>
+</div>
+<p>Writes the class of the elements of a collection, which the language reads
+with <code class="docutils literal notranslate"><span class="pre">code</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">list_item</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">element</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#child"><span class="nc">Child</span></a>
+</pre></div>
+</div>
+<p>As <code class="docutils literal notranslate"><span class="pre">item_of</span></code>, for the elements of a list, a vector or an array.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Columns</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#grid"><span class="nc">Grid</span></a><span class="o">&lt;</span><span class="nc">Columns</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">T</span><span class="p">[</span><span class="nc">N</span><span class="p">]</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Columns</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Rows</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#grid2d"><span class="nc">Grid2D</span></a> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">T</span><span class="p">[</span><span class="nc">Columns</span><span class="p">][</span><span class="nc">Rows</span><span class="p">]</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#list"><span class="nc">List</span></a><span class="o">&lt;</span><span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#scatter"><span class="nc">Scatter</span></a><span class="o">&lt;</span><span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="elements-at-the-pixels-that-functions-of-the-game-give">
+<h2>Elements at the pixels that functions of the game give<a class="headerlink" href="#elements-at-the-pixels-that-functions-of-the-game-give" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">position_arguments</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="ui_value.html#call"><span class="nc">Call</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="o">&gt;</span> <span class="n">position</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">arguments</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">result</span><span class="p">,</span>
+    <span class="nc">Bool</span> <span class="n">valid</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Returns the arguments of a function, with the viewer after them when it takes
+one more. F returns <code class="docutils literal notranslate"><span class="pre">result</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">Y</span><span class="o">&gt;</span> <span class="n">pixel_code</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="ui_value.html#call"><span class="nc">Call</span></a><span class="o">&lt;</span><span class="nc">X</span><span class="o">&gt;</span> <span class="n">x</span><span class="p">,</span>
+    <a href="ui_value.html#call"><span class="nc">Call</span></a><span class="o">&lt;</span><span class="nc">Y</span><span class="o">&gt;</span> <span class="n">y</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">arguments</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">String</span>
+</pre></div>
+</div>
+<p>The pixel that X and Y give from the game and the arguments.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">pixel_code</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="ui_value.html#call"><span class="nc">Call</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="o">&gt;</span> <span class="n">position</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">arguments</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">String</span>
+</pre></div>
+</div>
+<p>The pixel that F gives from the game and the arguments.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">element_arguments</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="../string.html#id1"><span class="nc">String</span></a><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>What the functions of a Placed take after the game: the index of the
+element, after those of the enclosing collections in an EveryIndex.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">placed_class</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">pixel</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#placed"><span class="nc">Placed</span></a><span class="o">&lt;</span><span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#placedat"><span class="nc">PlacedAt</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#stacked"><span class="nc">Stacked</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#everyindex"><span class="nc">EveryIndex</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="emit_shown.html" class="btn btn-neutral float-left" title="ui.emit_shown" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="emit_actions.html" class="btn btn-neutral float-right" title="ui.emit_actions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,301 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standard library &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=efe4656f" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="algorithms" href="algorithms/index.html" />
+    <link rel="prev" title="Rulebook language reference" href="../language-reference.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Standard library</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="algorithms/index.html">algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/index.html">math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="serialization/index.html">serialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui/index.html">User interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="action.html">action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bounded_arg.html">bounded_arg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enum_utils.html">enum_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hidden.html">hidden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learn.html">learn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine_learning.html">machine_learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="none.html">none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="observation.html">observation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="range.html">range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rng.html">rng</a></li>
+<li class="toctree-l2"><a class="reference internal" href="string.html">string</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Standard library</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/stdlib/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="standard-library">
+<h1>Standard library<a class="headerlink" href="#standard-library" title="Link to this heading"></a></h1>
+<p>Use dotted module names in an <code class="docutils literal notranslate"><span class="pre">import</span></code> statement. For example,
+<code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">collections.vector</span></code> makes <code class="docutils literal notranslate"><span class="pre">Vector</span></code> available.</p>
+<ul class="simple">
+<li><p><strong>Store data</strong> with <a class="reference internal" href="collections/vector.html"><span class="doc">collections.vector</span></a>, <a class="reference internal" href="collections/dictionary.html"><span class="doc">collections.dictionary</span></a> and <a class="reference internal" href="string.html"><span class="doc">string</span></a>.</p></li>
+<li><p><strong>Represent choices</strong> with <a class="reference internal" href="bounded_arg.html"><span class="doc">bounded_arg</span></a> and <a class="reference internal" href="enum_utils.html"><span class="doc">enum_utils</span></a>.</p></li>
+<li><p><strong>Read and replay actions</strong> with <a class="reference internal" href="action.html"><span class="doc">action</span></a>.</p></li>
+<li><p><strong>Report errors in a generator</strong> with <a class="reference internal" href="diagnostics.html"><span class="doc">diagnostics</span></a>.</p></li>
+<li><p><strong>Inspect and serialize state</strong> with <a class="reference internal" href="serialization/print.html"><span class="doc">serialization.print</span></a> and <a class="reference internal" href="serialization/to_byte_vector.html"><span class="doc">serialization.to_byte_vector</span></a>.</p></li>
+<li><p><strong>Hide information from players</strong> with <a class="reference internal" href="hidden.html"><span class="doc">hidden</span></a>.</p></li>
+<li><p><strong>Build an environment</strong> with <a class="reference internal" href="observation.html"><span class="doc">observation</span></a>, <a class="reference internal" href="enumeration.html"><span class="doc">enumeration</span></a> and <a class="reference internal" href="../gym_tutorial.html"><span class="doc">Build a Gym-style environment in Python</span></a>.</p></li>
+<li><p><strong>Generate an interface</strong> with <a class="reference internal" href="ui/index.html"><span class="doc">User interfaces</span></a> and the <a class="reference internal" href="../game-interfaces.html"><span class="doc">game interface guide</span></a>.</p></li>
+</ul>
+<div class="toctree-wrapper compound">
+</div>
+<p class="rubric">Modules</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="action.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">action</span></code></span></a></p></td>
+<td><p>What is needed to play a game from the outside: listing its actions, telling which are legal, applying them, and reading them from texts and bytes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="algorithms/equal.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">algorithms.equal</span></code></span></a></p></td>
+<td><p>Comparing values of any type</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="algorithms/hash.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">algorithms.hash</span></code></span></a></p></td>
+<td><p>The hashes that dictionaries find keys with</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="bounded_arg.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">bounded_arg</span></code></span></a></p></td>
+<td><p>Integers with bounds</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="collections/dictionary.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.dictionary</span></code></span></a></p></td>
+<td><p>Values found by their key</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a></p></td>
+<td><p>Sequences of elements whose size can change</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="diagnostics.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">diagnostics</span></code></span></a></p></td>
+<td><p>Errors that generators report about the program they read</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="enum_utils.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enum_utils</span></code></span></a></p></td>
+<td><p>What all the enums have in common, and loops over their members</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="enumeration.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enumeration</span></code></span></a></p></td>
+<td><p>Listing every value of a type, as all the moves that an action allows</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="hidden.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">hidden</span></code></span></a></p></td>
+<td><p>Values that players and networks do not see</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="learn.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">learn</span></code></span></a></p></td>
+<td><p>What Python and JavaScript need of a game, to train on it and to show it</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="machine_learning.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">machine_learning</span></code></span></a></p></td>
+<td><p>The old name of what is now in <code class="docutils literal notranslate"><span class="pre">hidden</span></code> and <code class="docutils literal notranslate"><span class="pre">observation</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="math/numeric.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">math.numeric</span></code></span></a></p></td>
+<td><p>Functions on numbers</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="none.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">none</span></code></span></a></p></td>
+<td><p>Results that can be missing</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="observation.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">observation</span></code></span></a></p></td>
+<td><p>Turning values into the numbers that machine learning observes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="python.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">python</span></code></span></a></p></td>
+<td><p>Calls from Rulebook to Python, for programs that Python loads</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="range.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">range</span></code></span></a></p></td>
+<td><p>Loops over numbers</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="rng.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">rng</span></code></span></a></p></td>
+<td><p>Random numbers</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="serialization/print.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.print</span></code></span></a></p></td>
+<td><p>Printing to the standard output</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="serialization/to_byte_vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.to_byte_vector</span></code></span></a></p></td>
+<td><p>How values are written as bytes and read back</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a></p></td>
+<td><p>Strings, and how values are written as text and read back</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/canvas_entry.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.canvas_entry</span></code></span></a></p></td>
+<td><p>The generator of the canvas interface (ui/interface.rl)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/clicks.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.clicks</span></code></span></a></p></td>
+<td><p>Checks the clicks of the events of a widget, and writes what they do</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/drawable.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.drawable</span></code></span></a></p></td>
+<td><p>What you can draw: texts, boards, pictures, buttons and animations</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/emit_actions.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_actions</span></code></span></a></p></td>
+<td><p>What the widgets made from actions write: buttons, and the targets of ActionSpots</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/emit_animations.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_animations</span></code></span></a></p></td>
+<td><p>What the widgets of animations write</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/emit_parts.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_parts</span></code></span></a></p></td>
+<td><p>What the widgets that arrange others write: rows and columns, fields, collections, and those that show something part of the time</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/emit_shown.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_shown</span></code></span></a></p></td>
+<td><p>What the widgets that show a single value write: texts, shapes and pictures</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/emittable.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emittable</span></code></span></a></p></td>
+<td><p>Goes through the scene of a game and writes a class for each distinct widget</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/emitter.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emitter</span></code></span></a></p></td>
+<td><p>The source of an interface while it is written: a class for each distinct widget, in Python for pygame or in JavaScript for a browser</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/event.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.event</span></code></span></a></p></td>
+<td><p>What happens when you click something, or move the mouse over it</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/inspect.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.inspect</span></code></span></a></p></td>
+<td><p>Lists what can be clicked in the interface of a game, to test it without drawing</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/interface.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.interface</span></code></span></a></p></td>
+<td><p>The source of the interface of a game, in Python for pygame or in JavaScript for a browser</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/pygame_entry.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.pygame_entry</span></code></span></a></p></td>
+<td><p>The generator that rlc-pygame runs, which writes the interface of the game as Python classes for pygame (ui/interface.rl)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/scene.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.scene</span></code></span></a></p></td>
+<td><p>Draws a game in a window or in a browser</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/signatures.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.signatures</span></code></span></a></p></td>
+<td><p>What the functions that a scene names take and return</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/theme.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.theme</span></code></span></a></p></td>
+<td><p>Colors, sizes and fonts</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/ui_value.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.ui_value</span></code></span></a></p></td>
+<td><p>The numbers that a click passes to an action, such as the position of the square that was clicked</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/values.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.values</span></code></span></a></p></td>
+<td><p>The values that a type of the game can have, as an interface shows them and gives them to actions</p></td>
+</tr>
+</tbody>
+</table>
+<p>These pages are written from the comments of the <a class="reference external" href="https://github.com/rl-language/rlc/tree/master/stdlib">source of the library</a>.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../language-reference.html" class="btn btn-neutral float-left" title="Rulebook language reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="algorithms/index.html" class="btn btn-neutral float-right" title="algorithms" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

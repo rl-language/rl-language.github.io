@@ -1,0 +1,375 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>action &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=efe4656f" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="bounded_arg" href="bounded_arg.html" />
+    <link rel="prev" title="ui.canvas_entry" href="ui/canvas_entry.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Standard library</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="algorithms/index.html">algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/index.html">math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="serialization/index.html">serialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui/index.html">User interfaces</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">action</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#constants">Constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#applicableto">ApplicableTo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resumptiongroups">ResumptionGroups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#actiongroupcache">ActionGroupCache</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#methods-of-actiongroupcache">Methods of ActionGroupCache</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#functions">Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bounded_arg.html">bounded_arg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enum_utils.html">enum_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hidden.html">hidden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learn.html">learn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine_learning.html">machine_learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="none.html">none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="observation.html">observation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="range.html">range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rng.html">rng</a></li>
+<li class="toctree-l2"><a class="reference internal" href="string.html">string</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Standard library</a></li>
+      <li class="breadcrumb-item active">action</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/stdlib/action.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="action">
+<h1>action<a class="headerlink" href="#action" title="Link to this heading"></a></h1>
+<p>What is needed to play a game from the outside: listing its actions, telling
+which are legal, applying them, and reading them from texts and bytes.</p>
+<p>An action marked with <code class="docutils literal notranslate"><span class="pre">&#64;classes</span></code> has a type for each of its actions, and an
+alternative of all of them, as <code class="docutils literal notranslate"><span class="pre">AnyGameAction</span></code> for a game named <code class="docutils literal notranslate"><span class="pre">Game</span></code>. The
+functions of this module take that alternative to know what to read or list.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">let</span> <span class="n">any</span> <span class="p">:</span> <span class="nc">AnyGameAction</span>
+<span class="kr">let</span> <span class="n">choices</span> <span class="o">=</span> <span class="n">enumerate</span><span class="p">(</span><span class="n">any</span><span class="p">)</span>
+<span class="kr">let</span> <span class="n">legal</span> <span class="o">=</span> <span class="n">make_valid_actions_vector</span><span class="p">(</span><span class="n">choices</span><span class="p">,</span> <span class="n">game</span><span class="p">)</span>
+<span class="n">get_valid_actions</span><span class="p">(</span><span class="n">legal</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span> <span class="n">game</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">action</span>
+</pre></div>
+</div>
+<p>It also imports <a class="reference internal" href="collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="serialization/to_byte_vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.to_byte_vector</span></code></span></a>, <a class="reference internal" href="serialization/print.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.print</span></code></span></a>, <a class="reference internal" href="bounded_arg.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">bounded_arg</span></code></span></a>, <a class="reference internal" href="math/numeric.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">math.numeric</span></code></span></a>, <a class="reference internal" href="algorithms/equal.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">algorithms.equal</span></code></span></a>, <a class="reference internal" href="enum_utils.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enum_utils</span></code></span></a>, <a class="reference internal" href="enumeration.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enumeration</span></code></span></a>.</p>
+<p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/action.rl">Source</a></p>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">const</span> <span class="n">VALID_ACTIONS_CHUNK</span> <span class="o">=</span> <span class="mi">64</span>
+</pre></div>
+</div>
+<p>How many candidates of the same kind <code class="docutils literal notranslate"><span class="pre">get_valid_actions</span></code> checks together.</p>
+</div>
+</section>
+<section class="rl-type rl-trait" id="applicableto">
+<h2>ApplicableTo<a class="headerlink" href="#applicableto" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">FrameType</span><span class="p">,</span> <span class="nc">ActionType</span><span class="o">&gt;</span> <span class="nc">ApplicableTo</span><span class="p">:</span>
+  <span class="kn">fun</span> <span class="n">apply</span><span class="p">(</span><span class="nc">ActionType</span> <span class="n">action</span><span class="p">,</span> <span class="nc">FrameType</span> <span class="n">frame</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>An action that can be applied to a game of type <code class="docutils literal notranslate"><span class="pre">FrameType</span></code>. <code class="docutils literal notranslate"><span class="pre">&#64;classes</span></code>
+makes one for each action of a game, as <code class="docutils literal notranslate"><span class="pre">GameMove</span></code>, and <code class="docutils literal notranslate"><span class="pre">AnyGameAction</span></code>,
+which holds any of them. <code class="docutils literal notranslate"><span class="pre">can</span> <span class="pre">apply(action,</span> <span class="pre">game)</span></code> tells whether the game
+allows it.</p>
+</section>
+<section class="rl-type rl-trait" id="resumptiongroups">
+<h2>ResumptionGroups<a class="headerlink" href="#resumptiongroups" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">ResumptionGroups</span><span class="p">:</span>
+  <span class="kn">fun</span> <span class="n">resumption_group</span><span class="p">(</span><span class="nc">T</span> <span class="n">groups</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">resume_index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>Implemented by every Resumption*Action alternative generated by &#64;classes.</p>
+</section>
+<section class="rl-type rl-cls" id="actiongroupcache">
+<h2>ActionGroupCache<a class="headerlink" href="#actiongroupcache" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Groups</span><span class="p">,</span> <span class="nc">AllActionsVariant</span><span class="o">&gt;</span> <span class="nc">ActionGroupCache</span>
+</pre></div>
+</div>
+<p>Candidate actions of a game, enumerated one resumption group at a time
+the first time the game waits on that group. Groups is the
+Resumption*Action alternative and AllActionsVariant the Any*Action one
+generated by &#64;classes.</p>
+<section id="methods-of-actiongroupcache">
+<h3>Methods of ActionGroupCache<a class="headerlink" href="#methods-of-actiongroupcache" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">get</span><span class="p">(</span><span class="nc">Int</span> <span class="n">resume_index</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kn">ref</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">AllActionsVariant</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Returns the candidates of the group the game waits on at resume_index,
+or an empty vector when it waits on nothing. Candidates still need
+can apply to check their preconditions against the state.</p>
+</div>
+</section>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">FrameType</span><span class="p">,</span> <span class="nc">ActionType</span><span class="o">&gt;</span> <span class="n">apply</span><span class="p">(</span><a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ActionType</span><span class="o">&gt;</span> <span class="n">action</span><span class="p">,</span> <span class="nc">FrameType</span> <span class="n">frame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Applies the actions one after the other, and stops at the first that the
+game does not allow. Returns whether all of them were applied.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">FrameType</span><span class="p">,</span> <span class="nc">AllActionsVariant</span><span class="o">&gt;</span> <span class="n">parse_and_execute</span><span class="p">(</span>
+    <span class="nc">FrameType</span> <span class="n">state</span><span class="p">,</span>
+    <span class="nc">AllActionsVariant</span> <span class="n">variant</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">read_bytes</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Reads actions from <code class="docutils literal notranslate"><span class="pre">input</span></code>, from the byte at <code class="docutils literal notranslate"><span class="pre">read_bytes</span></code> on, and applies to
+<code class="docutils literal notranslate"><span class="pre">state</span></code> those that it allows. The others are skipped. Stops at the first
+that cannot be read. <code class="docutils literal notranslate"><span class="pre">variant</span></code> tells the type of the actions, as
+<code class="docutils literal notranslate"><span class="pre">AnyGameAction</span></code>, and holds the last one that was read.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">AllActionsVariant</span><span class="o">&gt;</span> <span class="n">parse_actions</span><span class="p">(</span>
+    <span class="nc">AllActionsVariant</span> <span class="n">variant</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">read_bytes</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">AllActionsVariant</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Returns the actions written in <code class="docutils literal notranslate"><span class="pre">input</span></code> from the byte at <code class="docutils literal notranslate"><span class="pre">read_bytes</span></code> on, up
+to the first that cannot be read. <code class="docutils literal notranslate"><span class="pre">variant</span></code> tells their type, as
+<code class="docutils literal notranslate"><span class="pre">AnyGameAction</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">AllActionsVariant</span><span class="o">&gt;</span> <span class="n">parse_actions</span><span class="p">(</span>
+    <span class="nc">AllActionsVariant</span> <span class="n">variant</span><span class="p">,</span>
+    <a href="string.html#id1"><span class="nc">String</span></a> <span class="n">input</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">AllActionsVariant</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Returns the actions written in a text, as <code class="docutils literal notranslate"><span class="pre">print</span></code> writes them, up to the
+first that cannot be read. Lines that start with <code class="docutils literal notranslate"><span class="pre">#</span></code> can come before each of
+them.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">AllActionsVariant</span><span class="o">&gt;</span> <span class="n">parse_action_optimized</span><span class="p">(</span>
+    <span class="nc">AllActionsVariant</span> <span class="n">variant</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">read_bytes</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Parses an action whose kind takes a single byte. The kind is the remainder of
+that byte divided by the number of kinds, so that every byte is valid.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">AllActionsVariant</span><span class="o">&gt;</span> <span class="n">parse_actions</span><span class="p">(</span>
+    <span class="nc">AllActionsVariant</span> <span class="n">variant</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">AllActionsVariant</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>The same as with <code class="docutils literal notranslate"><span class="pre">read_bytes</span></code>, from the first byte.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">FrameType</span><span class="p">,</span> <span class="nc">AllActionsVariant</span><span class="o">&gt;</span> <span class="n">parse_and_execute</span><span class="p">(</span>
+    <span class="nc">FrameType</span> <span class="n">state</span><span class="p">,</span>
+    <span class="nc">AllActionsVariant</span> <span class="n">variant</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The same, from the first byte.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">FrameType</span><span class="p">,</span> <span class="nc">ActionType</span><span class="o">&gt;</span> <span class="n">make_valid_actions_vector</span><span class="p">(</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ActionType</span><span class="o">&gt;</span> <span class="n">all_actions</span><span class="p">,</span>
+    <span class="nc">FrameType</span> <span class="n">state</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Returns the vector that <code class="docutils literal notranslate"><span class="pre">get_valid_actions</span></code> writes to, with an element for
+each of <code class="docutils literal notranslate"><span class="pre">all_actions</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">FrameType</span><span class="p">,</span> <span class="nc">ActionType</span><span class="o">&gt;</span> <span class="n">get_valid_actions</span><span class="p">(</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">valid_actions</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ActionType</span><span class="o">&gt;</span> <span class="n">all_actions</span><span class="p">,</span>
+    <span class="nc">FrameType</span> <span class="n">state</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes in <code class="docutils literal notranslate"><span class="pre">valid_actions</span></code> a 1 for each of <code class="docutils literal notranslate"><span class="pre">all_actions</span></code> that can be applied
+to <code class="docutils literal notranslate"><span class="pre">state</span></code>, and a 0 for the others.</p>
+<p>The candidates of a kind follow each other in what <code class="docutils literal notranslate"><span class="pre">enumerate</span></code> returns, and
+are checked together by a loop that knows their type. What a precondition
+asks of the state alone, such as whether a nested action is the one that
+waits, is then the same in the whole loop, and optimized builds ask it once.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">ActionType</span><span class="o">&gt;</span> <span class="n">load_action_vector_file</span><span class="p">(</span>
+    <a href="string.html#id1"><span class="nc">String</span></a> <span class="n">file_name</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ActionType</span><span class="o">&gt;</span> <span class="n">out</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Reads the actions written in a file, as <code class="docutils literal notranslate"><span class="pre">parse_actions</span></code> does with a text.
+Returns false if the file cannot be read.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Group</span><span class="p">,</span> <span class="nc">AllActionsVariant</span><span class="o">&gt;</span> <span class="n">append_group_actions</span><span class="p">(</span>
+    <span class="nc">Group</span> <span class="n">group</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">AllActionsVariant</span><span class="o">&gt;</span> <span class="n">out</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends every value of every action in a resumption group to out,
+converted to the variant type of out.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Groups</span><span class="o">&gt;</span> <span class="n">count_action_groups</span><span class="p">(</span><span class="nc">Groups</span> <span class="n">groups</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>Number of distinct resumption groups of a Resumption*Action alternative.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Groups</span><span class="p">,</span> <span class="nc">AllActionsVariant</span><span class="o">&gt;</span> <span class="n">append_group_actions</span><span class="p">(</span>
+    <span class="nc">Groups</span> <span class="n">groups</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">target</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">AllActionsVariant</span><span class="o">&gt;</span> <span class="n">out</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends to out the candidate actions of the group at position target
+of a Resumption*Action alternative.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ui/canvas_entry.html" class="btn btn-neutral float-left" title="ui.canvas_entry" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="bounded_arg.html" class="btn btn-neutral float-right" title="bounded_arg" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

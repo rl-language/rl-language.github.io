@@ -1,0 +1,664 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Show a game on screen &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e259d695"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="All the widgets" href="interface-widgets.html" />
+    <link rel="prev" title="Interactive inversion of control" href="the_inversion_of_control_problem.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Show a game on screen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#start">Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#your-first-interface">Your first interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#draw-the-grid">1. Draw the grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#draw-x-and-o">2. Draw X and O</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choose-what-to-show">3. Choose what to show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#make-it-clickable">4. Make it clickable</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#how-rules-are-chosen">How rules are chosen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#recipes">Recipes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#put-pieces-on-a-board">Put pieces on a board</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#arrange-things">Arrange things</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-buttons">Add buttons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#select-a-piece-then-act-with-it">Select a piece, then act with it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#show-something-you-compute">Show something you compute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#show-something-only-at-times">Show something only at times</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hide-what-others-must-not-see">Hide what others must not see</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#use-pictures">Use pictures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#show-details-under-the-mouse">Show details under the mouse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#change-colors-and-sizes">Change colors and sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#animate-a-move">Animate a move</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#play">Play</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#if-something-goes-wrong">If something goes wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#next">Next</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stdlib/index.html">Standard library</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Show a game on screen</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/game-interfaces.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="show-a-game-on-screen">
+<h1>Show a game on screen<a class="headerlink" href="#show-a-game-on-screen" title="Link to this heading"></a></h1>
+<p>RLC can draw your game and let people play it with the mouse. You write a few
+rules that say what each part of the game looks like, and RLC does the rest. The
+same rules work in a window and in a browser.</p>
+<p>This page builds an interface one rule at a time. After that come
+<a class="reference internal" href="#recipes">short recipes</a> for common needs.</p>
+<section id="start">
+<h2>Start<a class="headerlink" href="#start" title="Link to this heading"></a></h2>
+<p>Install pygame, then give your game to <code class="docutils literal notranslate"><span class="pre">rlc-pygame</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pygame
+rlc-pygame<span class="w"> </span>tic_tac_toe.rl
+</pre></div>
+</div>
+<p>A window opens and plays random moves by itself. You have written no rules yet, so
+it shows every value of the game as it is:</p>
+<p><img alt="Every value of the game, as text" src="_images/tic_start.png" /></p>
+<p>You will find this game in <code class="docutils literal notranslate"><span class="pre">tool/rlc/test/tic_tac_toe.rl</span></code>. These are the parts
+that we are going to draw:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Board</span><span class="p">:</span>
+    <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">&gt;</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">3</span><span class="p">]</span> <span class="n">slots</span>    <span class="c1"># 0 is empty, 1 is X, 2 is O</span>
+    <span class="nc">Bool</span> <span class="n">playerTurn</span>
+
+<span class="p">@</span><span class="n">classes</span>
+<span class="kn">act</span> <span class="n">play</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Game</span><span class="p">:</span>
+    <span class="kn">frm</span> <span class="n">board</span> <span class="p">:</span> <span class="nc">Board</span>
+    <span class="kn">frm</span> <span class="n">score</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="p">...</span>
+        <span class="kn">act</span> <span class="n">mark</span><span class="p">(</span><span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">&gt;</span> <span class="n">x</span><span class="p">,</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">&gt;</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Write <code class="docutils literal notranslate"><span class="pre">&#64;classes</span></code> above the function of the game. The interface needs it.</p>
+</section>
+<section id="your-first-interface">
+<h2>Your first interface<a class="headerlink" href="#your-first-interface" title="Link to this heading"></a></h2>
+<p>The rules go in a file of their own, next to the game. Call it
+<code class="docutils literal notranslate"><span class="pre">tic_tac_toe_ui.rl</span></code> and start with two imports:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">tic_tac_toe</span>
+<span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">scene</span>
+</pre></div>
+</div>
+<p>From now on, run this file instead of the game:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc-pygame<span class="w"> </span>tic_tac_toe_ui.rl
+</pre></div>
+</div>
+<section id="draw-the-grid">
+<h3>1. Draw the grid<a class="headerlink" href="#draw-the-grid" title="Link to this heading"></a></h3>
+<!-- draw tic_grid -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">.</span><span class="n">slots</span> <span class="o">-&gt;</span> <span class="nc">Grid2D</span>
+</pre></div>
+</div>
+<p><img alt="The numbers are now in three rows" src="_images/tic_grid.png" /></p>
+<p><code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">to_scene</span></code> holds the rules about looks. On the left is a part of the game. On
+the right is the <strong>widget</strong> that shows it. This rule says: show the slots of the
+board as a grid.</p>
+</section>
+<section id="draw-x-and-o">
+<h3>2. Draw X and O<a class="headerlink" href="#draw-x-and-o" title="Link to this heading"></a></h3>
+<p>Each number in the board is 0, 1 or 2. A <code class="docutils literal notranslate"><span class="pre">Switch</span></code> holds one widget
+for each number: the first is drawn when the number is 0, the second when it is 1, and
+the third when it is 2. Here all three are a <code class="docutils literal notranslate"><span class="pre">Square</span></code>:</p>
+<!-- draw tic_marks -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Mark</span> <span class="o">=</span> <span class="nc">Switch</span><span class="o">&lt;</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{}</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"X"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">red</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"O"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">orange</span><span class="p">}</span><span class="o">&gt;</span>
+<span class="o">&gt;</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">.</span><span class="n">slots</span> <span class="o">-&gt;</span> <span class="nc">Grid2D</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">.</span><span class="n">slots</span><span class="p">[</span><span class="nc">Int</span><span class="p">][</span><span class="nc">Int</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">Mark</span>
+</pre></div>
+</div>
+<p><img alt="Red squares with X, orange ones with O" src="_images/tic_marks.png" /></p>
+<p><code class="docutils literal notranslate"><span class="pre">slots[Int][Int]</span></code> means “each slot, whatever its position”. <code class="docutils literal notranslate"><span class="pre">using</span></code> only gives a
+short name to a long type.</p>
+</section>
+<section id="choose-what-to-show">
+<h3>3. Choose what to show<a class="headerlink" href="#choose-what-to-show" title="Link to this heading"></a></h3>
+<p>The window still says <code class="docutils literal notranslate"><span class="pre">playerTurn:</span> <span class="pre">true</span></code>. Let’s say whose turn it is, and leave
+out the score:</p>
+<!-- draw tic_turn -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Mark</span> <span class="o">=</span> <span class="nc">Switch</span><span class="o">&lt;</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{}</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"X"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">red</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"O"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">orange</span><span class="p">}</span><span class="o">&gt;</span>
+<span class="o">&gt;</span>
+<span class="kr">using</span> <span class="nc">Turn</span> <span class="o">=</span> <span class="nc">Label</span><span class="o">&lt;</span><span class="nc">Text</span><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"Player "</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="s2">"current_player"</span><span class="p">}</span><span class="o">&gt;</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span><span class="nc">Turn</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"slots"</span><span class="o">&gt;&gt;</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">.</span><span class="n">slots</span> <span class="o">-&gt;</span> <span class="nc">Grid2D</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">.</span><span class="n">slots</span><span class="p">[</span><span class="nc">Int</span><span class="p">][</span><span class="nc">Int</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">Mark</span>
+</pre></div>
+</div>
+<p><img alt="Only the turn and the board are left" src="_images/tic_turn.png" /></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;board&quot;&gt;</span></code> shows one field and nothing else.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Column</span></code> puts widgets one under the other.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Label</span></code> shows a text. This one calls the method <code class="docutils literal notranslate"><span class="pre">current_player</span></code> of the board.</p></li>
+</ul>
+</section>
+<section id="make-it-clickable">
+<h3>4. Make it clickable<a class="headerlink" href="#make-it-clickable" title="Link to this heading"></a></h3>
+<p>A second map, <code class="docutils literal notranslate"><span class="pre">simulation_events</span></code>, says what a click does:</p>
+<!-- draw tic_clicks with tic_turn -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">.</span><span class="n">slots</span><span class="p">[</span><span class="nc">Y</span><span class="p">][</span><span class="nc">X</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">OnClick</span><span class="o">&lt;</span><span class="nc">GameMark</span><span class="p">,</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><img alt="The squares that can be clicked have a green border" src="_images/tic_clicks.png" /></p>
+<p>Read it as: a click on the slot in row <code class="docutils literal notranslate"><span class="pre">Y</span></code> and column <code class="docutils literal notranslate"><span class="pre">X</span></code> makes the action <code class="docutils literal notranslate"><span class="pre">mark</span></code>
+with <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">Y</span></code>. The action is called <code class="docutils literal notranslate"><span class="pre">GameMark</span></code> here, which is the name of the
+game followed by that of the action.</p>
+<p>You don’t check whether the move is legal: the interface asks the game. Legal
+clicks get a green border, and the others do nothing.</p>
+<p>That is a complete interface, in about ten lines.</p>
+</section>
+</section>
+<section id="how-rules-are-chosen">
+<h2>How rules are chosen<a class="headerlink" href="#how-rules-are-chosen" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>A part of the game without a rule gets a widget that fits its type. A number
+becomes a text, an array a grid, a class the list of its fields.</p></li>
+<li><p>The left side can be a <strong>place</strong>, as <code class="docutils literal notranslate"><span class="pre">Game.board.slots</span></code>, or a <strong>type</strong>, as
+<code class="docutils literal notranslate"><span class="pre">Board</span></code>. A rule for a type works wherever that type appears.</p></li>
+<li><p>If more than one rule fits, the most precise one wins. A place beats a type.</p></li>
+</ul>
+</section>
+<section id="recipes">
+<h2>Recipes<a class="headerlink" href="#recipes" title="Link to this heading"></a></h2>
+<p>The recipes use a small battle: two players, each with two soldiers on a map.
+You can download it as <a class="reference download internal" download="" href="_downloads/0e6bb5d7e4c01f101d1d6cf155c85c08/battle.rl"><code class="xref download docutils literal notranslate"><span class="pre">battle.rl</span></code></a>.
+In short, it is:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Soldier</span><span class="p">:</span>
+    <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="o">&gt;</span> <span class="n">x</span>
+    <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="o">&gt;</span> <span class="n">y</span>
+    <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">&gt;</span> <span class="n">player</span>
+    <span class="nc">Int</span> <span class="n">health</span>
+
+<span class="p">@</span><span class="n">classes</span>
+<span class="kn">act</span> <span class="n">play</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Game</span><span class="p">:</span>
+    <span class="kn">frm</span> <span class="kn">map</span> <span class="p">:</span> <span class="nc">Ground</span><span class="p">[</span><span class="mi">6</span><span class="p">][</span><span class="mi">4</span><span class="p">]</span>                            <span class="c1"># grass or water</span>
+    <span class="kn">frm</span> <span class="n">soldiers</span> <span class="p">:</span> <span class="nc">Soldier</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+    <span class="kn">frm</span> <span class="n">secrets</span> <span class="p">:</span> <span class="nc">HiddenInformation</span><span class="o">&lt;</span><span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="o">&gt;&gt;</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>    <span class="c1"># one for each player</span>
+    <span class="kn">frm</span> <span class="n">player</span> <span class="p">:</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">&gt;</span>                           <span class="c1"># who has the turn</span>
+    <span class="kn">frm</span> <span class="n">round</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="p">...</span>
+            <span class="kn">act</span> <span class="n">move</span><span class="p">(</span><span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="o">&gt;</span> <span class="n">soldier</span><span class="p">,</span> <span class="nc">Direction</span> <span class="n">direction</span><span class="p">)</span>
+            <span class="kn">act</span> <span class="n">shoot</span><span class="p">(</span><span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="o">&gt;</span> <span class="n">soldier</span><span class="p">,</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="o">&gt;</span> <span class="n">target</span><span class="p">)</span>
+            <span class="kn">act</span> <span class="n">end_turn</span><span class="p">()</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="#put-pieces-on-a-board">Put pieces on a board</a></p></li>
+<li><p><a class="reference internal" href="#arrange-things">Arrange things</a></p></li>
+<li><p><a class="reference internal" href="#add-buttons">Add buttons</a></p></li>
+<li><p><a class="reference internal" href="#select-a-piece-then-act-with-it">Select a piece, then act with it</a></p></li>
+<li><p><a class="reference internal" href="#show-something-you-compute">Show something you compute</a></p></li>
+<li><p><a class="reference internal" href="#show-something-only-at-times">Show something only at times</a></p></li>
+<li><p><a class="reference internal" href="#hide-what-others-must-not-see">Hide what others must not see</a></p></li>
+<li><p><a class="reference internal" href="#use-pictures">Use pictures</a></p></li>
+<li><p><a class="reference internal" href="#show-details-under-the-mouse">Show details under the mouse</a></p></li>
+<li><p><a class="reference internal" href="#change-colors-and-sizes">Change colors and sizes</a></p></li>
+<li><p><a class="reference internal" href="#animate-a-move">Animate a move</a></p></li>
+</ul>
+<section id="put-pieces-on-a-board">
+<h3>Put pieces on a board<a class="headerlink" href="#put-pieces-on-a-board" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Layers</span></code> draws things over each other. Here the map is at the bottom and the
+soldiers are on top. <code class="docutils literal notranslate"><span class="pre">Scatter</span></code> puts each soldier on the square that its fields
+<code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> say:</p>
+<!-- code battle_board -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Tile</span> <span class="o">=</span> <span class="nc">Switch</span><span class="o">&lt;</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">color</span><span class="p">:</span> <span class="nc">Rgb</span><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">190</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">215</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">160</span><span class="p">}}</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">color</span><span class="p">:</span> <span class="nc">Rgb</span><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">130</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">180</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">220</span><span class="p">}}</span><span class="o">&gt;</span>
+<span class="o">&gt;</span>
+<span class="kr">using</span> <span class="nc">Piece</span> <span class="o">=</span> <span class="nc">Switch</span><span class="o">&lt;</span><span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"A"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">red</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"B"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">yellow</span><span class="p">}</span><span class="o">&gt;&gt;</span>
+<span class="kr">using</span> <span class="nc">Battlefield</span> <span class="o">=</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"map"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"soldiers"</span><span class="o">&gt;&gt;</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Ground</span><span class="p">[</span><span class="mi">6</span><span class="p">][</span><span class="mi">4</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">Grid2D</span>
+    <span class="nc">Ground</span> <span class="o">-&gt;</span> <span class="nc">Tile</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">soldiers</span> <span class="o">-&gt;</span> <span class="nc">Scatter</span><span class="o">&lt;</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="o">&gt;</span>
+    <span class="nc">Soldier</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="p">,</span> <span class="nc">Piece</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<!-- draw battle_pieces with battle_board -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Battlefield</span>
+</pre></div>
+</div>
+<p><img alt="Four soldiers on a map with some water" src="_images/battle_pieces.png" /></p>
+<p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;player&quot;,</span> <span class="pre">Piece&gt;</span></code> shows the field <code class="docutils literal notranslate"><span class="pre">player</span></code> with the widget <code class="docutils literal notranslate"><span class="pre">Piece</span></code>. The
+recipes that follow use the same <code class="docutils literal notranslate"><span class="pre">Battlefield</span></code>.</p>
+</section>
+<section id="arrange-things">
+<h3>Arrange things<a class="headerlink" href="#arrange-things" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Column</span></code> puts things one under the other, <code class="docutils literal notranslate"><span class="pre">Row</span></code> side by side. <code class="docutils literal notranslate"><span class="pre">Titled</span></code> writes a
+text before something:</p>
+<!-- draw battle_arrange with battle_board -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Row</span><span class="o">&lt;</span>
+        <span class="nc">Battlefield</span><span class="p">,</span>
+        <span class="nc">Column</span><span class="o">&lt;</span>
+            <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Round "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"round"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+            <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Player "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="o">&gt;&gt;</span>
+        <span class="o">&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><img alt="The map, with the round and the player on its right" src="_images/battle_arrange.png" /></p>
+</section>
+<section id="add-buttons">
+<h3>Add buttons<a class="headerlink" href="#add-buttons" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ActionButtons</span></code> makes buttons from actions. It takes the text from the name of
+the action:</p>
+<!-- draw battle_buttons with battle_board -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span>
+        <span class="nc">Battlefield</span><span class="p">,</span>
+        <span class="nc">ActionButtons</span><span class="o">&lt;</span><span class="nc">GameMove</span><span class="o">&gt;</span><span class="p">,</span>
+        <span class="nc">ActionButtons</span><span class="o">&lt;</span><span class="nc">GameEndTurn</span><span class="o">&gt;</span>
+    <span class="o">&gt;</span>
+
+<span class="kn">map</span> <span class="n">argument</span><span class="p">:</span>
+    <span class="nc">GameMove</span><span class="p">.</span><span class="n">soldier</span> <span class="o">-&gt;</span> <span class="nc">Constant</span><span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><img alt="Buttons to move in four directions, and one to end the turn" src="_images/battle_buttons.png" /></p>
+<p><code class="docutils literal notranslate"><span class="pre">move</span></code> has an argument with four values, <code class="docutils literal notranslate"><span class="pre">direction</span></code>, so it gets four buttons.
+<code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">argument</span></code> says where the other argument comes from. Here it is always soldier 0:
+the next recipe lets the player choose.</p>
+<p>A button that is not legal now is pale. To leave it out instead, write
+<code class="docutils literal notranslate"><span class="pre">LegalButtons</span></code>. To choose the text yourself, write
+<code class="docutils literal notranslate"><span class="pre">Button&lt;&quot;I</span> <span class="pre">am</span> <span class="pre">done&quot;,</span> <span class="pre">OnClick&lt;GameEndTurn&gt;&gt;</span></code>.</p>
+</section>
+<section id="select-a-piece-then-act-with-it">
+<h3>Select a piece, then act with it<a class="headerlink" href="#select-a-piece-then-act-with-it" title="Link to this heading"></a></h3>
+<p>Some actions need two things, such as who shoots and at whom. Let the first click
+select a soldier, and use the selection in what follows:</p>
+<!-- draw battle_select with battle_board -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span><span class="nc">Battlefield</span><span class="p">,</span> <span class="nc">ActionButtons</span><span class="o">&lt;</span><span class="nc">GameMove</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">ActionButtons</span><span class="o">&lt;</span><span class="nc">GameEndTurn</span><span class="o">&gt;&gt;</span>
+
+<span class="kn">map</span> <span class="n">argument</span><span class="p">:</span>
+    <span class="nc">GameMove</span><span class="p">.</span><span class="n">soldier</span> <span class="o">-&gt;</span> <span class="nc">Selected</span><span class="o">&lt;</span><span class="s2">"mine"</span><span class="o">&gt;</span>
+
+<span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">I</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">[</span><span class="nc">I</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">Events</span><span class="o">&lt;</span>
+        <span class="nc">OnClick</span><span class="o">&lt;</span><span class="nc">Select</span><span class="o">&lt;</span><span class="s2">"mine"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">I</span><span class="o">&gt;</span><span class="p">,</span>
+        <span class="nc">OnRightClick</span><span class="o">&lt;</span><span class="nc">GameShoot</span><span class="p">,</span> <span class="nc">Selected</span><span class="o">&lt;</span><span class="s2">"mine"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">I</span><span class="o">&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><img alt="The selected soldier has an orange border, its targets a purple one" src="_images/battle_select.png" /></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">OnClick&lt;Select&lt;&quot;mine&quot;&gt;,</span> <span class="pre">I&gt;</span></code> remembers the soldier that was clicked, under a
+name you choose. It gets an orange border.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Selected&lt;&quot;mine&quot;&gt;</span></code> gives that soldier to an action, here to <code class="docutils literal notranslate"><span class="pre">move</span></code> and <code class="docutils literal notranslate"><span class="pre">shoot</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OnRightClick</span></code> is for the right button. Its legal targets have a purple border.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Events</span></code> is for more than one click on the same thing.</p></li>
+</ul>
+</section>
+<section id="show-something-you-compute">
+<h3>Show something you compute<a class="headerlink" href="#show-something-you-compute" title="Link to this heading"></a></h3>
+<p>Write a function that takes the game, and show its result with <code class="docutils literal notranslate"><span class="pre">Computed</span></code>:</p>
+<!-- draw battle_computed with battle_board -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">strength</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="kr">let</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="kr">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="kr">if</span> <span class="n">game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">player</span><span class="p">.</span><span class="n">value</span> <span class="o">==</span> <span class="n">game</span><span class="p">.</span><span class="n">player</span><span class="p">.</span><span class="n">value</span><span class="p">:</span>
+            <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">health</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="kr">return</span> <span class="n">total</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span>
+        <span class="nc">Battlefield</span><span class="p">,</span>
+        <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Your strength is "</span><span class="p">,</span> <span class="nc">Computed</span><span class="o">&lt;</span><span class="n">strength</span><span class="p">,</span> <span class="nc">Label</span><span class="o">&lt;</span><span class="nc">Text</span><span class="p">{}</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><img alt="The map with &quot;Your strength is 6&quot; under it" src="_images/battle_computed.png" /></p>
+<p>The function must not change the game.</p>
+</section>
+<section id="show-something-only-at-times">
+<h3>Show something only at times<a class="headerlink" href="#show-something-only-at-times" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">When</span></code> asks a function that returns true or false. It shows the first widget for
+true, and the second for false. Without a second one it shows nothing:</p>
+<!-- draw battle_when with battle_board -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">is_hurt</span><span class="p">(</span><span class="nc">Soldier</span> <span class="n">soldier</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">soldier</span><span class="p">.</span><span class="n">health</span> <span class="o">&lt;</span> <span class="mi">3</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Battlefield</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">[</span><span class="nc">Int</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span>
+        <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="p">,</span> <span class="nc">Piece</span><span class="o">&gt;</span><span class="p">,</span>
+        <span class="nc">When</span><span class="o">&lt;</span><span class="n">is_hurt</span><span class="p">,</span> <span class="nc">Ring</span><span class="o">&lt;</span><span class="nc">Circle</span><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">black</span><span class="p">}</span><span class="o">&gt;&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><img alt="The soldier that was hit has a black dot in the corner" src="_images/battle_when.png" /></p>
+</section>
+<section id="hide-what-others-must-not-see">
+<h3>Hide what others must not see<a class="headerlink" href="#hide-what-others-must-not-see" title="Link to this heading"></a></h3>
+<p>A <code class="docutils literal notranslate"><span class="pre">HiddenInformation</span></code> has an owner, and only the owner sees it. This needs no
+rule. <code class="docutils literal notranslate"><span class="pre">OwnerOnly</span></code> also shows something to everyone else:</p>
+<!-- draw battle_secret -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"secrets"</span><span class="p">,</span> <span class="nc">List</span><span class="o">&lt;</span>
+        <span class="nc">OwnerOnly</span><span class="o">&lt;</span><span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Your number is "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"value"</span><span class="o">&gt;&gt;</span><span class="p">,</span> <span class="nc">Caption</span><span class="o">&lt;</span><span class="s2">"This one is secret"</span><span class="o">&gt;&gt;</span>
+    <span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Player 0 sees</p></th>
+<th class="head"><p>Player 1 sees</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="The first number, and a secret one" src="_images/battle_secret_0.png" /></p></td>
+<td><p><img alt="A secret number, and the second one" src="_images/battle_secret_1.png" /></p></td>
+</tr>
+</tbody>
+</table>
+<p>Run <code class="docutils literal notranslate"><span class="pre">rlc-pygame</span> <span class="pre">battle_ui.rl</span> <span class="pre">--viewer</span> <span class="pre">0</span></code> to see the game as player 0.</p>
+</section>
+<section id="use-pictures">
+<h3>Use pictures<a class="headerlink" href="#use-pictures" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Picture</span></code> shows a file at the size you give, in pixels. To put pieces on it, write
+a function that says where each one goes:</p>
+<!-- draw battle_pictures -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">x</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+
+<span class="kn">fun</span> <span class="n">soldier_at</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">soldier</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">pixel</span> <span class="p">:</span> <span class="nc">Pixel</span>
+    <span class="n">pixel</span><span class="p">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">60</span> <span class="o">+</span> <span class="n">game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">[</span><span class="n">soldier</span><span class="p">].</span><span class="n">x</span><span class="p">.</span><span class="n">value</span> <span class="o">*</span> <span class="mi">80</span>
+    <span class="n">pixel</span><span class="p">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">40</span> <span class="o">+</span> <span class="n">game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">[</span><span class="n">soldier</span><span class="p">].</span><span class="n">y</span><span class="p">.</span><span class="n">value</span> <span class="o">*</span> <span class="mi">80</span>
+    <span class="kr">return</span> <span class="n">pixel</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span>
+        <span class="nc">Picture</span><span class="o">&lt;</span><span class="s2">"map.png"</span><span class="p">,</span> <span class="mi">520</span><span class="p">,</span> <span class="mi">320</span><span class="o">&gt;</span><span class="p">,</span>
+        <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"soldiers"</span><span class="p">,</span> <span class="nc">PlacedAt</span><span class="o">&lt;</span><span class="n">soldier_at</span><span class="o">&gt;&gt;</span>
+    <span class="o">&gt;</span>
+    <span class="nc">Soldier</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="p">,</span> <span class="nc">PictureOf</span><span class="o">&lt;</span><span class="s2">"ship_{}.png"</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><img alt="Ships on a painted sea" src="_images/battle_pictures.png" /></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PictureOf</span></code> puts the value in place of <code class="docutils literal notranslate"><span class="pre">{}</span></code>. Player 0 gets <code class="docutils literal notranslate"><span class="pre">ship_0.png</span></code>.</p></li>
+<li><p>The files are next to the interface, or in the folder given with <code class="docutils literal notranslate"><span class="pre">--assets</span></code>.</p></li>
+</ul>
+</section>
+<section id="show-details-under-the-mouse">
+<h3>Show details under the mouse<a class="headerlink" href="#show-details-under-the-mouse" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">OnHover</span></code> selects what is under the mouse. <code class="docutils literal notranslate"><span class="pre">Tooltip</span></code> shows something beside it, here a
+card with two fields:</p>
+<!-- draw battle_tooltip with battle_board -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Card</span> <span class="o">=</span> <span class="nc">Boxed</span><span class="o">&lt;</span>
+    <span class="nc">Area</span><span class="p">{</span><span class="n">padding</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">white</span><span class="p">,</span> <span class="n">border</span><span class="p">:</span> <span class="n">black</span><span class="p">},</span>
+    <span class="nc">NamedFields</span><span class="o">&lt;</span><span class="p">[</span><span class="s2">"player"</span><span class="p">,</span> <span class="s2">"health"</span><span class="p">]</span><span class="o">&gt;</span>
+<span class="o">&gt;</span>
+
+<span class="kn">fun</span> <span class="n">soldier_card</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">soldier</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Soldier</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">[</span><span class="n">soldier</span><span class="p">]</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Row</span><span class="o">&lt;</span>
+        <span class="nc">Battlefield</span><span class="p">,</span>
+        <span class="nc">Tooltip</span><span class="o">&lt;</span><span class="s2">"looked"</span><span class="p">,</span> <span class="nc">ComputedFor</span><span class="o">&lt;</span><span class="n">soldier_card</span><span class="p">,</span> <span class="nc">Card</span><span class="p">,</span> <span class="nc">Selected</span><span class="o">&lt;</span><span class="s2">"looked"</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;</span>
+
+<span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">I</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">[</span><span class="nc">I</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">OnHover</span><span class="o">&lt;</span><span class="nc">Select</span><span class="o">&lt;</span><span class="s2">"looked"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">I</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><img alt="A box beside the mouse shows the player and the health" src="_images/battle_tooltip.png" /></p>
+<p><code class="docutils literal notranslate"><span class="pre">ComputedFor</span></code> is a <code class="docutils literal notranslate"><span class="pre">Computed</span></code> whose function also takes arguments, here the
+soldier under the mouse. Without <code class="docutils literal notranslate"><span class="pre">Tooltip</span></code> around it, the card stays in the
+window.</p>
+</section>
+<section id="change-colors-and-sizes">
+<h3>Change colors and sizes<a class="headerlink" href="#change-colors-and-sizes" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">to_theme</span></code> sets the colors of the whole window. <code class="docutils literal notranslate"><span class="pre">WithSizes</span></code> changes the sizes of
+one part:</p>
+<!-- draw battle_theme with battle_board -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_theme</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Theme</span><span class="o">&lt;</span><span class="nc">Colors</span><span class="p">{</span>
+        <span class="n">background</span><span class="p">:</span> <span class="nc">Rgb</span><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">34</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">44</span><span class="p">},</span>
+        <span class="n">text</span><span class="p">:</span> <span class="n">white</span><span class="p">,</span>
+        <span class="n">button</span><span class="p">:</span> <span class="nc">Rgb</span><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">70</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">92</span><span class="p">}</span>
+    <span class="p">}</span><span class="o">&gt;</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span>
+        <span class="nc">WithSizes</span><span class="o">&lt;</span><span class="nc">Sizes</span><span class="p">{</span><span class="n">square</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span> <span class="n">gap</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span> <span class="nc">Battlefield</span><span class="o">&gt;</span><span class="p">,</span>
+        <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Round "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"round"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+        <span class="nc">Button</span><span class="o">&lt;</span><span class="s2">"End turn"</span><span class="p">,</span> <span class="nc">OnClick</span><span class="o">&lt;</span><span class="nc">GameEndTurn</span><span class="o">&gt;&gt;</span>
+    <span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><img alt="The same map, smaller and on a dark background" src="_images/battle_theme.png" /></p>
+</section>
+<section id="animate-a-move">
+<h3>Animate a move<a class="headerlink" href="#animate-a-move" title="Link to this heading"></a></h3>
+<p>An <code class="docutils literal notranslate"><span class="pre">Animation</span></code> plays when an action is made. A function gets the game and the
+action, and returns what to show:</p>
+<!-- draw battle_animation with battle_board -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">x</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+
+<span class="kn">cls</span> <span class="nc">Shot</span><span class="p">:</span>
+    <span class="nc">Pixel</span> <span class="n">start</span>
+    <span class="nc">Pixel</span> <span class="n">end</span>
+
+<span class="kn">fun</span> <span class="n">center</span><span class="p">(</span><span class="nc">Soldier</span> <span class="n">soldier</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Pixel</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">pixel</span> <span class="p">:</span> <span class="nc">Pixel</span>
+    <span class="n">pixel</span><span class="p">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">soldier</span><span class="p">.</span><span class="n">x</span><span class="p">.</span><span class="n">value</span> <span class="o">*</span> <span class="mi">70</span> <span class="o">+</span> <span class="mi">32</span>
+    <span class="n">pixel</span><span class="p">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">soldier</span><span class="p">.</span><span class="n">y</span><span class="p">.</span><span class="n">value</span> <span class="o">*</span> <span class="mi">70</span> <span class="o">+</span> <span class="mi">32</span>
+    <span class="kr">return</span> <span class="n">pixel</span>
+
+<span class="kn">fun</span> <span class="n">shot</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">GameShoot</span> <span class="n">action</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Shot</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">shot</span> <span class="p">:</span> <span class="nc">Shot</span>
+    <span class="n">shot</span><span class="p">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">center</span><span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">[</span><span class="n">action</span><span class="p">.</span><span class="n">soldier</span><span class="p">.</span><span class="n">value</span><span class="p">])</span>
+    <span class="n">shot</span><span class="p">.</span><span class="n">end</span> <span class="o">=</span> <span class="n">center</span><span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">[</span><span class="n">action</span><span class="p">.</span><span class="n">target</span><span class="p">.</span><span class="n">value</span><span class="p">])</span>
+    <span class="kr">return</span> <span class="n">shot</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Battlefield</span><span class="p">,</span> <span class="nc">Animation</span><span class="o">&lt;</span><span class="nc">GameShoot</span><span class="p">,</span> <span class="n">shot</span><span class="o">&gt;&gt;</span>
+    <span class="nc">Shot</span> <span class="o">-&gt;</span> <span class="nc">Lasts</span><span class="o">&lt;</span><span class="mi">400</span><span class="p">,</span> <span class="nc">Travels</span><span class="o">&lt;</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="nc">Ring</span><span class="o">&lt;</span><span class="nc">Circle</span><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">black</span><span class="p">}</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p><img alt="A black ball flies from one soldier to another" src="_images/battle_animation.png" /></p>
+<p>This moves a ball from <code class="docutils literal notranslate"><span class="pre">start</span></code> to <code class="docutils literal notranslate"><span class="pre">end</span></code> in 400 milliseconds. A square and the gap
+after it take 70 pixels. The game doesn’t wait for the animation.</p>
+</section>
+</section>
+<section id="play">
+<h2>Play<a class="headerlink" href="#play" title="Link to this heading"></a></h2>
+<p>These options of <code class="docutils literal notranslate"><span class="pre">rlc-pygame</span></code> are the most useful. <code class="docutils literal notranslate"><span class="pre">rlc-pygame</span> <span class="pre">--help</span></code> lists them
+all.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--player</span> <span class="pre">1=random</span></code></p></td>
+<td><p>player 1 makes random moves</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--player</span> <span class="pre">1=network.pt</span></code></p></td>
+<td><p>player 1 is a network trained with <code class="docutils literal notranslate"><span class="pre">rlc-learn</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--viewer</span> <span class="pre">0</span></code></p></td>
+<td><p>shows what player 0 sees</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--actions</span></code></p></td>
+<td><p>lists every legal action beside the game. The A key does the same</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-animations</span></code></p></td>
+<td><p>plays no animations</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="if-something-goes-wrong">
+<h2>If something goes wrong<a class="headerlink" href="#if-something-goes-wrong" title="Link to this heading"></a></h2>
+<ul>
+<li><p><strong>A rule seems to be ignored.</strong> A more precise rule may win. This prints the
+widget that is chosen, while the file is compiled:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">show</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="n">static_print</span><span class="p">(</span><span class="n">type</span> <span class="n">to_scene</span><span class="p">(</span><span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">.</span><span class="n">slots</span><span class="p">))</span>
+    <span class="kr">return</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>A click does nothing.</strong> The move may not be legal. Open the list of legal
+actions with the A key and look for it.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">GameMark</span></code> is not found.</strong> Write <code class="docutils literal notranslate"><span class="pre">&#64;classes</span></code> above the function of the game.</p></li>
+<li><p><strong>Two rules with the same left side</strong> are an error. Keep only one.</p></li>
+</ul>
+</section>
+<section id="next">
+<h2>Next<a class="headerlink" href="#next" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="interface-widgets.html"><span class="std std-doc">All the widgets</span></a>: every widget, with a picture of each.</p></li>
+<li><p><a class="reference internal" href="interface-details.html"><span class="std std-doc">Interfaces: the details</span></a>: the browser, videos, players written by you, faster
+starts, and what the recipes leave out.</p></li>
+<li><p><a class="reference internal" href="interface_generation.html"><span class="std std-doc">How an interface is generated</span></a>: how RLC turns the rules into a program.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="the_inversion_of_control_problem.html" class="btn btn-neutral float-left" title="Interactive inversion of control" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="interface-widgets.html" class="btn btn-neutral float-right" title="All the widgets" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

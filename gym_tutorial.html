@@ -1,0 +1,595 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build a Gym-style environment in Python &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e259d695"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Compiler and tools" href="rlc.html" />
+    <link rel="prev" title="Build a reinforcement learning environment" href="tutorial.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Build a Gym-style environment in Python</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#installing-rl-language-core">Installing <code class="docutils literal notranslate"><span class="pre">rl_language_core</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#example-program">Example Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#loading-the-program">Loading the Program</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reuse-a-compiled-game">Reuse a compiled game</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#understanding-singlerlcenvironment">Understanding <code class="docutils literal notranslate"><span class="pre">SingleRLCEnvironment</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dumping-the-state">Dumping the State</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#action-tables">Action tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#valid-actions">Valid Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#applying-actions">Applying actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#score">Score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#end-of-the-game">End of the Game</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#multiplayer">Multiplayer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#multiplayer-end-of-game">Multiplayer End of Game</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#random-actions">Random Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#hidden-information">Hidden Information</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gotcha-values-computed-from-a-secret-are-visible">Gotcha: values computed from a secret are visible</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#custom-tensor-representation">Custom Tensor Representation</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stdlib/index.html">Standard library</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Build a Gym-style environment in Python</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/gym_tutorial.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="build-a-gym-style-environment-in-python">
+<h1>Build a Gym-style environment in Python<a class="headerlink" href="#build-a-gym-style-environment-in-python" title="Link to this heading"></a></h1>
+<p>Use <code class="docutils literal notranslate"><span class="pre">SingleRLCEnvironment</span></code> to expose a Rulebook simulation to a training loop. This guide covers action masks, observations, rewards, multiplayer turns, hidden information and chance. You supply the adapter for your chosen <a class="reference external" href="https://gymnasium.farama.org">Gymnasium</a> interface.</p>
+<p>For an introduction to Rulebook, see the <a class="reference internal" href="tutorial.html"><span class="std std-doc">environment tutorial</span></a>. For background on the design, see the <a class="reference external" href="https://arxiv.org/abs/2504.19625">paper</a>.</p>
+<section id="installing-rl-language-core">
+<h2>Installing <code class="docutils literal notranslate"><span class="pre">rl_language_core</span></code><a class="headerlink" href="#installing-rl-language-core" title="Link to this heading"></a></h2>
+<p>Use the core package if you manage your own training dependencies. Install it in your active virtual environment.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>rl_language_core<span class="w"> </span>numpy
+</pre></div>
+</div>
+</section>
+<section id="example-program">
+<h2>Example Program<a class="headerlink" href="#example-program" title="Link to this heading"></a></h2>
+<p>Let’s begin with a simple RLC program and build on top of it. Below is an implementation of the classic game <em>rock-paper-scissors</em>. Note that this example does not define the number of players or specify how the game state maps to the current player—these details are left implicit.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="c1"># rockpaperscissor.rl</span>
+<span class="kn">enum</span> <span class="nc">Gesture</span><span class="p">:</span>
+    <span class="n">paper</span>
+    <span class="n">rock</span>
+    <span class="n">scissor</span>
+
+<span class="p">@</span><span class="n">classes</span>
+<span class="kn">act</span> <span class="n">play</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Game</span><span class="p">:</span>
+    <span class="kn">act</span> <span class="n">player1_move</span><span class="p">(</span><span class="kn">frm</span> <span class="nc">Gesture</span> <span class="n">g1</span><span class="p">)</span>
+    <span class="kn">act</span> <span class="n">player2_move</span><span class="p">(</span><span class="kn">frm</span> <span class="nc">Gesture</span> <span class="n">g2</span><span class="p">)</span>
+
+<span class="kn">fun</span> <span class="n">score</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">player_id</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Float</span><span class="p">:</span>
+    <span class="kr">if</span> <span class="o">!</span><span class="n">game</span><span class="p">.</span><span class="n">is_done</span><span class="p">():</span>
+        <span class="kr">return</span> <span class="mf">0.0</span>
+    <span class="kr">let</span> <span class="n">winner</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+    <span class="kr">if</span> <span class="n">game</span><span class="p">.</span><span class="n">g1</span><span class="p">.</span><span class="n">value</span> <span class="o">==</span> <span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">g2</span><span class="p">.</span><span class="n">value</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> % <span class="mi">3</span><span class="p">:</span>
+        <span class="n">winner</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="kr">if</span> <span class="n">game</span><span class="p">.</span><span class="n">g2</span><span class="p">.</span><span class="n">value</span> <span class="o">==</span> <span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">g1</span><span class="p">.</span><span class="n">value</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> % <span class="mi">3</span><span class="p">:</span>
+        <span class="n">winner</span> <span class="o">=</span> <span class="mi">1</span>
+
+    <span class="kr">if</span> <span class="n">winner</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+        <span class="kr">return</span> <span class="mf">0.0</span>
+    <span class="kr">if</span> <span class="n">winner</span> <span class="o">==</span> <span class="n">player_id</span><span class="p">:</span>
+        <span class="kr">return</span> <span class="mf">1.0</span>
+    <span class="kr">return</span> <span class="o">-</span><span class="mf">1.0</span>
+</pre></div>
+</div>
+</section>
+<section id="loading-the-program">
+<h2>Loading the Program<a class="headerlink" href="#loading-the-program" title="Link to this heading"></a></h2>
+<p>Now that we have a Rulebook file, let’s write a Python module to load it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># main.py</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rlc</span><span class="w"> </span><span class="kn">import</span> <span class="nb">compile</span>
+
+<span class="k">with</span> <span class="nb">compile</span><span class="p">([</span><span class="s2">"./rockpaperscissor.rl"</span><span class="p">])</span> <span class="k">as</span> <span class="n">program</span><span class="p">:</span>
+    <span class="n">program</span><span class="o">.</span><span class="n">dump</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">compile</span></code> builds the Python wrapper and native library in a temporary directory. <code class="docutils literal notranslate"><span class="pre">program.dump()</span></code> lists the available action names.</p>
+<section id="reuse-a-compiled-game">
+<h3>Reuse a compiled game<a class="headerlink" href="#reuse-a-compiled-game" title="Link to this heading"></a></h3>
+<p>To build once on Linux, include <code class="docutils literal notranslate"><span class="pre">learn.rl</span></code> just as the Python helper does. Run these commands in the directory containing the game.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">learn</span><span class="o">=</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from rlc import stdlib_file; print(stdlib_file("learn.rl"))'</span><span class="k">)</span>
+rlc<span class="w"> </span>rockpaperscissor.rl<span class="w"> </span><span class="s2">"</span><span class="nv">$learn</span><span class="s2">"</span><span class="w"> </span>--python<span class="w"> </span>-o<span class="w"> </span>wrapper.py
+rlc<span class="w"> </span>rockpaperscissor.rl<span class="w"> </span><span class="s2">"</span><span class="nv">$learn</span><span class="s2">"</span><span class="w"> </span>--shared<span class="w"> </span>--pylib<span class="w"> </span>-o<span class="w"> </span>lib.so
+</pre></div>
+</div>
+<p>Keep both outputs together and load the wrapper from Python on a compatible system.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rlc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Program</span>
+
+<span class="k">with</span> <span class="n">Program</span><span class="p">(</span><span class="s2">"./wrapper.py"</span><span class="p">)</span> <span class="k">as</span> <span class="n">program</span><span class="p">:</span>
+    <span class="n">program</span><span class="o">.</span><span class="n">dump</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The remaining examples use <code class="docutils literal notranslate"><span class="pre">compile</span></code> so that edits to the game take effect on each run.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rlc</span><span class="w"> </span><span class="kn">import</span> <span class="nb">compile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ml.env</span><span class="w"> </span><span class="kn">import</span> <span class="n">SingleRLCEnvironment</span><span class="p">,</span> <span class="n">exit_on_invalid_env</span>
+
+<span class="k">with</span> <span class="nb">compile</span><span class="p">([</span><span class="s2">"./rockpaperscissor.rl"</span><span class="p">])</span> <span class="k">as</span> <span class="n">program</span><span class="p">:</span>
+    <span class="n">exit_on_invalid_env</span><span class="p">(</span><span class="n">program</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="understanding-singlerlcenvironment">
+<h2>Understanding <code class="docutils literal notranslate"><span class="pre">SingleRLCEnvironment</span></code><a class="headerlink" href="#understanding-singlerlcenvironment" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">SingleRLCEnvironment</span></code> is a Python class that takes a compiled <code class="docutils literal notranslate"><span class="pre">Program</span></code> and exposes the helper functions typically expected from a reinforcement learning environment. It serves as a bridge between your Rulebook program and GYM-style interfaces.</p>
+<p>For this wrapper to work correctly, certain information must be present and properly defined in the Rulebook program. To validate this, the function <code class="docutils literal notranslate"><span class="pre">exit_on_invalid_env</span></code> is provided. It will check the structure of your <code class="docutils literal notranslate"><span class="pre">Program</span></code> and exit with descriptive error messages if the expected types or functions are missing or incorrect.</p>
+<p>Specifically, it checks that:</p>
+<ul class="simple">
+<li><p>A main action <code class="docutils literal notranslate"><span class="pre">play()</span></code> exists, and its coroutine return type is <code class="docutils literal notranslate"><span class="pre">Game</span></code>.</p></li>
+<li><p>The game provides <code class="docutils literal notranslate"><span class="pre">fun</span> <span class="pre">score(Game</span> <span class="pre">game,</span> <span class="pre">Int</span> <span class="pre">player_id)</span> <span class="pre">-&gt;</span> <span class="pre">Float</span></code> or a <code class="docutils literal notranslate"><span class="pre">score</span></code> field on <code class="docutils literal notranslate"><span class="pre">Game</span></code>.</p></li>
+<li><p>Every action’s arguments implement the <code class="docutils literal notranslate"><span class="pre">Enumerable</span></code> trait. This trait is required to enumerate all possible actions and construct action tables.</p></li>
+</ul>
+<p>Additionally, <code class="docutils literal notranslate"><span class="pre">exit_on_invalid_env</span></code> will emit warnings if the program contains objects meant to be used in training (e.g., tensors) but that lack a valid serialization strategy.</p>
+<p>For example, consider this modification to the <code class="docutils literal notranslate"><span class="pre">play</span></code> action:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="p">@</span><span class="n">classes</span>
+<span class="kn">act</span> <span class="n">play</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Game</span><span class="p">:</span>
+    <span class="kn">act</span> <span class="n">player1_move</span><span class="p">(</span><span class="kn">frm</span> <span class="nc">Gesture</span> <span class="n">g1</span><span class="p">)</span>
+    <span class="kn">frm</span> <span class="n">local_var</span> <span class="p">:</span> <span class="nc">Int</span>
+    <span class="kn">act</span> <span class="n">player2_move</span><span class="p">(</span><span class="kn">frm</span> <span class="nc">Gesture</span> <span class="n">g2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This will trigger a warning like the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">WARNING</span><span class="p">:</span> <span class="n">obj</span><span class="o">.</span><span class="n">local_var</span> <span class="ow">is</span> <span class="n">of</span> <span class="nb">type</span> <span class="n">Int</span><span class="p">,</span> <span class="n">which</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">tensorable</span><span class="o">.</span> <span class="n">Replace</span> <span class="n">it</span> <span class="n">instead</span> <span class="k">with</span> <span class="n">a</span> <span class="n">BInt</span> <span class="k">with</span> <span class="n">appropriate</span> <span class="n">bounds</span><span class="p">,</span> <span class="n">specify</span> <span class="n">how</span> <span class="n">to</span> <span class="n">serialize</span> <span class="n">it</span><span class="p">,</span> <span class="ow">or</span> <span class="n">wrap</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">a</span> <span class="n">Hidden</span> <span class="nb">object</span><span class="o">.</span> <span class="n">It</span> <span class="n">will</span> <span class="n">be</span> <span class="n">ignored</span> <span class="n">by</span> <span class="n">machine</span> <span class="n">learning</span><span class="o">.</span>
+</pre></div>
+</div>
+<p>A field omitted from the observation still exists in the simulation. Check that the agent can see the information it needs. Remove <code class="docutils literal notranslate"><span class="pre">local_var</span></code> before continuing.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">SingleRLCEnvironment</span></code> includes:</p>
+<ul class="simple">
+<li><p>A game state, created by executing the user-defined <code class="docutils literal notranslate"><span class="pre">play</span></code> action.</p></li>
+<li><p>References to user-defined functions such as <code class="docutils literal notranslate"><span class="pre">score</span></code> and <code class="docutils literal notranslate"><span class="pre">get_current_player</span></code>.</p></li>
+<li><p>An action table for the current group of choices. The same index can refer to different actions on different turns.</p></li>
+<li><p>A copy of the current player’s score and the score received in the previous step.</p></li>
+</ul>
+</section>
+<section id="dumping-the-state">
+<h2>Dumping the State<a class="headerlink" href="#dumping-the-state" title="Link to this heading"></a></h2>
+<p>You can print the current game state as follows:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">compile</span><span class="p">([</span><span class="s2">"./rockpaperscissor.rl"</span><span class="p">])</span> <span class="k">as</span> <span class="n">program</span><span class="p">:</span>
+    <span class="n">exit_on_invalid_env</span><span class="p">(</span><span class="n">program</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">print</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="n">resume_index</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">g1</span><span class="p">:</span> <span class="n">paper</span><span class="p">,</span> <span class="n">g2</span><span class="p">:</span> <span class="n">paper</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>To obtain a tensor serialization of the state, use <code class="docutils literal notranslate"><span class="pre">get_state()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">compile</span><span class="p">([</span><span class="s2">"./rockpaperscissor.rl"</span><span class="p">])</span> <span class="k">as</span> <span class="n">program</span><span class="p">:</span>
+    <span class="n">exit_on_invalid_env</span><span class="p">(</span><span class="n">program</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">get_state</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>In this example, the serialized state is a one-hot representation:</p>
+<ul class="simple">
+<li><p>The first three floats encode the first move in declaration order (paper, rock, scissors).</p></li>
+<li><p>The next three floats do the same for player 2.</p></li>
+<li><p>The Python wrapper’s <code class="docutils literal notranslate"><span class="pre">get_state()</span></code> uses observer 0 and sets the final float to zero. Use <code class="docutils literal notranslate"><span class="pre">env.get_current_player()</span></code> to find out who acts next.</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[[[</span><span class="mf">1.</span><span class="p">]]</span>
+ <span class="p">[[</span><span class="mf">0.</span><span class="p">]]</span>
+ <span class="p">[[</span><span class="mf">0.</span><span class="p">]]</span>
+ <span class="p">[[</span><span class="mf">1.</span><span class="p">]]</span>
+ <span class="p">[[</span><span class="mf">0.</span><span class="p">]]</span>
+ <span class="p">[[</span><span class="mf">0.</span><span class="p">]]</span>
+ <span class="p">[[</span><span class="mf">0.</span><span class="p">]]]</span>
+</pre></div>
+</div>
+</section>
+<section id="action-tables">
+<h2>Action tables<a class="headerlink" href="#action-tables" title="Link to this heading"></a></h2>
+<p>The policy has one output per slot in the largest action table. Each distinct group of choices has its own table. The table is selected by <code class="docutils literal notranslate"><span class="pre">resumption_group</span></code>, which maps the current game state’s <code class="docutils literal notranslate"><span class="pre">resume_index</span></code> to its group, so resumption points that offer the same choices share a table. In rock-paper-scissors, both players use slots 0 through 2, so the policy needs three outputs. Slot 1 selects rock for whichever player is moving.</p>
+<p>Call <code class="docutils literal notranslate"><span class="pre">env.actions()</span></code> before stepping to look up the move for a slot. The next step can give the same slot a different meaning. Use <code class="docutils literal notranslate"><span class="pre">env.get_action_count()</span></code> for the fixed policy width.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">compile</span><span class="p">([</span><span class="s2">"./rockpaperscissor.rl"</span><span class="p">])</span> <span class="k">as</span> <span class="n">program</span><span class="p">:</span>
+    <span class="n">exit_on_invalid_env</span><span class="p">(</span><span class="n">program</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Here are the game actions:"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">([</span><span class="n">action</span> <span class="k">for</span> <span class="n">action</span> <span class="ow">in</span> <span class="n">env</span><span class="o">.</span><span class="n">actions</span><span class="p">()])</span>
+</pre></div>
+</div>
+<p>Running this program will print:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Here</span> <span class="n">are</span> <span class="n">the</span> <span class="n">game</span> <span class="n">actions</span><span class="p">:</span>
+<span class="p">[</span><span class="n">player1_move</span> <span class="p">{</span><span class="n">g1</span><span class="p">:</span> <span class="n">paper</span><span class="p">},</span> <span class="n">player1_move</span> <span class="p">{</span><span class="n">g1</span><span class="p">:</span> <span class="n">rock</span><span class="p">},</span> <span class="n">player1_move</span> <span class="p">{</span><span class="n">g1</span><span class="p">:</span> <span class="n">scissor</span><span class="p">}]</span>
+</pre></div>
+</div>
+</section>
+<section id="valid-actions">
+<h2>Valid Actions<a class="headerlink" href="#valid-actions" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">compile</span><span class="p">([</span><span class="s2">"./rockpaperscissor.rl"</span><span class="p">])</span> <span class="k">as</span> <span class="n">program</span><span class="p">:</span>
+    <span class="n">exit_on_invalid_env</span><span class="p">(</span><span class="n">program</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Here is a NumPy array indicating which actions are currently valid:"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">get_action_mask</span><span class="p">())</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Here</span> <span class="ow">is</span> <span class="n">a</span> <span class="n">NumPy</span> <span class="n">array</span> <span class="n">indicating</span> <span class="n">which</span> <span class="n">actions</span> <span class="n">are</span> <span class="n">currently</span> <span class="n">valid</span><span class="p">:</span>
+<span class="p">[</span><span class="mi">1</span> <span class="mi">1</span> <span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The mask has the fixed policy width. It contains zeros for moves whose preconditions fail and for unused slots when the current table is shorter.</p>
+</section>
+<section id="applying-actions">
+<h2>Applying actions<a class="headerlink" href="#applying-actions" title="Link to this heading"></a></h2>
+<p>Pass a legal slot index to <code class="docutils literal notranslate"><span class="pre">step</span></code>. It returns the change in the acting player’s score since that player’s previous update.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">compile</span><span class="p">([</span><span class="s2">"./rockpaperscissor.rl"</span><span class="p">])</span> <span class="k">as</span> <span class="n">program</span><span class="p">:</span>
+    <span class="n">exit_on_invalid_env</span><span class="p">(</span><span class="n">program</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">print</span><span class="p">()</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="c1"># 2 is the index in the list of actions you can access with env.actions()</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">print</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="n">resume_index</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">g1</span><span class="p">:</span> <span class="n">paper</span><span class="p">,</span> <span class="n">g2</span><span class="p">:</span> <span class="n">paper</span><span class="p">}</span>
+<span class="p">{</span><span class="n">resume_index</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">g1</span><span class="p">:</span> <span class="n">scissor</span><span class="p">,</span> <span class="n">g2</span><span class="p">:</span> <span class="n">paper</span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="score">
+<h2>Score<a class="headerlink" href="#score" title="Link to this heading"></a></h2>
+<p>You can view the total score using:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">compile</span><span class="p">([</span><span class="s2">"./rockpaperscissor.rl"</span><span class="p">])</span> <span class="k">as</span> <span class="n">program</span><span class="p">:</span>
+    <span class="n">exit_on_invalid_env</span><span class="p">(</span><span class="n">program</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">print</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">current_score</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This prints an array where the <em>i</em>-th element represents the total score of player <em>i</em>. In the example, player 0 plays rock, player 1 plays scissors, and player 0 receives a score of 1.0:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="n">resume_index</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">g1</span><span class="p">:</span> <span class="n">rock</span><span class="p">,</span> <span class="n">g2</span><span class="p">:</span> <span class="n">scissor</span><span class="p">}</span>
+<span class="p">[</span><span class="mf">1.0</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>You can also query the score obtained in the most recent step, instead of the cumulative score:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">compile</span><span class="p">([</span><span class="s2">"./rockpaperscissor.rl"</span><span class="p">])</span> <span class="k">as</span> <span class="n">program</span><span class="p">:</span>
+    <span class="n">exit_on_invalid_env</span><span class="p">(</span><span class="n">program</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">step_score</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mf">1.0</span>
+</pre></div>
+</div>
+</section>
+<section id="end-of-the-game">
+<h2>End of the Game<a class="headerlink" href="#end-of-the-game" title="Link to this heading"></a></h2>
+<p>There are two ways to check whether the game has ended. The first is by using <code class="docutils literal notranslate"><span class="pre">is_done_underling()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">compile</span><span class="p">([</span><span class="s2">"./rockpaperscissor.rl"</span><span class="p">])</span> <span class="k">as</span> <span class="n">program</span><span class="p">:</span>
+    <span class="n">exit_on_invalid_env</span><span class="p">(</span><span class="n">program</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">is_done_underling</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>This checks whether the game has reached a terminal state. The output in this example is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kc">True</span>
+</pre></div>
+</div>
+<p>The second mechanism is discussed in the multiplayer section.</p>
+</section>
+<section id="multiplayer">
+<h2>Multiplayer<a class="headerlink" href="#multiplayer" title="Link to this heading"></a></h2>
+<p>In your Rulebook code, you can enable multiplayer support by defining two additional functions: <code class="docutils literal notranslate"><span class="pre">get_num_players</span></code> and <code class="docutils literal notranslate"><span class="pre">get_current_player</span></code>. For example, add the following to your Rulebook file:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">get_num_players</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="mi">2</span>
+
+<span class="kn">fun</span> <span class="n">get_current_player</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">if</span> <span class="n">can</span> <span class="n">game</span><span class="p">.</span><span class="n">player1_move</span><span class="p">(</span><span class="nc">Gesture</span><span class="p">::</span><span class="n">rock</span><span class="p">):</span>
+        <span class="kr">return</span> <span class="mi">0</span>
+    <span class="kr">return</span> <span class="mi">1</span>
+</pre></div>
+</div>
+<p>Recompile after adding these functions. Run the following snippets inside the <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">compile(...)</span> <span class="pre">as</span> <span class="pre">program</span></code> block. Each starts a new game.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">get_current_player</span><span class="p">())</span>
+<span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">get_current_player</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>This prints:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">0</span>
+<span class="mi">1</span>
+</pre></div>
+</div>
+</section>
+<section id="multiplayer-end-of-game">
+<h2>Multiplayer End of Game<a class="headerlink" href="#multiplayer-end-of-game" title="Link to this heading"></a></h2>
+<p>Each step updates the acting player’s score. When player 1 plays scissors against rock, the game ends and player 1 receives a loss. Player 0 still needs to receive the win. Call <code class="docutils literal notranslate"><span class="pre">step</span></code> once for each remaining player until <code class="docutils literal notranslate"><span class="pre">is_done_for_everyone()</span></code> returns <code class="docutils literal notranslate"><span class="pre">True</span></code>. During these final steps, the wrapper ignores the action index.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">current_score</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">current_score</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">current_score</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">is_done_underling</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">is_done_for_everyone</span><span class="p">())</span>
+<span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># fake final action; the argument can be anything</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">current_score</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">is_done_for_everyone</span><span class="p">())</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">is_done_underling</span></code> checks if the actual game logic has reached a terminal state.
+<code class="docutils literal notranslate"><span class="pre">is_done_for_everyone</span></code> checks if all players have had the chance to observe the final state.
+Only after <code class="docutils literal notranslate"><span class="pre">is_done_for_everyone</span></code> returns <code class="docutils literal notranslate"><span class="pre">True</span></code> will the scores reflect the full outcome of the game.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span>
+<span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span>
+<span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">]</span>
+<span class="kc">True</span>
+<span class="kc">False</span>
+<span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">]</span>
+<span class="kc">True</span>
+</pre></div>
+</div>
+</section>
+<section id="random-actions">
+<h2>Random Actions<a class="headerlink" href="#random-actions" title="Link to this heading"></a></h2>
+<p>You can specify that certain actions belong to a special player <code class="docutils literal notranslate"><span class="pre">-1</span></code>, which represents a random agent:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">get_num_players</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="mi">1</span>
+
+<span class="kn">fun</span> <span class="n">get_current_player</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">if</span> <span class="n">can</span> <span class="n">game</span><span class="p">.</span><span class="n">player1_move</span><span class="p">(</span><span class="nc">Gesture</span><span class="p">::</span><span class="n">rock</span><span class="p">):</span>
+        <span class="kr">return</span> <span class="mi">0</span>
+    <span class="kr">return</span> <span class="o">-</span><span class="mi">1</span>
+</pre></div>
+</div>
+<p>When actions belong to player <code class="docutils literal notranslate"><span class="pre">-1</span></code>, they are automatically executed by sampling uniformly from the set of valid actions.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">exit_on_invalid_env</span><span class="p">(</span><span class="n">program</span><span class="p">)</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">current_score</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">is_done_for_everyone</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">current_score</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mf">0.0</span><span class="p">]</span>
+<span class="kc">True</span>
+<span class="p">[</span><span class="mf">1.0</span><span class="p">]</span>  <span class="c1"># The final result is random.</span>
+</pre></div>
+</div>
+<p>You can disable automatic execution of random actions by setting <code class="docutils literal notranslate"><span class="pre">solve_randomness=False</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In this case, you must manually check when a random action needs to be taken and handle it yourself.</p>
+</section>
+<section id="hidden-information">
+<h2>Hidden Information<a class="headerlink" href="#hidden-information" title="Link to this heading"></a></h2>
+<p>To handle hidden information—data that should not be visible in the tensor serialization—you can use the <code class="docutils literal notranslate"><span class="pre">Hidden</span></code> type from the standard library.</p>
+<p>Here’s an updated version of the program using hidden actions:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">hidden</span>
+
+<span class="kn">enum</span> <span class="nc">Gesture</span><span class="p">:</span>
+    <span class="n">paper</span>
+    <span class="n">rock</span>
+    <span class="n">scissor</span>
+
+<span class="p">@</span><span class="n">classes</span>
+<span class="kn">act</span> <span class="n">play</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Game</span><span class="p">:</span>
+    <span class="kn">act</span> <span class="n">player1_move</span><span class="p">(</span><span class="kn">frm</span> <span class="nc">Hidden</span><span class="o">&lt;</span><span class="nc">Gesture</span><span class="o">&gt;</span> <span class="n">g1</span><span class="p">)</span>
+    <span class="kn">act</span> <span class="n">player2_move</span><span class="p">(</span><span class="kn">frm</span> <span class="nc">Hidden</span><span class="o">&lt;</span><span class="nc">Gesture</span><span class="o">&gt;</span> <span class="n">g2</span><span class="p">)</span>
+
+<span class="kn">fun</span> <span class="n">score</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">player_id</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Float</span><span class="p">:</span>
+    <span class="kr">if</span> <span class="o">!</span><span class="n">game</span><span class="p">.</span><span class="n">is_done</span><span class="p">():</span>
+        <span class="kr">return</span> <span class="mf">0.0</span>
+    <span class="kr">let</span> <span class="n">winner</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+    <span class="kr">if</span> <span class="n">game</span><span class="p">.</span><span class="n">g1</span><span class="p">.</span><span class="n">value</span><span class="p">.</span><span class="n">value</span> <span class="o">==</span> <span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">g2</span><span class="p">.</span><span class="n">value</span><span class="p">.</span><span class="n">value</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> % <span class="mi">3</span><span class="p">:</span>
+        <span class="n">winner</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="kr">if</span> <span class="n">game</span><span class="p">.</span><span class="n">g2</span><span class="p">.</span><span class="n">value</span><span class="p">.</span><span class="n">value</span> <span class="o">==</span> <span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">g1</span><span class="p">.</span><span class="n">value</span><span class="p">.</span><span class="n">value</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> % <span class="mi">3</span><span class="p">:</span>
+        <span class="n">winner</span> <span class="o">=</span> <span class="mi">1</span>
+
+    <span class="kr">if</span> <span class="n">winner</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+        <span class="kr">return</span> <span class="mf">0.0</span>
+    <span class="kr">if</span> <span class="n">winner</span> <span class="o">==</span> <span class="n">player_id</span><span class="p">:</span>
+        <span class="kr">return</span> <span class="mf">1.0</span>
+    <span class="kr">return</span> <span class="o">-</span><span class="mf">1.0</span>
+
+<span class="kn">fun</span> <span class="n">get_num_players</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="mi">1</span>
+
+<span class="kn">fun</span> <span class="n">get_current_player</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">x</span> <span class="p">:</span> <span class="nc">Hidden</span><span class="o">&lt;</span><span class="nc">Gesture</span><span class="o">&gt;</span>
+    <span class="kr">if</span> <span class="n">can</span> <span class="n">game</span><span class="p">.</span><span class="n">player1_move</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="kr">return</span> <span class="mi">0</span>
+    <span class="kr">return</span> <span class="o">-</span><span class="mi">1</span>
+</pre></div>
+</div>
+<p>Running the following:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">compile</span><span class="p">([</span><span class="s2">"./rockpaperscissor.rl"</span><span class="p">])</span> <span class="k">as</span> <span class="n">program</span><span class="p">:</span>
+    <span class="n">exit_on_invalid_env</span><span class="p">(</span><span class="n">program</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">SingleRLCEnvironment</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">solve_randomness</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">get_state</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>produces an observation containing only the trailing zero. Both hidden moves are omitted.</p>
+<p><code class="docutils literal notranslate"><span class="pre">HiddenInformation</span></code> works similarly but allows you to specify which player is permitted to view the hidden data.</p>
+<section id="gotcha-values-computed-from-a-secret-are-visible">
+<h3>Gotcha: values computed from a secret are visible<a class="headerlink" href="#gotcha-values-computed-from-a-secret-are-visible" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Hidden</span></code> protects the value it wraps, not what you compute from it. Every other <code class="docutils literal notranslate"><span class="pre">frm</span></code> variable of a type that can be observed, such as a <code class="docutils literal notranslate"><span class="pre">Bool</span></code>, an enum or a <code class="docutils literal notranslate"><span class="pre">BInt</span></code>, is part of the observation of every player, including the flags that only control a loop:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="p">@</span><span class="n">classes</span>
+<span class="kn">act</span> <span class="n">play</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Game</span><span class="p">:</span>
+    <span class="kn">frm</span> <span class="n">secret</span> <span class="p">:</span> <span class="nc">Hidden</span><span class="o">&lt;</span><span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="o">&gt;&gt;</span>
+    <span class="kn">act</span> <span class="n">draw</span><span class="p">(</span><span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="o">&gt;</span> <span class="n">card</span><span class="p">)</span>
+    <span class="n">secret</span><span class="p">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">card</span>
+    <span class="kn">frm</span> <span class="n">is_high</span> <span class="o">=</span> <span class="n">card</span> <span class="o">&gt;</span> <span class="mi">5</span>   <span class="c1"># every player sees this, and learns about the card</span>
+    <span class="kn">act</span> <span class="n">guess</span><span class="p">(</span><span class="nc">Bool</span> <span class="n">high</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Nothing warns you about it.</strong> The warning about types that are not tensorable is printed for an <code class="docutils literal notranslate"><span class="pre">Int</span></code> or a <code class="docutils literal notranslate"><span class="pre">Float</span></code>, which are left out of the observation, and not for a <code class="docutils literal notranslate"><span class="pre">Bool</span></code>, which is in it. Wrap the derived value too:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span>    <span class="kn">frm</span> <span class="n">is_high</span> <span class="p">:</span> <span class="nc">Hidden</span><span class="o">&lt;</span><span class="nc">Bool</span><span class="o">&gt;</span>
+    <span class="n">is_high</span><span class="p">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">card</span> <span class="o">&gt;</span> <span class="mi">5</span>
+</pre></div>
+</div>
+<p>A test that compares <code class="docutils literal notranslate"><span class="pre">observation_tensor_size</span></code> with the number you expect notices when a new variable becomes visible.</p>
+</section>
+</section>
+<section id="custom-tensor-representation">
+<h2>Custom Tensor Representation<a class="headerlink" href="#custom-tensor-representation" title="Link to this heading"></a></h2>
+<p>Your machine learning algorithms might require custom tensor representations different from the default one provided. You can define these by implementing two simple functions:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span><span class="nc">T</span> <span class="n">obj</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span> <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">counter</span><span class="p">)</span>
+<span class="kn">fun</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><span class="nc">T</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>For example, to serialize the <code class="docutils literal notranslate"><span class="pre">Gesture</span></code> enum as a single float instead of a one-hot vector:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span><span class="nc">Gesture</span> <span class="n">obj</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span> <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">counter</span><span class="p">):</span>
+    <span class="n">output</span><span class="p">[</span><span class="n">counter</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="p">((</span><span class="n">float</span><span class="p">(</span><span class="n">obj</span><span class="p">.</span><span class="n">value</span><span class="p">)</span> <span class="o">/</span> <span class="n">float</span><span class="p">(</span><span class="n">max</span><span class="p">(</span><span class="n">obj</span><span class="p">)))</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">counter</span> <span class="o">=</span> <span class="n">counter</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="kn">fun</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><span class="nc">Gesture</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="mi">1</span>
+</pre></div>
+</div>
+<p>The line:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="n">output</span><span class="p">[</span><span class="n">counter</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="p">((</span><span class="n">float</span><span class="p">(</span><span class="n">obj</span><span class="p">.</span><span class="n">value</span><span class="p">)</span> <span class="o">/</span> <span class="n">float</span><span class="p">(</span><span class="n">max</span><span class="p">(</span><span class="n">obj</span><span class="p">)))</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>works as follows:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">float(obj.value)</span></code> converts the enum’s integer value to a float.</p></li>
+<li><p>Dividing by <code class="docutils literal notranslate"><span class="pre">float(max(obj))</span></code> scales the value to the [0, 1] range.</p></li>
+<li><p>Subtracting <code class="docutils literal notranslate"><span class="pre">0.5</span></code> recenters it to [-0.5, 0.5].</p></li>
+<li><p>Multiplying by <code class="docutils literal notranslate"><span class="pre">2.0</span></code> scales it to the [-1.0, 1.0] range.</p></li>
+</ul>
+<p>This maps the three enum values to <code class="docutils literal notranslate"><span class="pre">-1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">0.0</span></code>, and <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p>
+<p>When writing to the output vector, it is guaranteed that there is enough space, but you must manually update the <code class="docutils literal notranslate"><span class="pre">counter</span></code> to track how many floats you’ve written:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="n">counter</span> <span class="o">=</span> <span class="n">counter</span> <span class="o">+</span> <span class="mi">1</span>
+</pre></div>
+</div>
+<p>Finally, <code class="docutils literal notranslate"><span class="pre">size_as_observation_tensor</span></code> must return the maximum number of floats your type will ever write:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><span class="nc">Gesture</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorial.html" class="btn btn-neutral float-left" title="Build a reinforcement learning environment" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rlc.html" class="btn btn-neutral float-right" title="Compiler and tools" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

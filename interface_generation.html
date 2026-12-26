@@ -1,0 +1,643 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How an interface is generated &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e259d695"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="UI, Controller, and Gameplay" href="ui_gameplay.html" />
+    <link rel="prev" title="Interfaces: the details" href="interface-details.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">How an interface is generated</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#by-hand">By hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#by-rlc">By RLC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-data-is">Where the data is</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-a-class-draws">How a class draws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#from-the-simulation-to-the-ui-classes">From the simulation to the UI classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-base-classes">The base classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#see-the-tree-before-it-is-generated">See the tree before it is generated</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#see-your-own-ui-py">See your own ui.py</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-rlc-writes-it">How RLC writes it</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stdlib/index.html">Standard library</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">How an interface is generated</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/interface_generation.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="how-an-interface-is-generated">
+<h1>How an interface is generated<a class="headerlink" href="#how-an-interface-is-generated" title="Link to this heading"></a></h1>
+<p>RLC reads the rules of your interface and writes a Python program that draws the
+game. You don’t need this page to make an interface: the
+<a class="reference internal" href="game-interfaces.html"><span class="std std-doc">guide</span></a> is enough.</p>
+<p><img alt="Your interface file becomes ui.py, your game becomes lib.so, and the window uses both" src="_images/ui_overview.svg" /></p>
+<p>To see what is in <code class="docutils literal notranslate"><span class="pre">ui.py</span></code>, let’s first write it by hand.</p>
+<section id="by-hand">
+<h2>By hand<a class="headerlink" href="#by-hand" title="Link to this heading"></a></h2>
+<p>This draws tic-tac-toe and handles the clicks:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clickable</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_board</span><span class="p">(</span><span class="n">board</span><span class="p">):</span>
+    <span class="n">draw_text</span><span class="p">(</span><span class="s2">"Player "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">board</span><span class="o">.</span><span class="n">current_player</span><span class="p">()))</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+            <span class="n">draw_square</span><span class="p">(</span><span class="n">board</span><span class="o">.</span><span class="n">slots</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">column</span><span class="p">],</span> <span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_square</span><span class="p">(</span><span class="n">slot</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">):</span>
+    <span class="n">text</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"gray"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="s2">"red"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"O"</span><span class="p">,</span> <span class="s2">"orange"</span><span class="p">)][</span><span class="n">slot</span><span class="p">]</span>
+    <span class="n">square</span> <span class="o">=</span> <span class="n">Rect</span><span class="p">(</span><span class="n">column</span> <span class="o">*</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">30</span> <span class="o">+</span> <span class="n">row</span> <span class="o">*</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">)</span>
+    <span class="n">fill</span><span class="p">(</span><span class="n">square</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span>
+    <span class="n">write</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">square</span><span class="p">)</span>
+    <span class="n">clickable</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">square</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">click</span><span class="p">(</span><span class="n">mouse</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">square</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">clickable</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">square</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">mouse</span><span class="p">):</span>
+            <span class="n">move</span> <span class="o">=</span> <span class="n">GameMark</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">column</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">row</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">game</span><span class="o">.</span><span class="n">can_apply</span><span class="p">(</span><span class="n">move</span><span class="p">):</span>
+                <span class="n">game</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">move</span><span class="p">)</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">clickable</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="n">draw_board</span><span class="p">(</span><span class="n">game</span><span class="o">.</span><span class="n">board</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">mouse_pressed</span><span class="p">():</span>
+        <span class="n">click</span><span class="p">(</span><span class="n">mouse_position</span><span class="p">())</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">draw_text</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code> and <code class="docutils literal notranslate"><span class="pre">write</span></code> stand for calls to pygame.</p>
+<p><strong>RLC writes this same program for you.</strong> Each of your rules gives one piece of it:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Your rule</p></th>
+<th class="head"><p>The piece</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Game</span> <span class="pre">-&gt;</span> <span class="pre">Field&lt;&quot;board&quot;&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">draw_board(game.board)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Game.board</span> <span class="pre">-&gt;</span> <span class="pre">Column&lt;Turn,</span> <span class="pre">Field&lt;&quot;slots&quot;&gt;&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">draw_board</span></code>: first the text, then the slots</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Turn</span></code>, a <code class="docutils literal notranslate"><span class="pre">Label</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">draw_text(&quot;Player</span> <span class="pre">&quot;</span> <span class="pre">+</span> <span class="pre">...)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Game.board.slots</span> <span class="pre">-&gt;</span> <span class="pre">Grid2D</span></code></p></td>
+<td><p>the two <code class="docutils literal notranslate"><span class="pre">for</span></code> loops</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Game.board.slots[Int][Int]</span> <span class="pre">-&gt;</span> <span class="pre">Mark</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">draw_square</span></code>, with its texts and colors</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">for&lt;X,</span> <span class="pre">Y&gt;</span> <span class="pre">Game.board.slots[Y][X]</span> <span class="pre">-&gt;</span> <span class="pre">OnClick&lt;GameMark,</span> <span class="pre">X,</span> <span class="pre">Y&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">move</span> <span class="pre">=</span> <span class="pre">GameMark(x=column,</span> <span class="pre">y=row)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="by-rlc">
+<h2>By RLC<a class="headerlink" href="#by-rlc" title="Link to this heading"></a></h2>
+<p>RLC writes classes instead of functions. This is <code class="docutils literal notranslate"><span class="pre">draw_square</span></code> in <code class="docutils literal notranslate"><span class="pre">ui.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">BoardSlotsSwitch</span><span class="p">(</span><span class="n">Switch</span><span class="p">):</span>
+    <span class="n">children</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"square"</span><span class="p">,</span> <span class="n">Square</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>              <span class="c1"># drawn when the slot is 0</span>
+        <span class="p">(</span><span class="s2">"square_1"</span><span class="p">,</span> <span class="n">BoardSlotsSquare</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>  <span class="c1"># 1: a red X</span>
+        <span class="p">(</span><span class="s2">"square_2"</span><span class="p">,</span> <span class="n">BoardSlotsSquare2</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span> <span class="c1"># 2: an orange O</span>
+    <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">action</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">button</span><span class="p">):</span>
+        <span class="n">row</span><span class="p">,</span> <span class="n">column</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">indices</span>
+        <span class="n">move</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">module</span><span class="o">.</span><span class="n">GameMark</span><span class="p">()</span>
+        <span class="n">move</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">column</span>
+        <span class="n">move</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">row</span>
+        <span class="k">return</span> <span class="n">move</span>
+</pre></div>
+</div>
+<p>Each of its three squares is a class too. This is the red X:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">BoardSlotsSquare</span><span class="p">(</span><span class="n">Square</span><span class="p">):</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="s2">"X"</span>
+    <span class="n">color</span> <span class="o">=</span> <span class="s2">"red"</span>
+</pre></div>
+</div>
+<p>They are shortened a little. The code that fills the square and writes the text is
+missing because it is the same in every game. It is in the base class, <code class="docutils literal notranslate"><span class="pre">Square</span></code>. The
+code that chooses the square is in <code class="docutils literal notranslate"><span class="pre">Switch</span></code>.</p>
+<p>And this is <code class="docutils literal notranslate"><span class="pre">draw_board</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">BoardColumn</span><span class="p">(</span><span class="n">Column</span><span class="p">):</span>
+    <span class="n">children</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"label"</span><span class="p">,</span> <span class="n">BoardLabel</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>            <span class="c1"># give it the board</span>
+        <span class="p">(</span><span class="s2">"slots"</span><span class="p">,</span> <span class="n">BoardSlotsGrid2D</span><span class="p">,</span> <span class="s2">"slots"</span><span class="p">),</span> <span class="c1"># give it board.slots</span>
+    <span class="p">]</span>
+</pre></div>
+</div>
+<p>These are all the classes, and what each one draws:</p>
+<p><img alt="The window, with a colored border around what each class draws" src="_images/ui_nested.svg" /></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>By hand</p></th>
+<th class="head"><p>In <code class="docutils literal notranslate"><span class="pre">ui.py</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the last loop</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Scene</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">draw_board</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BoardColumn</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">draw_text(...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BoardLabel</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">row</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BoardSlotsGrid2D</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">column</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BoardSlotsGrid</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">draw_square</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BoardSlotsSwitch</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="where-the-data-is">
+<h2>Where the data is<a class="headerlink" href="#where-the-data-is" title="Link to this heading"></a></h2>
+<p>Our program has arguments and global variables. In RLC’s classes, the same data has
+these names:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>By hand</p></th>
+<th class="head"><p>In a class</p></th>
+<th class="head"><p>What it is</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the argument <code class="docutils literal notranslate"><span class="pre">slot</span></code> or <code class="docutils literal notranslate"><span class="pre">board</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">value</span></code></p></td>
+<td><p>what to draw</p></td>
+</tr>
+<tr class="row-odd"><td><p>the arguments <code class="docutils literal notranslate"><span class="pre">row</span></code> and <code class="docutils literal notranslate"><span class="pre">column</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">self.indices</span></code></p></td>
+<td><p>where it is. One number for each loop around it</p></td>
+</tr>
+<tr class="row-even"><td><p>the rectangle <code class="docutils literal notranslate"><span class="pre">square</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">self.rect</span></code></p></td>
+<td><p>where to draw it</p></td>
+</tr>
+<tr class="row-odd"><td><p>the global <code class="docutils literal notranslate"><span class="pre">clickable</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ctx.targets</span></code></p></td>
+<td><p>what can be clicked</p></td>
+</tr>
+<tr class="row-even"><td><p>the global <code class="docutils literal notranslate"><span class="pre">game</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ctx.state</span></code></p></td>
+<td><p>the running game</p></td>
+</tr>
+</tbody>
+</table>
+<p>So <code class="docutils literal notranslate"><span class="pre">ctx</span></code> is <strong>an object that holds what would be global variables</strong>. Every class gets
+the same one. It holds a few more things that our program doesn’t need:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>In <code class="docutils literal notranslate"><span class="pre">ctx</span></code></p></th>
+<th class="head"><p>What it is</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ctx.viewer</span></code></p></td>
+<td><p>which player is looking, to hide secrets</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ctx.theme</span></code>, <code class="docutils literal notranslate"><span class="pre">ctx.font</span></code></p></td>
+<td><p>the colors, the sizes and the font</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ctx.pictures</span></code></p></td>
+<td><p>the image files, already loaded</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ctx.clock</span></code>, <code class="docutils literal notranslate"><span class="pre">ctx.animations</span></code></p></td>
+<td><p>for animations</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ctx.tooltips</span></code></p></td>
+<td><p>for tooltips</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">ctx.state</span></code> has the game and its functions:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>In <code class="docutils literal notranslate"><span class="pre">ctx.state</span></code></p></th>
+<th class="head"><p>What it is</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">state.state</span></code></p></td>
+<td><p>the game, with fields such as <code class="docutils literal notranslate"><span class="pre">board</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">state.module</span></code></p></td>
+<td><p>the functions and moves of the game, such as <code class="docutils literal notranslate"><span class="pre">GameMark</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">state.can_apply(move)</span></code>, <code class="docutils literal notranslate"><span class="pre">state.step(move)</span></code></p></td>
+<td><p>check a move, and make it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">state.ui_selection</span></code></p></td>
+<td><p>what the player selected with <code class="docutils literal notranslate"><span class="pre">Select</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="how-a-class-draws">
+<h2>How a class draws<a class="headerlink" href="#how-a-class-draws" title="Link to this heading"></a></h2>
+<p>By hand, we wrote <code class="docutils literal notranslate"><span class="pre">column</span> <span class="pre">*</span> <span class="pre">70</span></code> because we knew the size of a square. RLC doesn’t
+know it, so it draws in three steps. This is what a <code class="docutils literal notranslate"><span class="pre">Column</span></code> does:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>      <span class="c1"># 1. how large am I?</span>
+    <span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="n">child</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="o">...</span><span class="p">)</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">children</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">the</span> <span class="n">largest</span> <span class="n">width</span><span class="p">,</span> <span class="n">the</span> <span class="nb">sum</span> <span class="n">of</span> <span class="n">the</span> <span class="n">heights</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">place</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rect</span><span class="p">):</span>              <span class="c1"># 2. where does each child go?</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">rect</span><span class="o">.</span><span class="n">y</span>
+    <span class="k">for</span> <span class="n">child</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="n">children</span><span class="p">,</span> <span class="n">sizes</span><span class="p">:</span>
+        <span class="n">child</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">at</span> <span class="n">y</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">y</span> <span class="o">+</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">size</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">surface</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span> <span class="c1"># 3. draw them</span>
+    <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">children</span><span class="p">:</span>
+        <span class="n">child</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">Square</span></code> is simpler. Its size is fixed, it remembers its place, and it draws itself.</p>
+</section>
+<section id="from-the-simulation-to-the-ui-classes">
+<h2>From the simulation to the UI classes<a class="headerlink" href="#from-the-simulation-to-the-ui-classes" title="Link to this heading"></a></h2>
+<p>Every class has a function that draws one part of the game:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">surface</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>
+</pre></div>
+</div>
+<p><strong><code class="docutils literal notranslate"><span class="pre">value</span></code> is what to draw.</strong> It is a piece of the game: the whole game for <code class="docutils literal notranslate"><span class="pre">Scene</span></code>, the
+board for <code class="docutils literal notranslate"><span class="pre">BoardColumn</span></code>, the number in one slot for <code class="docutils literal notranslate"><span class="pre">BoardSlotsSwitch</span></code>. Each class takes a
+smaller piece out of its <code class="docutils literal notranslate"><span class="pre">value</span></code> and passes it to the next class. This happens again for
+every frame, so what is drawn is always the current game.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">self</span></code> is the object that draws.</strong> There is one for each thing in the window, so there
+are nine <code class="docutils literal notranslate"><span class="pre">BoardSlotsSwitch</span></code>. They are created once, when the window opens. Each one knows
+its position in <code class="docutils literal notranslate"><span class="pre">self.indices</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">self.indices</span></code></p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>not inside a grid</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(0,)</span></code></p></td>
+<td><p>row 0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">2)</span></code></p></td>
+<td><p>row 0, column 2</p></td>
+</tr>
+</tbody>
+</table>
+<p>Drawing doesn’t use the position. A click does: it has to know which square to mark.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">ctx</span></code> holds the settings of the window and the list of what can be clicked.</strong> The
+name is short for context. To draw an empty square, <code class="docutils literal notranslate"><span class="pre">value</span> <span class="pre">=</span> <span class="pre">0</span></code> is not enough. The class
+also needs the size of a square, its gray color and the font. They are the same for every
+square, so they are kept in one object, <code class="docutils literal notranslate"><span class="pre">ctx</span></code>, and every <code class="docutils literal notranslate"><span class="pre">draw</span></code> gets it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">surface</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>       <span class="c1"># of a square</span>
+    <span class="n">fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rect</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="ow">or</span> <span class="n">ctx</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">cell</span><span class="p">)</span>   <span class="c1"># the gray of an empty square</span>
+    <span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">font</span><span class="p">)</span>                      <span class="c1"># the font of the window</span>
+</pre></div>
+</div>
+<p>The list is <code class="docutils literal notranslate"><span class="pre">ctx.targets</span></code>. After a square is drawn, it is added to the list:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">square</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">surface</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span>
+<span class="n">ctx</span><span class="o">.</span><span class="n">targets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">square</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>When the player clicks, the window goes through the list to find the square under the
+mouse:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">square</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">targets</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">square</span><span class="o">.</span><span class="n">rect</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">mouse</span><span class="p">):</span>
+        <span class="n">make</span> <span class="n">the</span> <span class="n">move</span> <span class="n">of</span> <span class="n">square</span>
+</pre></div>
+</div>
+<p>The list is emptied before each frame. That is why it grows from one step to the next in
+the image below, while the settings stay the same.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">surface</span></code> is the window</strong>, to paint on.</p>
+<p>This image shows the first seven calls of <code class="docutils literal notranslate"><span class="pre">draw</span></code> in a frame:</p>
+<ul class="simple">
+<li><p>The simulation is on the left, and the UI classes on the right. Both are trees: a box
+is inside the one it is connected to.</p></li>
+<li><p>A blue arrow is the <code class="docutils literal notranslate"><span class="pre">value</span></code> that a class gets. <code class="docutils literal notranslate"><span class="pre">board</span></code> goes to two classes.</p></li>
+<li><p>The base class is in parentheses.</p></li>
+</ul>
+<p><img alt="Game, board, slots and the single slots on the left, each passed as value to the draw function of the UI class on the right" src="_images/ui_simulation.svg" /></p>
+<p>Look at step 6. The slot contains <code class="docutils literal notranslate"><span class="pre">2</span></code>, so <code class="docutils literal notranslate"><span class="pre">BoardSlotsSwitch</span></code> gets <code class="docutils literal notranslate"><span class="pre">value</span> <span class="pre">=</span> <span class="pre">2</span></code>. It uses
+the number to choose what to draw:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>    <span class="c1"># BoardSlotsSquare2: an orange square with an O</span>
+</pre></div>
+</div>
+<p>In step 7, <code class="docutils literal notranslate"><span class="pre">ctx.targets</span></code> contains the square of step 6, which has just been drawn.
+After the last square it contains all nine.</p>
+<p>The rest of the board repeats steps 5 to 7 with other numbers.</p>
+</section>
+<section id="the-base-classes">
+<h2>The base classes<a class="headerlink" href="#the-base-classes" title="Link to this heading"></a></h2>
+<p>They are in <code class="docutils literal notranslate"><span class="pre">rlc.pygame_ui.base</span></code>. This is which one extends which:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Node
+    Label
+    Square
+    Layout
+        Grid
+        Container
+            Column
+            Layers
+                Switch
+                Root
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Class</p></th>
+<th class="head"><p>What it is</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Node</span></code></p></td>
+<td><p>anything that can be drawn. It has <code class="docutils literal notranslate"><span class="pre">measure</span></code>, <code class="docutils literal notranslate"><span class="pre">place</span></code>, <code class="docutils literal notranslate"><span class="pre">draw</span></code> and <code class="docutils literal notranslate"><span class="pre">action</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Label</span></code></p></td>
+<td><p>writes a variable of the game</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Square</span></code></p></td>
+<td><p>draws a colored square with a text</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Layout</span></code></p></td>
+<td><p>draws other widgets, its children</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Grid</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Layout</span></code> with the same child for each element of an array: a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Container</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Layout</span></code> with a list of different children</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Column</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Container</span></code> that puts them one under the other</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Layers</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Container</span></code> that puts them over each other</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Switch</span></code></p></td>
+<td><p>shows only one of its children, chosen by a number</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Root</span></code></p></td>
+<td><p>the whole window</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="see-the-tree-before-it-is-generated">
+<h2>See the tree before it is generated<a class="headerlink" href="#see-the-tree-before-it-is-generated" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">to_scene(Game)</span></code> is a type that says how the game is drawn. To see it, print it. Add
+this to your interface file:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">show</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="n">static_print</span><span class="p">(</span><span class="n">to_scene</span><span class="p">(</span><span class="nc">Game</span><span class="p">))</span>
+    <span class="kr">return</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>Then run <code class="docutils literal notranslate"><span class="pre">show</span></code>. Nothing is generated:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>my_game_ui.rl<span class="w"> </span>--interpret<span class="o">=</span>show
+</pre></div>
+</div>
+<p>With these rules, where <code class="docutils literal notranslate"><span class="pre">Mark</span></code> and <code class="docutils literal notranslate"><span class="pre">Turn</span></code> are those of <a class="reference internal" href="game-interfaces.html"><span class="std std-doc">the guide</span></a>:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">&gt;</span> <span class="o">-&gt;</span> <span class="nc">Mark</span>
+    <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">&gt;</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">3</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">Grid2D</span>
+    <span class="nc">Board</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span><span class="nc">Turn</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"slots"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p>it prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Fields&lt;
+    Label&lt;Text{}&gt;,
+    Column&lt;
+        Label&lt;Text{prefix: "player ", method: "current_player"}&gt;,
+        Field&lt;"slots"&gt;
+    &gt;,
+    Label&lt;Text{}&gt;
+&gt;
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Fields</span></code> shows each field of <code class="docutils literal notranslate"><span class="pre">Game</span></code>. The first is <code class="docutils literal notranslate"><span class="pre">resume_index</span></code>, which is not drawn. The
+second is <code class="docutils literal notranslate"><span class="pre">board</span></code>, and the third is <code class="docutils literal notranslate"><span class="pre">score</span></code>.</p>
+<p>Two things are missing from this tree:</p>
+<ul class="simple">
+<li><p><strong>What is inside a field or a grid.</strong> <code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;slots&quot;&gt;</span></code> does not say how <code class="docutils literal notranslate"><span class="pre">slots</span></code> is
+drawn.</p></li>
+<li><p><strong>Rules for one place in the game</strong>, such as <code class="docutils literal notranslate"><span class="pre">Game.board</span> <span class="pre">-&gt;</span> <span class="pre">...</span></code>. The tree shows the
+rule for the type instead. <code class="docutils literal notranslate"><span class="pre">ui.py</span></code> uses the right one.</p></li>
+</ul>
+<p>To see those, print the place itself:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">show</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="n">static_print</span><span class="p">(</span><span class="n">type</span> <span class="n">to_scene</span><span class="p">(</span><span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">))</span>
+    <span class="n">static_print</span><span class="p">(</span><span class="n">type</span> <span class="n">to_scene</span><span class="p">(</span><span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">.</span><span class="n">slots</span><span class="p">))</span>
+    <span class="n">static_print</span><span class="p">(</span><span class="n">type</span> <span class="n">to_scene</span><span class="p">(</span><span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">.</span><span class="n">slots</span><span class="p">[</span><span class="nc">Int</span><span class="p">][</span><span class="nc">Int</span><span class="p">]))</span>
+    <span class="kr">return</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>For the tic-tac-toe of this page, this prints:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Place</p></th>
+<th class="head"><p>Tree</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Game.board</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Column&lt;Label&lt;Text{prefix:</span> <span class="pre">&quot;player</span> <span class="pre">&quot;,</span> <span class="pre">method:</span> <span class="pre">&quot;current_player&quot;}&gt;,</span> <span class="pre">Field&lt;&quot;slots&quot;&gt;&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Game.board.slots</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Grid2D</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Game.board.slots[Int][Int]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Switch&lt;Square&lt;Style{}&gt;,</span> <span class="pre">Square&lt;Style{text:</span> <span class="pre">&quot;X&quot;,</span> <span class="pre">color:</span> <span class="pre">red}&gt;,</span> <span class="pre">Square&lt;Style{text:</span> <span class="pre">&quot;O&quot;,</span> <span class="pre">color:</span> <span class="pre">orange}&gt;&gt;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="see-your-own-ui-py">
+<h2>See your own ui.py<a class="headerlink" href="#see-your-own-ui-py" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>tic_tac_toe_ui.rl<span class="w"> </span><span class="nv">$STDLIB</span>/ui/pygame_entry.rl<span class="w"> </span>--interpret<span class="o">=</span>emit_ui<span class="w"> </span>-o<span class="w"> </span>ui.py
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">$STDLIB</span></code> is the folder <code class="docutils literal notranslate"><span class="pre">lib/rlc/stdlib</span></code> of your installation. Use <code class="docutils literal notranslate"><span class="pre">canvas_entry.rl</span></code>
+and <code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">ui.mjs</span></code> to get JavaScript for the browser. The classes are the same.</p>
+</section>
+<section id="how-rlc-writes-it">
+<h2>How RLC writes it<a class="headerlink" href="#how-rlc-writes-it" title="Link to this heading"></a></h2>
+<p>The program that writes <code class="docutils literal notranslate"><span class="pre">ui.py</span></code> is a function in Rulebook, <code class="docutils literal notranslate"><span class="pre">emit_ui</span></code>. The compiler
+runs it. In short, it does this, starting from <code class="docutils literal notranslate"><span class="pre">Game</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">write_class</span><span class="p">(</span><span class="n">part</span><span class="p">):</span>
+    <span class="n">rule</span> <span class="o">=</span> <span class="n">find_rule</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>          <span class="c1"># Game.board -&gt; Column&lt;Turn, Field&lt;"slots"&gt;&gt;</span>
+    <span class="k">for</span> <span class="n">inner</span> <span class="ow">in</span> <span class="n">rule</span><span class="o">.</span><span class="n">inner_parts</span><span class="p">:</span>  <span class="c1"># Turn, then Game.board.slots</span>
+        <span class="n">write_class</span><span class="p">(</span><span class="n">inner</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"class"</span><span class="p">,</span> <span class="n">name</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">rule</span><span class="p">),</span> <span class="o">...</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If there is no rule for a part, it uses a standard one for its type, such as a text for
+a number.</p>
+<p>To change it, these are the files:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="stdlib/ui/drawable.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.drawable</span></code></span></a></p></td>
+<td><p>the widgets that you can write in a rule</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stdlib/ui/event.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.event</span></code></span></a>, <a class="reference internal" href="stdlib/ui/ui_value.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.ui_value</span></code></span></a></p></td>
+<td><p>the clicks, and the numbers that they pass to the game</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="stdlib/ui/emittable.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emittable</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">write_class</span></code>, which is called <code class="docutils literal notranslate"><span class="pre">emit_widget</span></code> there</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stdlib/ui/emit_shown.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_shown</span></code></span></a>, <a class="reference internal" href="stdlib/ui/emit_parts.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_parts</span></code></span></a>, <a class="reference internal" href="stdlib/ui/emit_actions.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_actions</span></code></span></a>, <a class="reference internal" href="stdlib/ui/emit_animations.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_animations</span></code></span></a></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">emit</span></code> for each widget, which writes its class</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="stdlib/ui/emitter.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emitter</span></code></span></a></p></td>
+<td><p>the functions that write a class or a value in Python or in JavaScript</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stdlib/ui/clicks.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.clicks</span></code></span></a></p></td>
+<td><p>checks the clicks and writes them</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="stdlib/ui/interface.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.interface</span></code></span></a></p></td>
+<td><p>puts the classes together in a file</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stdlib/ui/pygame_entry.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.pygame_entry</span></code></span></a>, <a class="reference internal" href="stdlib/ui/canvas_entry.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.canvas_entry</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">emit_ui</span></code> for each language</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python/rlc/pygame_ui/base.py</span></code>, <code class="docutils literal notranslate"><span class="pre">stdlib/ui/canvas/base.mjs</span></code></p></td>
+<td><p>the base classes</p></td>
+</tr>
+</tbody>
+</table>
+<p>To add a widget for one game, see <a class="reference internal" href="interface-details.html#your-own-widget"><span class="std std-ref">Your own widget</span></a>.
+A widget for every game needs three things: its class in <code class="docutils literal notranslate"><span class="pre">ui.drawable</span></code>, its <code class="docutils literal notranslate"><span class="pre">emit</span></code> in
+one of the <code class="docutils literal notranslate"><span class="pre">ui.emit_</span></code> files, and its base class in Python and in JavaScript.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="interface-details.html" class="btn btn-neutral float-left" title="Interfaces: the details" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ui_gameplay.html" class="btn btn-neutral float-right" title="UI, Controller, and Gameplay" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

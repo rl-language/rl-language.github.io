@@ -1,0 +1,341 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ui.theme &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ui.emittable" href="emittable.html" />
+    <link rel="prev" title="ui.ui_value" href="ui_value.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">serialization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">User interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="scene.html">ui.scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="drawable.html">ui.drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="event.html">ui.event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ui_value.html">ui.ui_value</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ui.theme</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#colors">Colors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sizes">Sizes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#themes">Themes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="emittable.html">ui.emittable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emitter.html">ui.emitter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interface.html">ui.interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_shown.html">ui.emit_shown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_parts.html">ui.emit_parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_actions.html">ui.emit_actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_animations.html">ui.emit_animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clicks.html">ui.clicks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signatures.html">ui.signatures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="values.html">ui.values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inspect.html">ui.inspect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pygame_entry.html">ui.pygame_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="canvas_entry.html">ui.canvas_entry</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../action.html">action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bounded_arg.html">bounded_arg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn.html">learn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Standard library</a></li>
+          <li class="breadcrumb-item"><a href="index.html">User interfaces</a></li>
+      <li class="breadcrumb-item active">ui.theme</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/stdlib/ui/theme.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ui-theme">
+<h1>ui.theme<a class="headerlink" href="#ui-theme" title="Link to this heading"></a></h1>
+<p>Colors, sizes and fonts. <code class="docutils literal notranslate"><span class="pre">ui.scene</span></code> imports this.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">theme</span>
+</pre></div>
+</div>
+<p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/ui/theme.rl">Source</a></p>
+<section id="colors">
+<h2>Colors<a class="headerlink" href="#colors" title="Link to this heading"></a></h2>
+<section class="rl-type rl-enum" id="palette">
+<h3>Palette<a class="headerlink" href="#palette" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">enum</span> <span class="nc">Palette</span><span class="p">:</span>
+    <span class="n">none</span>
+    <span class="n">red</span>
+    <span class="n">green</span>
+    <span class="n">blue</span>
+    <span class="n">yellow</span>
+    <span class="n">orange</span>
+    <span class="n">purple</span>
+    <span class="n">black</span>
+    <span class="n">white</span>
+    <span class="n">gray</span>
+</pre></div>
+</div>
+<p>The colors that have a name. <code class="docutils literal notranslate"><span class="pre">none</span></code> is the usual color of the interface.</p>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>, <a class="reference internal" href="../enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="rgb">
+<h3>Rgb<a class="headerlink" href="#rgb" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Rgb</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">r</span>
+    <span class="nc">Int</span> <span class="n">g</span>
+    <span class="nc">Int</span> <span class="n">b</span>
+</pre></div>
+</div>
+<p>Any other color, as its amounts of red, green and blue, from 0 to 255.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="drawable.html#filled"><span class="nc">Filled</span></a><span class="o">&lt;</span><a href="drawable.html#rectangle"><span class="nc">Rectangle</span></a><span class="p">{</span><span class="n">width</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <a href="#rgb"><span class="nc">Rgb</span></a><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">47</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">56</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">73</span><span class="p">}}</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section class="rl-type rl-using" id="color">
+<h3>Color<a class="headerlink" href="#color" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Color</span> <span class="o">=</span> <a href="#palette"><span class="nc">Palette</span></a> <span class="p">|</span> <a href="#rgb"><span class="nc">Rgb</span></a>
+</pre></div>
+</div>
+<p>A color: a name such as <code class="docutils literal notranslate"><span class="pre">red</span></code>, or an <code class="docutils literal notranslate"><span class="pre">Rgb</span></code>.</p>
+</section>
+</section>
+<section id="sizes">
+<h2>Sizes<a class="headerlink" href="#sizes" title="Link to this heading"></a></h2>
+<section class="rl-type rl-enum" id="inherit">
+<h3>Inherit<a class="headerlink" href="#inherit" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">enum</span> <span class="nc">Inherit</span><span class="p">:</span>
+    <span class="n">theme</span>
+</pre></div>
+</div>
+<p>What a size is when you do not write it: the usual one.</p>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>, <a class="reference internal" href="../enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>.</p>
+</section>
+<section class="rl-type rl-using" id="size">
+<h3>Size<a class="headerlink" href="#size" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Size</span> <span class="o">=</span> <a href="#inherit"><span class="nc">Inherit</span></a> <span class="p">|</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>A size in pixels, or the usual one.</p>
+</section>
+<section class="rl-type rl-enum" id="weight">
+<h3>Weight<a class="headerlink" href="#weight" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">enum</span> <span class="nc">Weight</span><span class="p">:</span>
+    <span class="n">theme</span>
+    <span class="n">regular</span>
+    <span class="n">bold</span>
+</pre></div>
+</div>
+<p>How thick a text is. <code class="docutils literal notranslate"><span class="pre">theme</span></code> is the usual thickness.</p>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>, <a class="reference internal" href="../enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="id1">
+<h3>Sizes<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Sizes</span><span class="p">:</span>
+    <span class="c1"># the side of a `Square`</span>
+    <a href="#size"><span class="nc">Size</span></a> <span class="n">square</span>
+    <span class="c1"># the height of a text</span>
+    <a href="#size"><span class="nc">Size</span></a> <span class="n">font</span>
+    <span class="c1"># the space between widgets</span>
+    <a href="#size"><span class="nc">Size</span></a> <span class="n">gap</span>
+    <span class="c1"># The font: a file in the folder of the pictures, or names of fonts of the</span>
+    <span class="c1"># computer, as "Georgia, serif". The first one found is used.</span>
+    <span class="nc">StringLiteral</span> <span class="n">font_name</span>
+    <a href="#weight"><span class="nc">Weight</span></a> <span class="n">weight</span>
+    <span class="c1"># the color of the texts</span>
+    <a href="#color"><span class="nc">Color</span></a> <span class="n">color</span>
+</pre></div>
+</div>
+<p>The sizes, the font and the text color of a <code class="docutils literal notranslate"><span class="pre">WithSizes</span></code>. What you leave out does not
+change.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="drawable.html#withsizes"><span class="nc">WithSizes</span></a><span class="o">&lt;</span><a href="#id1"><span class="nc">Sizes</span></a><span class="p">{</span><span class="n">font</span><span class="p">:</span> <span class="mi">32</span><span class="p">,</span> <span class="n">font_name</span><span class="p">:</span> <span class="s2">"fonts/map.ttf"</span><span class="p">},</span> <a href="drawable.html#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"score"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="themes">
+<h2>Themes<a class="headerlink" href="#themes" title="Link to this heading"></a></h2>
+<section class="rl-type rl-cls" id="id2">
+<h3>Colors<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Colors</span><span class="p">:</span>
+    <span class="c1"># behind everything</span>
+    <a href="#color"><span class="nc">Color</span></a> <span class="n">background</span>
+    <a href="#color"><span class="nc">Color</span></a> <span class="n">text</span>
+    <span class="c1"># the background of buttons, and of squares without a color</span>
+    <a href="#color"><span class="nc">Color</span></a> <span class="n">button</span>
+    <span class="c1"># the border of what you can click</span>
+    <a href="#color"><span class="nc">Color</span></a> <span class="n">active</span>
+    <span class="c1"># the border of what you can click with the right button</span>
+    <a href="#color"><span class="nc">Color</span></a> <span class="n">secondary</span>
+    <span class="c1"># the border of what is under the mouse</span>
+    <a href="#color"><span class="nc">Color</span></a> <span class="n">hover</span>
+    <span class="c1"># the border of what is selected</span>
+    <a href="#color"><span class="nc">Color</span></a> <span class="n">selected</span>
+</pre></div>
+</div>
+<p>The colors of the whole interface. What you leave out keeps its usual color.</p>
+</section>
+<section class="rl-type rl-cls" id="theme">
+<h3>Theme<a class="headerlink" href="#theme" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#id2"><span class="nc">Colors</span></a> <span class="nc">C</span><span class="o">&gt;</span> <span class="nc">Theme</span><span class="p">:</span>
+    <a href="#id2"><span class="nc">Colors</span></a> <span class="n">colors</span>
+</pre></div>
+</div>
+<p>What a rule of <code class="docutils literal notranslate"><span class="pre">to_theme</span></code> gives: the colors of a game.</p>
+<section id="methods-of-theme">
+<h4>Methods of Theme<a class="headerlink" href="#methods-of-theme" title="Link to this heading"></a></h4>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">init</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section class="rl-type rl-map" id="to-theme">
+<h3>to_theme<a class="headerlink" href="#to-theme" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_theme</span> <span class="o">-&gt;</span> <span class="nc">Exactly</span><span class="o">&lt;</span><a href="#theme"><span class="nc">Theme</span></a><span class="o">&gt;</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">T</span> <span class="o">-&gt;</span> <a href="#theme"><span class="nc">Theme</span></a><span class="o">&lt;</span><a href="#id2"><span class="nc">Colors</span></a><span class="p">{}</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>The colors of a game.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_theme</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#theme"><span class="nc">Theme</span></a><span class="o">&lt;</span><a href="#id2"><span class="nc">Colors</span></a><span class="p">{</span><span class="n">background</span><span class="p">:</span> <span class="n">black</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="n">white</span><span class="p">}</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ui_value.html" class="btn btn-neutral float-left" title="ui.ui_value" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="emittable.html" class="btn btn-neutral float-right" title="ui.emittable" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

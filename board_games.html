@@ -1,0 +1,441 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Board games — build Battleship &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e259d695"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Build a reinforcement learning environment" href="tutorial.html" />
+    <link rel="prev" title="4Hammer" href="4hammer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4hammer.html">4Hammer</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Board games — build Battleship</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#write-a-game-you-can-play-in-the-terminal">1. Write a game you can play in the terminal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#decide-what-the-game-remembers">Decide what the game remembers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#follow-one-shot-through-the-code">Follow one shot through the code</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#give-the-tools-a-list-of-possible-moves">2. Give the tools a list of possible moves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#turn-the-board-into-a-clickable-window">3. Turn the board into a clickable window</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#play-a-round-with-a-friend">Play a round with a friend</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#let-the-fuzzer-look-for-bugs">4. Let the fuzzer look for bugs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#catch-a-bug-on-purpose">Catch a bug on purpose</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#train-a-computer-player">5. Train a computer player</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#your-next-design-experiment">Your next design experiment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#finished-files">Finished files</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stdlib/index.html">Standard library</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Board games — build Battleship</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/board_games.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="board-games-build-battleship">
+<h1>Board games — build Battleship<a class="headerlink" href="#board-games-build-battleship" title="Link to this heading"></a></h1>
+<p>You have five shots to sink a ship. Your first shot hits the middle square. Where should you aim next?</p>
+<p>In this version of Battleship, the ship always lies horizontally and covers two squares. That leaves just two places to try, immediately left and right of the hit. By the end of this guide, you’ll have a game you can play with a friend and a computer player you can watch for that same tactic.</p>
+<p>You’ll build a small version on a 3 × 3 board. One person hides the ship and the other fires. Two hits win. Five shots with fewer than two hits lose.</p>
+<section id="write-a-game-you-can-play-in-the-terminal">
+<h2>1. Write a game you can play in the terminal<a class="headerlink" href="#write-a-game-you-can-play-in-the-terminal" title="Link to this heading"></a></h2>
+<p>Use a text editor for the game files and a terminal for the commands. The commands below use Bash on Linux. Start with Python 3 and the Rulebook <a class="reference internal" href="tutorial.html#requirements"><span class="std std-ref">installation prerequisites</span></a>. Run each command in the same terminal so your tools can find the files you create.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>battleship
+<span class="nb">cd</span><span class="w"> </span>battleship
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>rl_language<span class="w"> </span>pygame
+rlc<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>If you see the compiler options, you’re ready. <code class="docutils literal notranslate"><span class="pre">rlc</span></code> translates a Rulebook file into a program you can run. The <code class="docutils literal notranslate"><span class="pre">rl_language</span></code> package also installs the training tools you’ll use later.</p>
+<section id="decide-what-the-game-remembers">
+<h3>Decide what the game remembers<a class="headerlink" href="#decide-what-the-game-remembers" title="Link to this heading"></a></h3>
+<p>Start with the ship in a known place. Here’s the answer key for the first round. Columns (<code class="docutils literal notranslate"><span class="pre">x</span></code>) count from the left and rows (<code class="docutils literal notranslate"><span class="pre">y</span></code>) count from the top. Both start at zero.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>           x
+         0  1  2
+    y 0  .  .  .
+      1  S  S  .
+      2  .  .  .
+</pre></div>
+</div>
+<p>The player sees a blank board. Each square stores a number that records what the player has discovered. We’ll use <code class="docutils literal notranslate"><span class="pre">0</span></code> for unknown, <code class="docutils literal notranslate"><span class="pre">1</span></code> for a miss and <code class="docutils literal notranslate"><span class="pre">2</span></code> for a hit. The game also remembers how many shots you’ve taken and how many hit the ship.</p>
+<p>Save this as <code class="docutils literal notranslate"><span class="pre">first.rl</span></code>. Keep the indentation, which tells Rulebook which lines belong together.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">serialization</span><span class="p">.</span><span class="n">print</span>
+
+<span class="kn">act</span> <span class="n">play</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Game</span><span class="p">:</span>
+    <span class="kn">frm</span> <span class="n">board</span> <span class="p">:</span> <span class="nc">Int</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">3</span><span class="p">]</span>
+    <span class="kn">frm</span> <span class="n">shots</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="kn">frm</span> <span class="n">hits</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="kr">while</span> <span class="n">shots</span> <span class="o">&lt;</span> <span class="mi">5</span> <span class="o">and</span> <span class="n">hits</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="kn">act</span> <span class="n">fire</span><span class="p">(</span><span class="nc">Int</span> <span class="n">x</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">y</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">and</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="o">and</span> <span class="n">y</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">and</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="o">and</span> <span class="n">board</span><span class="p">[</span><span class="n">y</span><span class="p">][</span><span class="n">x</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="p">}</span>
+        <span class="n">shots</span> <span class="o">=</span> <span class="n">shots</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="kr">if</span> <span class="n">y</span> <span class="o">==</span> <span class="mi">1</span> <span class="o">and</span> <span class="p">(</span><span class="n">x</span> <span class="o">==</span> <span class="mi">0</span> <span class="o">or</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">board</span><span class="p">[</span><span class="n">y</span><span class="p">][</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span>
+            <span class="n">hits</span> <span class="o">=</span> <span class="n">hits</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="kr">else</span><span class="p">:</span>
+            <span class="n">board</span><span class="p">[</span><span class="n">y</span><span class="p">][</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="kn">fun</span> <span class="n">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">game</span> <span class="o">=</span> <span class="n">play</span><span class="p">()</span>
+    <span class="n">game</span><span class="p">.</span><span class="n">fire</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">print</span><span class="p">(</span><span class="n">can</span> <span class="n">game</span><span class="p">.</span><span class="n">fire</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="n">game</span><span class="p">.</span><span class="n">fire</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">game</span><span class="p">.</span><span class="n">fire</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">print</span><span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">hits</span><span class="p">)</span>
+    <span class="n">print</span><span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">is_done</span><span class="p">())</span>
+    <span class="kr">return</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>Read it from <code class="docutils literal notranslate"><span class="pre">main</span></code> first. It starts a game, fires at the top right and asks whether that same shot is still legal. Then it fires at both ends of the ship. Run it now.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>first.rl<span class="w"> </span>-o<span class="w"> </span>first
+./first
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>false
+2
+true
+</pre></div>
+</div>
+<p>The first answer means you can’t fire twice at the same square. The next two lines tell you the last two shots hit and the game ended.</p>
+</section>
+<section id="follow-one-shot-through-the-code">
+<h3>Follow one shot through the code<a class="headerlink" href="#follow-one-shot-through-the-code" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">play()</span></code> runs until it reaches <code class="docutils literal notranslate"><span class="pre">act</span> <span class="pre">fire</span></code>. It pauses there for a decision. Variables marked <code class="docutils literal notranslate"><span class="pre">frm</span></code> survive the pause.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">game.fire(2,</span> <span class="pre">0)</span></code> supplies the column and row. The condition in braces checks that the shot is inside the board and the square is unused. <code class="docutils literal notranslate"><span class="pre">can</span></code> asks the same question without firing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">board[y][x]</span></code> picks a row, then a column. The top right is <code class="docutils literal notranslate"><span class="pre">board[0][2]</span></code>. It’s water, so the game writes <code class="docutils literal notranslate"><span class="pre">1</span></code> there.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">while</span></code> loop checks the two counters. If you have shots left and the ship is still afloat, play pauses for another shot.</p></li>
+</ol>
+<p><strong>Try changing the ending.</strong> Replace <code class="docutils literal notranslate"><span class="pre">game.fire(1,</span> <span class="pre">1)</span></code> with <code class="docutils literal notranslate"><span class="pre">game.fire(1,</span> <span class="pre">2)</span></code>, compile again and run. You should see <code class="docutils literal notranslate"><span class="pre">false</span></code>, <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code>. The program ran out of scripted moves while the game was still waiting for input.</p>
+</section>
+</section>
+<section id="give-the-tools-a-list-of-possible-moves">
+<h2>2. Give the tools a list of possible moves<a class="headerlink" href="#give-the-tools-a-list-of-possible-moves" title="Link to this heading"></a></h2>
+<p>You knew which numbers to pass to <code class="docutils literal notranslate"><span class="pre">fire</span></code>. How could a menu list every shot or a computer player choose one? <code class="docutils literal notranslate"><span class="pre">Int</span></code> can describe a huge range of numbers. Even though the condition rejects <code class="docutils literal notranslate"><span class="pre">fire(500,</span> <span class="pre">0)</span></code>, searching through integers to find the nine useful pairs would be impractical.</p>
+<p>A <strong>bounded integer</strong> gives the tools a small set to try. The first number is included and the second is excluded.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Possible values</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Column or row</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BInt&lt;0,</span> <span class="pre">3&gt;</span></code></p></td>
+<td><p>0, 1, 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>Left end of a two-square ship</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BInt&lt;0,</span> <span class="pre">2&gt;</span></code></p></td>
+<td><p>0, 1</p></td>
+</tr>
+<tr class="row-even"><td><p>Shots used</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BInt&lt;0,</span> <span class="pre">6&gt;</span></code></p></td>
+<td><p>0 through 5</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hits</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BInt&lt;0,</span> <span class="pre">3&gt;</span></code></p></td>
+<td><p>0, 1, 2</p></td>
+</tr>
+</tbody>
+</table>
+<p>The ship can’t start in column 2 because its other end would hang off the board. That leaves two starting columns and three rows, or <strong>six placements</strong>. Once placed, there are <strong>nine possible shots</strong>. The rule in braces still decides which shots are legal <em>right now</em>.</p>
+<p>Keep <code class="docutils literal notranslate"><span class="pre">first.rl</span></code> as a working prototype. Create <code class="docutils literal notranslate"><span class="pre">battleship.rl</span></code> beside it with the following code. This version lets someone hide the ship before the first shot.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">action</span>
+<span class="kn">import</span> <span class="n">hidden</span>
+<span class="kn">import</span> <span class="n">bounded_arg</span>
+
+<span class="kr">using</span> <span class="nc">Coord</span> <span class="o">=</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">&gt;</span>
+
+<span class="p">@</span><span class="n">classes</span>
+<span class="kn">act</span> <span class="n">play</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Game</span><span class="p">:</span>
+    <span class="kn">frm</span> <span class="n">board</span> <span class="p">:</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">&gt;</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">3</span><span class="p">]</span>
+    <span class="kn">frm</span> <span class="n">shots</span> <span class="p">:</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="o">&gt;</span>
+    <span class="kn">frm</span> <span class="n">hits</span> <span class="p">:</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">&gt;</span>
+    <span class="kn">frm</span> <span class="n">left</span> <span class="p">:</span> <span class="nc">Hidden</span><span class="o">&lt;</span><span class="nc">Int</span><span class="o">&gt;</span>
+    <span class="kn">frm</span> <span class="n">row</span> <span class="p">:</span> <span class="nc">Hidden</span><span class="o">&lt;</span><span class="nc">Int</span><span class="o">&gt;</span>
+
+    <span class="kn">act</span> <span class="n">place</span><span class="p">(</span><span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">&gt;</span> <span class="n">x</span><span class="p">,</span> <span class="nc">Coord</span> <span class="n">y</span><span class="p">)</span>
+    <span class="n">left</span><span class="p">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">x</span><span class="p">.</span><span class="n">value</span>
+    <span class="n">row</span><span class="p">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">y</span><span class="p">.</span><span class="n">value</span>
+
+    <span class="kr">while</span> <span class="n">shots</span><span class="p">.</span><span class="n">value</span> <span class="o">&lt;</span> <span class="mi">5</span> <span class="o">and</span> <span class="n">hits</span><span class="p">.</span><span class="n">value</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="kn">act</span> <span class="n">fire</span><span class="p">(</span><span class="nc">Coord</span> <span class="n">column</span><span class="p">,</span> <span class="nc">Coord</span> <span class="n">line</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">board</span><span class="p">[</span><span class="n">line</span><span class="p">.</span><span class="n">value</span><span class="p">][</span><span class="n">column</span><span class="p">.</span><span class="n">value</span><span class="p">].</span><span class="n">value</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="p">}</span>
+        <span class="kr">let</span> <span class="n">cx</span> <span class="o">=</span> <span class="n">column</span><span class="p">.</span><span class="n">value</span>
+        <span class="kr">let</span> <span class="n">cy</span> <span class="o">=</span> <span class="n">line</span><span class="p">.</span><span class="n">value</span>
+        <span class="n">shots</span><span class="p">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">shots</span><span class="p">.</span><span class="n">value</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="kr">if</span> <span class="n">cy</span> <span class="o">==</span> <span class="n">row</span><span class="p">.</span><span class="n">value</span> <span class="o">and</span> <span class="p">(</span><span class="n">cx</span> <span class="o">==</span> <span class="n">left</span><span class="p">.</span><span class="n">value</span> <span class="o">or</span> <span class="n">cx</span> <span class="o">==</span> <span class="n">left</span><span class="p">.</span><span class="n">value</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">board</span><span class="p">[</span><span class="n">cy</span><span class="p">][</span><span class="n">cx</span><span class="p">].</span><span class="n">value</span> <span class="o">=</span> <span class="mi">2</span>
+            <span class="n">hits</span><span class="p">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">hits</span><span class="p">.</span><span class="n">value</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="kr">else</span><span class="p">:</span>
+            <span class="n">board</span><span class="p">[</span><span class="n">cy</span><span class="p">][</span><span class="n">cx</span><span class="p">].</span><span class="n">value</span> <span class="o">=</span> <span class="mi">1</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">using</span> <span class="pre">Coord</span></code> gives the coordinate type a shorter name. <code class="docutils literal notranslate"><span class="pre">.value</span></code> reads or changes the number inside a bounded integer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">act</span> <span class="pre">place</span></code> takes the left end of the ship. Its right end is one column farther along the same row.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Hidden&lt;Int&gt;</span></code> keeps the ship coordinates out of the computer player’s observations. We’ll also choose exactly what to show on screen.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;classes</span></code> gives each decision a type. The interface will use <code class="docutils literal notranslate"><span class="pre">GameFire</span></code> to turn a click into a shot.</p></li>
+</ul>
+<p>There’s no <code class="docutils literal notranslate"><span class="pre">main</span></code> this time. The next tool takes over the job of starting the game and supplying moves.</p>
+</section>
+<section id="turn-the-board-into-a-clickable-window">
+<h2>3. Turn the board into a clickable window<a class="headerlink" href="#turn-the-board-into-a-clickable-window" title="Link to this heading"></a></h2>
+<p>Create <code class="docutils literal notranslate"><span class="pre">board.rl</span></code> in the same folder. <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">battleship</span></code> brings in your rules. <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">ui.scene</span></code> supplies the pieces for drawing the game.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">battleship</span>
+<span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">scene</span>
+
+<span class="kr">using</span> <span class="nc">Tile</span> <span class="o">=</span> <span class="nc">Switch</span><span class="o">&lt;</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"?"</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">blue</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"X"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">red</span><span class="p">}</span><span class="o">&gt;</span>
+<span class="o">&gt;</span>
+<span class="kr">using</span> <span class="nc">Shots</span> <span class="o">=</span> <span class="nc">Label</span><span class="o">&lt;</span><span class="nc">Text</span><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"Shots used (of 5): "</span><span class="p">}</span><span class="o">&gt;</span>
+<span class="kr">using</span> <span class="nc">Hits</span> <span class="o">=</span> <span class="nc">Label</span><span class="o">&lt;</span><span class="nc">Text</span><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"Hits (need 2): "</span><span class="p">}</span><span class="o">&gt;</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"shots"</span><span class="p">,</span> <span class="nc">Shots</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"hits"</span><span class="p">,</span> <span class="nc">Hits</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;&gt;</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span> <span class="o">-&gt;</span> <span class="nc">Grid2D</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">[</span><span class="nc">Int</span><span class="p">][</span><span class="nc">Int</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">Tile</span>
+
+<span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">[</span><span class="nc">Y</span><span class="p">][</span><span class="nc">X</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">OnClick</span><span class="o">&lt;</span><span class="nc">GameFire</span><span class="p">,</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Field</span></code> selects a field from the game. For example, <code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;shots&quot;,</span> <span class="pre">Shots&gt;</span></code> passes the bounded integer to <code class="docutils literal notranslate"><span class="pre">Shots</span></code>, which displays its number after the prefix.</p>
+<p>The first map, <code class="docutils literal notranslate"><span class="pre">to_scene</span></code>, stacks two counters and a grid in a column. Each square of the board is drawn with <code class="docutils literal notranslate"><span class="pre">Tile</span></code>, a <code class="docutils literal notranslate"><span class="pre">Switch</span></code>, which chooses one of its three widgets by the number in that square. A question mark means unexplored, a blue dot means water and a red X means a hit.</p>
+<p>The second map, <code class="docutils literal notranslate"><span class="pre">simulation_events</span></code>, connects each square to <code class="docutils literal notranslate"><span class="pre">fire</span></code>. Notice the order. The board stores <code class="docutils literal notranslate"><span class="pre">[Y][X]</span></code>, but the action expects column first, so the click sends <code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">Y</span></code>. All nine squares share this one rule.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc-pygame<span class="w"> </span>board.rl<span class="w"> </span>--actions<span class="w"> </span>--no-chance<span class="w"> </span>--move-every<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--actions</span></code> shows a clickable list of legal moves. <code class="docutils literal notranslate"><span class="pre">--no-chance</span></code> lets you place the ship yourself. <code class="docutils literal notranslate"><span class="pre">--move-every</span> <span class="pre">0</span></code> turns off random moves. At first, the only legal moves are the six ways to hide the ship.</p>
+<p><img alt="A blank board with six placement choices beside it" src="_images/battleship-start.png" /></p>
+<section id="play-a-round-with-a-friend">
+<h3>Play a round with a friend<a class="headerlink" href="#play-a-round-with-a-friend" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Have the shooter look away. The other player clicks a <code class="docutils literal notranslate"><span class="pre">place</span></code> entry on the right. The list switches to shots. Press <strong>A</strong> to hide the list and hand over the game.</p></li>
+<li><p>The shooter clicks squares until they score two hits or spend five shots. A used square stops accepting clicks.</p></li>
+<li><p>Close the window and run the same command to play again.</p></li>
+</ol>
+<p>For a quick check on your own, choose <code class="docutils literal notranslate"><span class="pre">place</span> <span class="pre">{x:</span> <span class="pre">0,</span> <span class="pre">y:</span> <span class="pre">1}</span></code> and leave the list visible. Click the top right, then the middle left. Here’s what you should see.</p>
+<p><img alt="Two shots used, with a miss at the top right and a hit at the middle left" src="_images/battleship-hit.png" /></p>
+<p>Click the red X again. The shot counter should stay at two. Click the center to sink the ship. If the hit appears in the wrong row, check the order of <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">Y</span></code> in your click rule.</p>
+</section>
+</section>
+<section id="let-the-fuzzer-look-for-bugs">
+<h2>4. Let the fuzzer look for bugs<a class="headerlink" href="#let-the-fuzzer-look-for-bugs" title="Link to this heading"></a></h2>
+<p>You’ve checked one round. What if a change breaks a sequence of moves you never thought to try? A <strong>fuzzer</strong> generates inputs and changes them to explore different paths through the rules. Give it a statement that should always hold. Here, a single shot can score at most one hit.</p>
+<p>Append this function to <strong>battleship.rl</strong>, below <code class="docutils literal notranslate"><span class="pre">play</span></code> and starting at the left margin.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">fuzz</span><span class="p">(</span><span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">):</span>
+    <span class="kr">let</span> <span class="n">game</span> <span class="o">=</span> <span class="n">play</span><span class="p">()</span>
+    <span class="kr">let</span> <span class="n">move</span> <span class="p">:</span> <span class="nc">AnyGameAction</span>
+    <span class="n">parse_and_execute</span><span class="p">(</span><span class="n">game</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="n">input</span><span class="p">)</span>
+    <span class="n">assert</span><span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">hits</span><span class="p">.</span><span class="n">value</span> <span class="o">&lt;=</span> <span class="n">game</span><span class="p">.</span><span class="n">shots</span><span class="p">.</span><span class="n">value</span><span class="p">,</span> <span class="s2">"More hits than shots"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">AnyGameAction</span></code> can hold either a placement or a shot. <code class="docutils literal notranslate"><span class="pre">parse_and_execute</span></code> reads moves from the input and applies legal ones. <code class="docutils literal notranslate"><span class="pre">assert</span></code> stops the test if the resulting game has more hits than shots.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>battleship.rl<span class="w"> </span>--fuzzer<span class="w"> </span>-o<span class="w"> </span>check-game
+./check-game<span class="w"> </span>-runs<span class="o">=</span><span class="m">100000</span><span class="w"> </span>-seed<span class="o">=</span><span class="m">42</span>
+</pre></div>
+</div>
+<p>Look for <code class="docutils literal notranslate"><span class="pre">Done</span> <span class="pre">100000</span> <span class="pre">runs</span></code>. Each run tries an input, which may contain only part of a game. A clean run means the fuzzer found no failure in those inputs.</p>
+<section id="catch-a-bug-on-purpose">
+<h3>Catch a bug on purpose<a class="headerlink" href="#catch-a-bug-on-purpose" title="Link to this heading"></a></h3>
+<p>In <code class="docutils literal notranslate"><span class="pre">play</span></code>, temporarily change <code class="docutils literal notranslate"><span class="pre">hits.value</span> <span class="pre">=</span> <span class="pre">hits.value</span> <span class="pre">+</span> <span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">hits.value</span> <span class="pre">=</span> <span class="pre">hits.value</span> <span class="pre">+</span> <span class="pre">2</span></code>. Rebuild and rerun the two commands above. A first-shot hit now gives two hits for one shot. When the fuzzer finds that case, it stops and writes the input to a file named <code class="docutils literal notranslate"><span class="pre">crash-</span></code> followed by letters and numbers.</p>
+<p>Restore <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">1</span></code> and rebuild. Replay the exact input by replacing <code class="docutils literal notranslate"><span class="pre">crash-FILENAME</span></code> below with the name printed by the fuzzer.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>battleship.rl<span class="w"> </span>--fuzzer<span class="w"> </span>-o<span class="w"> </span>check-game
+./check-game<span class="w"> </span>crash-FILENAME
+</pre></div>
+</div>
+<p>The saved input should now finish without a crash. Keep it around to check future changes. If your run didn’t find the bug, restore <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">1</span></code> before continuing and rerun the original test.</p>
+</section>
+</section>
+<section id="train-a-computer-player">
+<h2>5. Train a computer player<a class="headerlink" href="#train-a-computer-player" title="Link to this heading"></a></h2>
+<p>You’ve been choosing shots yourself. Now let a program learn which shots to take by playing many rounds. This is <strong>reinforcement learning</strong>. The player sees the board and counters, picks a legal move and eventually receives a score for the round.</p>
+<p>Append these functions to <strong>battleship.rl</strong>.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">get_num_players</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="mi">1</span>
+
+<span class="kn">fun</span> <span class="n">get_current_player</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">if</span> <span class="n">game</span><span class="p">.</span><span class="n">is_done</span><span class="p">():</span>
+        <span class="kr">return</span> <span class="o">-</span><span class="mi">4</span>
+    <span class="kr">let</span> <span class="n">x</span> <span class="p">:</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">&gt;</span>
+    <span class="kr">let</span> <span class="n">y</span> <span class="p">:</span> <span class="nc">Coord</span>
+    <span class="kr">if</span> <span class="n">can</span> <span class="n">game</span><span class="p">.</span><span class="n">place</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="kr">return</span> <span class="o">-</span><span class="mi">1</span>
+    <span class="kr">return</span> <span class="mi">0</span>
+
+<span class="kn">fun</span> <span class="n">score</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">player_id</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Float</span><span class="p">:</span>
+    <span class="kr">if</span> <span class="o">!</span><span class="n">game</span><span class="p">.</span><span class="n">is_done</span><span class="p">():</span>
+        <span class="kr">return</span> <span class="mf">0.0</span>
+    <span class="kr">if</span> <span class="n">game</span><span class="p">.</span><span class="n">hits</span><span class="p">.</span><span class="n">value</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="kr">return</span> <span class="mf">1.0</span>
+    <span class="kr">return</span> <span class="o">-</span><span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>There’s one learning player. While <code class="docutils literal notranslate"><span class="pre">place</span></code> is legal, <code class="docutils literal notranslate"><span class="pre">get_current_player</span></code> returns <code class="docutils literal notranslate"><span class="pre">-1</span></code> so the training tool picks a random placement. The test uses <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0)</span></code> because it’s always a valid placement during setup. It checks which phase we’re in without placing the ship. Player <code class="docutils literal notranslate"><span class="pre">0</span></code> takes the shots. The finished game returns <code class="docutils literal notranslate"><span class="pre">-4</span></code>.</p>
+<p>The score is zero during play, +1 for sinking the ship and −1 for running out of shots. The player has to discover the value of firing beside a hit.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc-learn<span class="w"> </span>battleship.rl<span class="w"> </span>--total-steps<span class="w"> </span><span class="m">8192</span><span class="w"> </span>--envs<span class="w"> </span><span class="m">8</span><span class="w"> </span>--steps-per-env<span class="w"> </span><span class="m">64</span><span class="w"> </span>-o<span class="w"> </span>captain
+</pre></div>
+</div>
+<p>This runs eight games in parallel and collects 64 decisions per game between updates. The file <code class="docutils literal notranslate"><span class="pre">captain</span></code> stores the resulting player. In the training log, look for <code class="docutils literal notranslate"><span class="pre">episode/score_p0</span></code>. With only wins and losses, an average score of zero means half the completed games were wins. Individual batches can fluctuate.</p>
+<p>Watch three games as a move list.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc-play<span class="w"> </span>battleship.rl<span class="w"> </span>captain<span class="w"> </span>--iterations<span class="w"> </span><span class="m">3</span><span class="w"> </span>--print-scores
+</pre></div>
+</div>
+<p>The log reveals the placement so you can check each shot. The learning player never gets those coordinates in its observation. Here’s one round from a training run.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># game: 1
+place {x: 1, y: 2}
+fire {column: 1, line: 0}
+fire {column: 1, line: 1}
+fire {column: 1, line: 2}
+fire {column: 0, line: 2}
+fire {column: 2, line: 2}
+# score: [1.0]
+</pre></div>
+</div>
+<p>The first two shots missed. The third hit the bottom middle. The player tried the square to its left, missed, then sank the ship on the right with its last shot. Your player may choose differently. Try more rounds and look for a pattern. How often does it follow a hit with a shot on the same row?</p>
+<section id="your-next-design-experiment">
+<h3>Your next design experiment<a class="headerlink" href="#your-next-design-experiment" title="Link to this heading"></a></h3>
+<p>Change the shot limit from five to four in <code class="docutils literal notranslate"><span class="pre">play</span></code> and update the label in <code class="docutils literal notranslate"><span class="pre">board.rl</span></code>. Play a round yourself, rerun the fuzzer and train a second player with <code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">captain-four</span></code>. Compare the two players under the new rule. Does the tighter limit change where they aim first?</p>
+</section>
+</section>
+<section id="finished-files">
+<h2>Finished files<a class="headerlink" href="#finished-files" title="Link to this heading"></a></h2>
+<p>Save the two game files in the same directory. The complete rules include the fuzzer and training functions.</p>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="_downloads/6dcee230cc028f97d84c5a68b65c88eb/first.rl"><code class="xref download docutils literal notranslate"><span class="pre">first.rl</span></code></a> — the scripted prototype</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/79c55c35143d0cd197b09cd8e3017d29/battleship.rl"><code class="xref download docutils literal notranslate"><span class="pre">battleship.rl</span></code></a> — the complete game</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/6cd20de42d89ffae552cfc51cd897486/board.rl"><code class="xref download docutils literal notranslate"><span class="pre">board.rl</span></code></a> — the playable interface</p></li>
+</ul>
+<p>For more experiments, see the <a class="reference internal" href="game-interfaces.html"><span class="std std-doc">interface guide</span></a>, <a class="reference internal" href="rlc.html#rlc-learn"><span class="std std-ref">training options</span></a> and <a class="reference internal" href="gym_tutorial.html"><span class="std std-doc">Python environment guide</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="4hammer.html" class="btn btn-neutral float-left" title="4Hammer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tutorial.html" class="btn btn-neutral float-right" title="Build a reinforcement learning environment" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

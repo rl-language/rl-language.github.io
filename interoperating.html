@@ -1,0 +1,613 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interoperation with engines and languages &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e259d695"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Rulebook language reference" href="language-reference.html" />
+    <link rel="prev" title="Build and test RLC from source" href="building.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Interoperation with engines and languages</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#c-interop">C Interop</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#calling-rulebook-from-c">Calling Rulebook from C</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#calling-c-from-rulebook">Calling C from rulebook</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#interop-with-cpp">Interop with CPP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#interop-with-python">Interop with Python.</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#using-rulebook-from-python">Using Rulebook from python.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#invoking-python-from-rulebook">Invoking python from rulebook</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#interop-with-javascript-and-typescript">Interop with JavaScript and TypeScript</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#interop-with-unity-and-csharp">Interop with Unity and CSharp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#interop-with-godot">Interop with godot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#interop-with-unreal">Interop with unreal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cmake">CMake</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#changes-from-0-5-0">Changes from 0.5.0</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#cross-compiling">Cross compiling</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stdlib/index.html">Standard library</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Interoperation with engines and languages</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/interoperating.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="interoperation-with-engines-and-languages">
+<h1>Interoperation with engines and languages<a class="headerlink" href="#interoperation-with-engines-and-languages" title="Link to this heading"></a></h1>
+<p>Use generated bindings to call Rulebook from your host application. Generate the bindings and the library from the same revision of the Rulebook sources so that their data layouts and function signatures agree.</p>
+<section id="c-interop">
+<h2>C Interop<a class="headerlink" href="#c-interop" title="Link to this heading"></a></h2>
+<p>The generated C header describes the ABI. Use its declarations when allocating objects and calling exported functions.</p>
+<section id="calling-rulebook-from-c">
+<h3>Calling Rulebook from C<a class="headerlink" href="#calling-rulebook-from-c" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Each Rulebook class is mapped onto a C struct. Each alternative is mapped on a struct with a union and a integer inside. You have to manually invoke the init, assign and drop method whenever you allocate, copy or destroy a rlc datastructure (unless the method is not available at all, which means that the datastructure is trivially initializable, copiable or destructible).</p></li>
+<li><p>Every enum is mapped on a struct with a integer inside.</p></li>
+<li><p>Every Action Function frame is mapped on a struct with the frm variables and a integer inside.</p></li>
+<li><p>All arguments of functions are taken by pointer, the return value is passed as first argument. The return value does not need to be initialized by the caller, but it must be destroyed by the caller.</p></li>
+<li><p>Preconditions of functions are mapped onto a function with the same name, except prefixed with can.</p></li>
+</ul>
+<p>Here is a simple example</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="c1"># file.rl</span>
+<span class="kn">fun</span> <span class="n">to_invoke</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span> <span class="p">{</span><span class="l">true</span><span class="p">}:</span>
+  <span class="kr">return</span> <span class="mi">5</span>
+</pre></div>
+</div>
+<p>You can emit the compiled library and wrapper with the following RLC commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>file.rl<span class="w"> </span>--compile<span class="w"> </span>-o<span class="w"> </span>file.o
+rlc<span class="w"> </span>file.rl<span class="w"> </span>-o<span class="w"> </span>header.h<span class="w"> </span>--header
+</pre></div>
+</div>
+<p>Then you can use the header from C by including it, with a couple of macro definitions to specify what you want in particular from the header.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// file.c</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
+<span class="cp">#define RLC_GET_FUNCTION_DECLS </span><span class="c1">// required or the header does not emit function decls</span>
+<span class="cp">#define RLC_GET_TYPE_DEFS </span><span class="c1">// required or the header does not emit the types.</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"./header.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="w">  </span><span class="n">rl_to_invoke__r_int64_t</span><span class="p">(</span><span class="o">&amp;</span><span class="n">result</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Finally you can compile with any compiler, in this example clang</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>clang<span class="w"> </span>file.c<span class="w"> </span>file.o<span class="w"> </span>-o<span class="w"> </span>executable
+./executable
+</pre></div>
+</div>
+<p>Here is an example that uses the most important features of rlc:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="c1"># file.rl</span>
+<span class="kn">import</span> <span class="n">collections</span><span class="p">.</span><span class="n">vector</span>
+<span class="kn">import</span> <span class="n">serialization</span><span class="p">.</span><span class="n">print</span>
+
+<span class="kn">cls</span> <span class="nc">Context</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">x</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+
+<span class="kn">act</span> <span class="n">sequence</span><span class="p">(</span><span class="kn">ctx</span> <span class="nc">Context</span> <span class="n">context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Sequence</span><span class="p">:</span>
+    <span class="kn">frm</span> <span class="n">accumulator</span> <span class="p">:</span> <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">Int</span><span class="o">&gt;</span>  <span class="c1"># drop this and Sequence will become trivially constructible (that is, no mallocs triggered)</span>
+    <span class="kr">while</span> <span class="l">true</span><span class="p">:</span>
+        <span class="kn">act</span> <span class="n">add</span><span class="p">(</span><span class="nc">Int</span> <span class="n">z</span><span class="p">)</span>
+        <span class="n">accumulator</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">context</span><span class="p">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">z</span><span class="p">)</span>
+        <span class="n">print</span><span class="p">(</span><span class="n">accumulator</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// file.c</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+<span class="cp">#define RLC_GET_FUNCTION_DECLS </span><span class="c1">// required or the header does not emit function</span>
+<span class="w">                               </span><span class="c1">// decls</span>
+<span class="cp">#define RLC_GET_TYPE_DECLS</span>
+<span class="cp">#define RLC_GET_TYPE_DEFS </span><span class="c1">// required or the header does not emit the wrapper.</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"./header.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Context</span><span class="w"> </span><span class="n">context</span><span class="p">;</span>
+<span class="w">  </span><span class="n">context</span><span class="p">.</span><span class="n">content</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">  </span><span class="n">context</span><span class="p">.</span><span class="n">content</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">Sequence</span><span class="w"> </span><span class="n">sequence</span><span class="p">;</span>
+<span class="w">  </span><span class="n">rl_sequence__Context_r_Sequence</span><span class="p">(</span><span class="o">&amp;</span><span class="n">sequence</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">context</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">canDoIt</span><span class="p">;</span>
+<span class="w">  </span><span class="n">rl_m_can_add__Sequence_Context_int64_t_r_bool</span><span class="p">(</span><span class="o">&amp;</span><span class="n">canDoIt</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">sequence</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">context</span><span class="p">,</span>
+<span class="w">                                                </span><span class="o">&amp;</span><span class="n">z</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">canDoIt</span><span class="p">)</span>
+<span class="w">    </span><span class="n">rl_m_add__Sequence_Context_int64_t</span><span class="p">(</span><span class="o">&amp;</span><span class="n">sequence</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">z</span><span class="p">);</span>
+<span class="w">  </span><span class="n">rl_m_drop__Sequence</span><span class="p">(</span><span class="o">&amp;</span><span class="n">sequence</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>compile with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>/tmp/file.rl<span class="w"> </span>-o<span class="w"> </span>/tmp/header.h<span class="w"> </span>--header
+clang<span class="w"> </span>/tmp/file.c<span class="w"> </span>-o<span class="w"> </span>/tmp/file.o<span class="w"> </span>-c
+rlc<span class="w"> </span>/tmp/file.rl<span class="w"> </span>/tmp/file.o<span class="w"> </span>-o<span class="w"> </span>/tmp/exec
+/tmp/exec<span class="w"> </span><span class="c1"># [15]</span>
+</pre></div>
+</div>
+<p>This example shows most of the functionalities you may need in C, there is only one missing thing, which is how do you call C from rulebook.</p>
+</section>
+<section id="calling-c-from-rulebook">
+<h3>Calling C from rulebook<a class="headerlink" href="#calling-c-from-rulebook" title="Link to this heading"></a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ext</span> <span class="pre">fun</span></code> to declare a function supplied at link time. Save this example as <code class="docutils literal notranslate"><span class="pre">/tmp/file.rl</span></code>.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">serialization</span><span class="p">.</span><span class="n">print</span>
+
+<span class="kn">ext</span> <span class="kn">fun</span> <span class="n">call_external</span><span class="p">(</span><span class="nc">Int</span> <span class="n">x</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+
+<span class="kn">fun</span> <span class="n">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="n">print</span><span class="p">(</span><span class="n">call_external</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+    <span class="kr">return</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>Generate the header so the C compiler can check the signature.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">rlc</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">file</span><span class="o">.</span><span class="n">rl</span> <span class="o">-</span><span class="n">o</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">header</span><span class="o">.</span><span class="n">h</span> <span class="o">--</span><span class="n">header</span>
+</pre></div>
+</div>
+<p>Save the implementation as <code class="docutils literal notranslate"><span class="pre">/tmp/file.c</span></code>.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+<span class="cp">#define RLC_GET_FUNCTION_DECLS </span><span class="c1">// required or the header does not emit function</span>
+<span class="w">                               </span><span class="c1">// decls</span>
+<span class="cp">#define RLC_GET_TYPE_DECLS</span>
+<span class="cp">#define RLC_GET_TYPE_DEFS </span><span class="c1">// required or the header does not emit the wrapper.</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"./header.h"</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">rl_call_external__int64_t_r_int64_t</span><span class="p">(</span><span class="kt">int64_t</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Compile the C object and pass it to the Rulebook linker.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">clang</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">file</span><span class="o">.</span><span class="n">c</span> <span class="o">-</span><span class="n">o</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">file</span><span class="o">.</span><span class="n">o</span> <span class="o">-</span><span class="n">c</span>
+<span class="n">rlc</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">file</span><span class="o">.</span><span class="n">rl</span> <span class="o">-</span><span class="n">o</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">exec</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">file</span><span class="o">.</span><span class="n">o</span>
+<span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">exec</span> <span class="c1"># 100</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="interop-with-cpp">
+<h2>Interop with CPP<a class="headerlink" href="#interop-with-cpp" title="Link to this heading"></a></h2>
+<p>The interop with cpp is identical to the one with C, except the generated header detects cpp is available so it will remove the need for manual management of constructors and destructors.</p>
+<p>Let us revisit the previous example in cpp.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="c1"># file.rl</span>
+<span class="kn">import</span> <span class="n">collections</span><span class="p">.</span><span class="n">vector</span>
+<span class="kn">import</span> <span class="n">serialization</span><span class="p">.</span><span class="n">print</span>
+
+<span class="kn">cls</span> <span class="nc">Context</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">x</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+
+<span class="kn">act</span> <span class="n">sequence</span><span class="p">(</span><span class="kn">ctx</span> <span class="nc">Context</span> <span class="n">context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Sequence</span><span class="p">:</span>
+    <span class="kn">frm</span> <span class="n">accumulator</span> <span class="p">:</span> <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">Int</span><span class="o">&gt;</span>  <span class="c1"># drop this and Sequence will become trivially constructible (that is, no mallocs triggered)</span>
+    <span class="kr">while</span> <span class="l">true</span><span class="p">:</span>
+        <span class="kn">act</span> <span class="n">add</span><span class="p">(</span><span class="nc">Int</span> <span class="n">z</span><span class="p">)</span>
+        <span class="n">accumulator</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">context</span><span class="p">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">z</span><span class="p">)</span>
+        <span class="n">print</span><span class="p">(</span><span class="n">accumulator</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// file.cpp</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+<span class="cp">#define RLC_GET_FUNCTION_DECLS </span><span class="c1">// required or the header does not emit function</span>
+<span class="w">                               </span><span class="c1">// decls</span>
+<span class="cp">#define RLC_GET_TYPE_DECLS</span>
+<span class="cp">#define RLC_GET_TYPE_DEFS </span><span class="c1">// required or the header does not emit the wrapper.</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"./header.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Context</span><span class="w"> </span><span class="n">context</span><span class="p">;</span>
+<span class="w">  </span><span class="n">context</span><span class="p">.</span><span class="n">content</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">  </span><span class="n">context</span><span class="p">.</span><span class="n">content</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">Sequence</span><span class="w"> </span><span class="n">seq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="p">(</span><span class="n">context</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">seq</span><span class="p">.</span><span class="n">can_add</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="p">))</span>
+<span class="w">    </span><span class="n">seq</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>compile with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>/tmp/file.rl<span class="w"> </span>-o<span class="w"> </span>/tmp/header.h<span class="w"> </span>--header
+clang++<span class="w"> </span>/tmp/file.cpp<span class="w"> </span>-o<span class="w"> </span>/tmp/file.o<span class="w"> </span>-c<span class="w"> </span>-fno-exceptions
+rlc<span class="w"> </span>/tmp/file.rl<span class="w"> </span>/tmp/file.o<span class="w"> </span>-o<span class="w"> </span>/tmp/exec
+/tmp/exec<span class="w"> </span><span class="c1"># [15]</span>
+</pre></div>
+</div>
+<p>This makes using interactive sequences from cpp very easy.</p>
+</section>
+<section id="interop-with-python">
+<h2>Interop with Python.<a class="headerlink" href="#interop-with-python" title="Link to this heading"></a></h2>
+<p>Since Rulebook has the same ABI as C, using Rulebook from python is similar to using C, except we provide wrappers to simplify the experience.</p>
+<section id="using-rulebook-from-python">
+<h3>Using Rulebook from python.<a class="headerlink" href="#using-rulebook-from-python" title="Link to this heading"></a></h3>
+<p>RLC can emit a ctypes based wrapper for python. Continuing with the previous example, to use Rulebook from python you can do the following.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="c1"># file.rl</span>
+<span class="kn">import</span> <span class="n">collections</span><span class="p">.</span><span class="n">vector</span>
+<span class="kn">import</span> <span class="n">serialization</span><span class="p">.</span><span class="n">print</span>
+
+<span class="kn">cls</span> <span class="nc">Context</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">x</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+
+<span class="kn">act</span> <span class="n">sequence</span><span class="p">(</span><span class="kn">ctx</span> <span class="nc">Context</span> <span class="n">context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Sequence</span><span class="p">:</span>
+    <span class="kn">frm</span> <span class="n">accumulator</span> <span class="p">:</span> <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">Int</span><span class="o">&gt;</span>  <span class="c1"># drop this and Sequence will become trivially constructible (that is, no mallocs triggered)</span>
+    <span class="kr">while</span> <span class="l">true</span><span class="p">:</span>
+        <span class="kn">act</span> <span class="n">add</span><span class="p">(</span><span class="nc">Int</span> <span class="n">z</span><span class="p">)</span>
+        <span class="n">accumulator</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">context</span><span class="p">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">z</span><span class="p">)</span>
+        <span class="n">print</span><span class="p">(</span><span class="n">accumulator</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># file.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">wrapper</span>
+<span class="n">context</span> <span class="o">=</span> <span class="n">wrapper</span><span class="o">.</span><span class="n">Context</span><span class="p">()</span>
+<span class="n">context</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">context</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">state</span> <span class="o">=</span> <span class="n">wrapper</span><span class="o">.</span><span class="n">sequence</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">state</span><span class="o">.</span><span class="n">can_add</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+    <span class="n">state</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>You can execute the program with the following commands</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>rlc /tmp/file.rl --python -o /tmp/wrapper.py
+rlc /tmp/file.rl --shared --pylib -o /tmp/lib.so
+(.venv) ~/r/rlc ❯❯❯ python /tmp/file.py
+</pre></div>
+</div>
+</section>
+<section id="invoking-python-from-rulebook">
+<h3>Invoking python from rulebook<a class="headerlink" href="#invoking-python-from-rulebook" title="Link to this heading"></a></h3>
+<p>To be able to invoke python from rulebook, rulebook must link against libpython. You can do so by passing <code class="docutils literal notranslate"><span class="pre">--pylib</span></code> to the compilation commands.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">collections</span><span class="p">.</span><span class="n">vector</span>
+<span class="kn">import</span> <span class="n">serialization</span><span class="p">.</span><span class="n">print</span>
+<span class="kn">import</span> <span class="n">python</span>
+
+
+<span class="kn">cls</span> <span class="nc">PythonAllocatedCallBack</span><span class="p">:</span>
+    <span class="nc">PyObject</span> <span class="n">object</span>
+
+    <span class="kn">fun</span> <span class="n">pass_int_to_python</span><span class="p">(</span><span class="nc">Int</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">object</span><span class="p">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"receive_int"</span><span class="p">,</span> <span class="n">to_pyobject</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+
+<span class="kn">fun</span> <span class="n">send_10_to_python</span><span class="p">(</span><span class="nc">PythonAllocatedCallBack</span> <span class="n">callback</span><span class="p">):</span>
+    <span class="n">callback</span><span class="p">.</span><span class="n">pass_int_to_python</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># file.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">wrapper</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PythonReceiver</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">receive_int</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="n">callback</span> <span class="o">=</span> <span class="n">wrapper</span><span class="o">.</span><span class="n">PythonAllocatedCallBack</span><span class="p">()</span>
+<span class="n">callback</span><span class="o">.</span><span class="n">object</span> <span class="o">=</span> <span class="n">PythonReceiver</span><span class="p">()</span>
+<span class="n">wrapper</span><span class="o">.</span><span class="n">send_10_to_python</span><span class="p">(</span><span class="n">callback</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>/tmp/file.rl<span class="w"> </span>--shared<span class="w"> </span>--pylib<span class="w"> </span>-o<span class="w"> </span>/tmp/lib.so
+rlc<span class="w"> </span>/tmp/file.rl<span class="w"> </span>--python<span class="w"> </span>-o<span class="w"> </span>/tmp/wrapper.py
+python<span class="w"> </span>/tmp/file.py
+</pre></div>
+</div>
+</section>
+</section>
+<section id="interop-with-javascript-and-typescript">
+<h2>Interop with JavaScript and TypeScript<a class="headerlink" href="#interop-with-javascript-and-typescript" title="Link to this heading"></a></h2>
+<p>Programs run in browsers and in node by compiling them to WebAssembly
+with <a class="reference external" href="https://emscripten.org">emscripten</a>. <code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">--javascript</span></code> emits an ES
+module, <code class="docutils literal notranslate"><span class="pre">game.js</span></code>, that wraps the compiled module, and <code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">--typescript</span></code>
+emits its declarations, <code class="docutils literal notranslate"><span class="pre">game.d.ts</span></code>. The module is plain JavaScript and the
+declarations make it type checked from TypeScript.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># file.rl</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">string</span>
+
+<span class="n">act</span> <span class="n">play</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Game</span><span class="p">:</span>
+    <span class="n">frm</span> <span class="n">score</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+        <span class="n">act</span> <span class="n">add</span><span class="p">(</span><span class="n">Int</span> <span class="n">amount</span><span class="p">)</span> <span class="p">{</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">}</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="n">score</span> <span class="o">+</span> <span class="n">amount</span>
+
+<span class="n">fun</span> <span class="n">greet</span><span class="p">(</span><span class="n">String</span> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">String</span><span class="p">:</span>
+    <span class="n">let</span> <span class="n">result</span> <span class="o">=</span> <span class="n">s</span><span class="p">(</span><span class="s2">"hello "</span><span class="p">)</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>file.rl<span class="w"> </span>--compile<span class="w"> </span>--target<span class="w"> </span>wasm32-unknown-emscripten<span class="w"> </span>-o<span class="w"> </span>game.o
+emcc<span class="w"> </span>-O2<span class="w"> </span>-c<span class="w"> </span>lib/runtime/src/Runtime.c<span class="w"> </span>-I<span class="w"> </span>lib/runtime/include<span class="w"> </span>-o<span class="w"> </span>runtime.o
+emcc<span class="w"> </span>game.o<span class="w"> </span>runtime.o<span class="w"> </span>-o<span class="w"> </span>module.mjs<span class="w"> </span>-sMODULARIZE<span class="w"> </span>-sEXPORT_ES6<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-sALLOW_MEMORY_GROWTH<span class="w"> </span>-sEXPORT_ALL<span class="w"> </span>-Wl,--export-all<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-sEXPORTED_FUNCTIONS<span class="o">=</span>_malloc,_free<span class="w"> </span>-sEXPORTED_RUNTIME_METHODS<span class="o">=</span>HEAPU8
+rlc<span class="w"> </span>file.rl<span class="w"> </span>--javascript<span class="w"> </span>-o<span class="w"> </span>game.js
+rlc<span class="w"> </span>file.rl<span class="w"> </span>--typescript<span class="w"> </span>-o<span class="w"> </span>game.d.ts
+</pre></div>
+</div>
+<p>The wrapper must be generated for the same target as the object file,
+because it reads the values of the program from the memory of the module
+at the offsets that target gives them. <code class="docutils literal notranslate"><span class="pre">-sEXPORT_ALL</span> <span class="pre">-Wl,--export-all</span></code>
+keeps the functions of the program in the module. <code class="docutils literal notranslate"><span class="pre">game.js</span></code> is an ES module.
+Node versions before 22.7 only load a <code class="docutils literal notranslate"><span class="pre">.js</span></code> file as one when the nearest
+<code class="docutils literal notranslate"><span class="pre">package.json</span></code> contains <code class="docutils literal notranslate"><span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;module&quot;</span></code>.</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nx">createModule</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./module.mjs"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">rl</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./game.js"</span><span class="p">;</span>
+
+<span class="k">await</span><span class="w"> </span><span class="nx">rl</span><span class="p">.</span><span class="nx">load</span><span class="p">(</span><span class="nx">createModule</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">game</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">rl</span><span class="p">.</span><span class="nx">play</span><span class="p">();</span>
+<span class="nx">game</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="mf">3</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">game</span><span class="p">.</span><span class="nx">score</span><span class="p">,</span><span class="w"> </span><span class="nx">game</span><span class="p">.</span><span class="nx">can_add</span><span class="p">(</span><span class="mf">0</span><span class="p">),</span><span class="w"> </span><span class="nx">game</span><span class="p">.</span><span class="nx">is_done</span><span class="p">());</span><span class="w"> </span><span class="c1">// 3 false false</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">game</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">error</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">rl</span><span class="p">.</span><span class="nx">PreconditionError</span><span class="p">);</span><span class="w"> </span><span class="c1">// true</span>
+<span class="p">}</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">rl</span><span class="p">.</span><span class="nx">greet</span><span class="p">(</span><span class="s2">"world"</span><span class="p">));</span><span class="w"> </span><span class="c1">// hello world</span>
+<span class="nx">game</span><span class="p">.</span><span class="nx">dispose</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>How values cross between JavaScript and the program:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Int</span></code> becomes a number. Arguments can also be bigints. Values outside the
+safe integer range of numbers throw a <code class="docutils literal notranslate"><span class="pre">RangeError</span></code>. <code class="docutils literal notranslate"><span class="pre">Float</span></code> and <code class="docutils literal notranslate"><span class="pre">Byte</span></code> are
+numbers and <code class="docutils literal notranslate"><span class="pre">Bool</span></code> is a boolean.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">String</span></code> becomes a JavaScript string, and strings are accepted where the
+program takes a <code class="docutils literal notranslate"><span class="pre">String</span></code>. Strings are UTF-8 inside the program.</p></li>
+<li><p>Classes, alternatives, enums and vectors become classes of the wrapper,
+named as in the C header. <code class="docutils literal notranslate"><span class="pre">new</span> <span class="pre">Point()</span></code> creates a value initialized as in
+the program, and <code class="docutils literal notranslate"><span class="pre">Point.from(value)</span></code> converts a JavaScript value: an array
+to a vector, a member to an alternative, a name or an index to an enum, and
+a number to a class whose only field is an <code class="docutils literal notranslate"><span class="pre">Int</span> <span class="pre">value</span></code>, such as a bounded
+integer.</p></li>
+<li><p>Fields are properties. Reading a field of a class type gives a view into
+the value that holds it, and assigning a field copies the value. Views of
+vector elements follow the vector when it grows, and throw a <code class="docutils literal notranslate"><span class="pre">RangeError</span></code>
+once the element no longer exists.</p></li>
+<li><p>Arrays are <code class="docutils literal notranslate"><span class="pre">RLArray</span></code> views with <code class="docutils literal notranslate"><span class="pre">length</span></code>, <code class="docutils literal notranslate"><span class="pre">at</span></code>, <code class="docutils literal notranslate"><span class="pre">set</span></code>, iteration and
+<code class="docutils literal notranslate"><span class="pre">toArray</span></code>. Vectors have the same members, plus the methods the program
+uses. Methods of templates are in the wrapper only if the program
+instantiates them.</p></li>
+<li><p>Alternatives have <code class="docutils literal notranslate"><span class="pre">kind</span></code>, the name of the type of the member they hold,
+<code class="docutils literal notranslate"><span class="pre">is(kind)</span></code> and <code class="docutils literal notranslate"><span class="pre">as(kind)</span></code>. Enums have <code class="docutils literal notranslate"><span class="pre">name</span></code>, and one static factory for
+each of their values, such as <code class="docutils literal notranslate"><span class="pre">Color.red()</span></code>.</p></li>
+<li><p>Every argument of a function of the program is passed by reference. To
+read back a number or a boolean that a function changes, such as a context
+argument of an action, pass an object <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">value</span> <span class="pre">}</span></code>. For an action
+<code class="docutils literal notranslate"><span class="pre">act</span> <span class="pre">counter(ctx</span> <span class="pre">Int</span> <span class="pre">total)</span> <span class="pre">-&gt;</span> <span class="pre">Counter</span></code> with a statement <code class="docutils literal notranslate"><span class="pre">act</span> <span class="pre">step(Int</span> <span class="pre">amount)</span></code>:</p></li>
+</ul>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">rl</span><span class="p">.</span><span class="nx">counter</span><span class="p">(</span><span class="nx">total</span><span class="p">);</span>
+<span class="nx">counter</span><span class="p">.</span><span class="nx">step</span><span class="p">(</span><span class="nx">total</span><span class="p">,</span><span class="w"> </span><span class="mf">4</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">total</span><span class="p">.</span><span class="nx">value</span><span class="p">);</span><span class="w"> </span><span class="c1">// 4</span>
+</pre></div>
+</div>
+<p>Functions with several overloads choose the one whose parameters accept
+the arguments. An integer selects an overload taking an <code class="docutils literal notranslate"><span class="pre">Int</span></code> before one
+taking a <code class="docutils literal notranslate"><span class="pre">Float</span></code>. Actions are methods of their frame class, together with
+their <code class="docutils literal notranslate"><span class="pre">can_</span></code> variants and <code class="docutils literal notranslate"><span class="pre">is_done</span></code>. Programs compiled with <code class="docutils literal notranslate"><span class="pre">&#64;classes</span></code> and
+<code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">learn</span></code> also get the action classes and the machine learning helpers,
+such as <code class="docutils literal notranslate"><span class="pre">enumerate</span></code>, <code class="docutils literal notranslate"><span class="pre">apply</span></code> and <code class="docutils literal notranslate"><span class="pre">to_observation_tensor</span></code>.</p>
+<p>Values created from JavaScript own their memory. <code class="docutils literal notranslate"><span class="pre">dispose()</span></code> frees them, as
+does a <code class="docutils literal notranslate"><span class="pre">using</span></code> declaration, and the garbage collector frees the ones that
+are never disposed. A value that was disposed, and the views into it, throw
+a <code class="docutils literal notranslate"><span class="pre">DisposedError</span></code>. Names that are reserved in JavaScript, or that would hide
+a member of the wrapper, get a trailing underscore, such as <code class="docutils literal notranslate"><span class="pre">typeof_</span></code> or
+<code class="docutils literal notranslate"><span class="pre">dispose_</span></code>. Frame variables that share a name are numbered: <code class="docutils literal notranslate"><span class="pre">bet</span></code>, <code class="docutils literal notranslate"><span class="pre">bet_2</span></code>.</p>
+</section>
+<section id="interop-with-unity-and-csharp">
+<h2>Interop with Unity and CSharp<a class="headerlink" href="#interop-with-unity-and-csharp" title="Link to this heading"></a></h2>
+<p>We have interoperability with CShpart and thus with Unity. Since unity heavily relies on reloading CSharp every time it changes to provide a scripting language like experience, we have added that ability to the wrapper exported for C# so that when Rulebook changes, the unity editor updates automatically.</p>
+<p>Unity integration requires a plugin in the editor to trigger the updates at the right times.</p>
+<p>You can checkout the Unity TicTacToe example where we have unity typesafelly accessing rulebook, and reloading rulebook at every change.
+Relevant files are:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/rl-language/rlc-unity-example/blob/master/Assets/Editor/OnRLFileChanged.cs">The editor script</a> that watches for changes in the rl files</p></li>
+<li><p><a class="reference external" href="https://github.com/rl-language/rlc-unity-example/blob/master/Assets/Scripts/Example.cs">The global script</a> that contains the game state.</p></li>
+<li><p><a class="reference external" href="https://github.com/rl-language/rlc-unity-example/blob/master/Assets/Scripts/BoardSlot.cs">The board slot</a> that knows how to trigger actions.</p></li>
+</ul>
+</section>
+<section id="interop-with-godot">
+<h2>Interop with godot<a class="headerlink" href="#interop-with-godot" title="Link to this heading"></a></h2>
+<p>Our large example <a class="reference internal" href="4hammer.html"><span class="std std-doc">4Hammer</span></a> shows interop with godot and cmake.</p>
+</section>
+<section id="interop-with-unreal">
+<h2>Interop with unreal<a class="headerlink" href="#interop-with-unreal" title="Link to this heading"></a></h2>
+<p>Unfortunately there is no way for an Unreal engine plugin to hook into the build system of Unreal. We have no way to package Rulebook in a way that can be hot reloaded from Unreal without the Unreal programmer providing some code themselves. For Unreal you have to start from the CPP interop and build from there.</p>
+</section>
+<section id="cmake">
+<h2>CMake<a class="headerlink" href="#cmake" title="Link to this heading"></a></h2>
+<p>The Python package installs a CMake package that compiles Rulebook files, with correct incremental builds when an imported file changes, and adds tests, fuzzers and game windows to a project. It needs CMake 3.21.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.21</span><span class="p">)</span>
+<span class="nb">project</span><span class="p">(</span><span class="s">MyGame</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">NONE</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">rlc</span><span class="w"> </span><span class="s">REQUIRED</span><span class="w"> </span><span class="s">PATHS</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/.venv/share/rlc/cmake"</span><span class="w"> </span><span class="s">NO_DEFAULT_PATH</span><span class="p">)</span>
+<span class="nb">enable_testing</span><span class="p">()</span>
+
+<span class="nb">rlc</span><span class="p">(</span><span class="s">game</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="s">OPTIMIZE</span><span class="w"> </span><span class="s">INPUT</span><span class="w"> </span><span class="s">src/game.rl</span><span class="w"> </span><span class="s">OUTPUT</span><span class="w"> </span><span class="s">libgame.so</span><span class="w"> </span><span class="s">HEADER</span><span class="w"> </span><span class="s">game.h</span><span class="w"> </span><span class="s">INCLUDES</span><span class="w"> </span><span class="s">src</span><span class="p">)</span>
+<span class="nb">rlc_add_test</span><span class="p">(</span><span class="s">rules</span><span class="w"> </span><span class="s">INPUT</span><span class="w"> </span><span class="s">tests/rules.rl</span><span class="w"> </span><span class="s">INCLUDES</span><span class="w"> </span><span class="s">src</span><span class="p">)</span>
+<span class="nb">rlc_add_fuzzer</span><span class="p">(</span><span class="s">fuzz</span><span class="w"> </span><span class="s">INPUT</span><span class="w"> </span><span class="s">tests/fuzz.rl</span><span class="w"> </span><span class="s">INCLUDES</span><span class="w"> </span><span class="s">src</span><span class="w"> </span><span class="s">RUNS</span><span class="w"> </span><span class="s">10000</span><span class="w"> </span><span class="s">MAX_LEN</span><span class="w"> </span><span class="s">900</span><span class="p">)</span>
+<span class="nb">rlc_add_pygame</span><span class="p">(</span><span class="s">play</span><span class="w"> </span><span class="s">INPUT</span><span class="w"> </span><span class="s">src/ui.rl</span><span class="w"> </span><span class="s">INCLUDES</span><span class="w"> </span><span class="s">src</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The environment does not have to be active: the compiler installed with the package is used, whatever is in <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. Relative inputs and <code class="docutils literal notranslate"><span class="pre">INCLUDES</span></code> are relative to the source directory, outputs to the binary directory.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rlc(&lt;target&gt;</span> <span class="pre">INPUT</span> <span class="pre">&lt;file&gt;</span> <span class="pre">...)</span></code> adds a target that writes the files you name:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OUTPUT</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>a program, a library with <code class="docutils literal notranslate"><span class="pre">SHARED</span></code>, an object file with <code class="docutils literal notranslate"><span class="pre">COMPILE</span></code>, a fuzzer with <code class="docutils literal notranslate"><span class="pre">FUZZ</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HEADER</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>the C header</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GODOT</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>the Godot wrapper</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GRAPH</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>the graph of the actions</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYTHON</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>the Python wrapper, and next to it the library <code class="docutils literal notranslate"><span class="pre">lib&lt;target&gt;_python</span></code> that it loads</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">OPTIMIZE</span></code> passes <code class="docutils literal notranslate"><span class="pre">-O2</span></code>, which also removes the checks of preconditions and array bounds. <code class="docutils literal notranslate"><span class="pre">DEBUG_INFO</span></code> passes <code class="docutils literal notranslate"><span class="pre">-g</span></code>, and <code class="docutils literal notranslate"><span class="pre">EXTRA_ARGS</span></code> anything else.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rlc_add_test(&lt;name&gt;</span> <span class="pre">INPUT</span> <span class="pre">&lt;file&gt;</span> <span class="pre">[INCLUDES</span> <span class="pre">&lt;dir&gt;...])</span></code> compiles a program with its checks and adds a test for <code class="docutils literal notranslate"><span class="pre">ctest</span></code>, which passes when the program returns 0.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rlc_add_fuzzer(&lt;name&gt;</span> <span class="pre">INPUT</span> <span class="pre">&lt;file&gt;</span> <span class="pre">[INCLUDES</span> <span class="pre">&lt;dir&gt;...]</span> <span class="pre">[RUNS</span> <span class="pre">&lt;n&gt;]</span> <span class="pre">[SEED</span> <span class="pre">&lt;n&gt;]</span> <span class="pre">[MAX_LEN</span> <span class="pre">&lt;n&gt;])</span></code> adds a target that builds and runs a fuzzer of the function <code class="docutils literal notranslate"><span class="pre">fuzz</span></code>. Without <code class="docutils literal notranslate"><span class="pre">RUNS</span></code> it runs until it finds a failure. It needs clang and its compiler-rt libraries. Set the CMake variable <code class="docutils literal notranslate"><span class="pre">RLC_CLANG</span></code> to use another clang than the one in <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rlc_add_pygame(&lt;name&gt;</span> <span class="pre">INPUT</span> <span class="pre">&lt;file&gt;</span> <span class="pre">[INCLUDES</span> <span class="pre">&lt;dir&gt;...])</span></code> adds the target <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code>, which shows a <a class="reference internal" href="game-interfaces.html"><span class="std std-doc">game interface</span></a> in a window, and <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-preview</span></code>, which draws it into <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.png</span></code> without a display. The game and its interface are only built again after a change.</p>
+<p>The installed tools are also the executables <code class="docutils literal notranslate"><span class="pre">rlc::rlc</span></code>, <code class="docutils literal notranslate"><span class="pre">rlc::learn</span></code>, <code class="docutils literal notranslate"><span class="pre">rlc::play</span></code> and <code class="docutils literal notranslate"><span class="pre">rlc::pygame</span></code>, for targets of your own. The Python tools take the path of the compiler:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_custom_target</span><span class="p">(</span><span class="s">train</span>
+<span class="w">    </span><span class="s">COMMAND</span><span class="w"> </span><span class="s">rlc::learn</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/src/game.rl"</span><span class="w"> </span><span class="s">--rlc</span><span class="w"> </span><span class="o">$&lt;</span><span class="nv">TARGET_FILE:rlc::rlc</span><span class="o">&gt;</span><span class="w"> </span><span class="s">-o</span><span class="w"> </span><span class="s">game.checkpoint</span>
+<span class="w">    </span><span class="s">USES_TERMINAL</span><span class="w"> </span><span class="s">VERBATIM</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <a class="reference external" href="https://github.com/rl-language/4Hammer/blob/master/CMakeLists.txt">godot plugin CMake file</a> of 4Hammer is a larger example.</p>
+<section id="changes-from-0-5-0">
+<h3>Changes from 0.5.0<a class="headerlink" href="#changes-from-0-5-0" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">OUTPUT</span></code> is no longer always optimized. Add <code class="docutils literal notranslate"><span class="pre">OPTIMIZE</span></code> to keep <code class="docutils literal notranslate"><span class="pre">-O2</span></code>.</p></li>
+<li><p>The library of <code class="docutils literal notranslate"><span class="pre">PYTHON</span></code> is called <code class="docutils literal notranslate"><span class="pre">lib&lt;target&gt;_python</span></code> instead of <code class="docutils literal notranslate"><span class="pre">lib</span></code>, so that wrappers can share a directory, and <code class="docutils literal notranslate"><span class="pre">OPTIMIZE</span></code> applies to it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FUZ</span></code>, which did nothing, is now <code class="docutils literal notranslate"><span class="pre">FUZZ</span></code>. Unknown arguments are errors.</p></li>
+<li><p>A target cannot have the name of its output, which was never built.</p></li>
+</ul>
+</section>
+</section>
+<section id="cross-compiling">
+<h2>Cross compiling<a class="headerlink" href="#cross-compiling" title="Link to this heading"></a></h2>
+<p>Cross compiling is possible but requires the user to compile the native standard library of the language for every target platform. This is trivial because the entirety of the native standard library is 200 lines long and relies on a couple of libc functions only. The source file of standard library is shipped with the headers of the compiler too, so you can just include it in another cpp library of your tool and you are done. RLC accepts the triple of the target platform.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="building.html" class="btn btn-neutral float-left" title="Build and test RLC from source" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="language-reference.html" class="btn btn-neutral float-right" title="Rulebook language reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,301 @@
+# ui.ui_value
+
+The numbers that a click passes to an action, such as the position of the
+square that was clicked. `ui.scene` imports this.
+
+```rlc
+import ui.ui_value
+```
+
+It also imports [`ui.emitter`](../ui/emitter.md), [`ui.signatures`](../ui/signatures.md).
+
+[Source](https://github.com/rl-language/rlc/blob/master/stdlib/ui/ui_value.rl)
+
+## UIValue
+
+```rlc
+trait<T> UIValue:
+    fun<G, Language L> value_code(Emitter<G, L> out, T value) -> ValueCode
+```
+
+A number that you pass to an action or to a function: a `Constant`, the
+position of what was clicked, or what is `Selected`.
+
+`value_code` returns the text that computes the number in the generated
+interface. In Python:
+
+- `Constant<1>` gives `1`
+- the I of `for<I> Game.units[I]` gives `self.indices[0]`
+- `Add<I, Constant<1>>` gives `self.indices[0] + 1`
+- `Selected<"unit">` gives `selected(state, "unit")`.
+
+A click on a unit with `OnClick<GameHeal, I, Constant<1>>` then runs
+`unit = self.indices[0]` and `amount = 1`.
+
+You only write a `value_code` to add a kind of number of your own. The one in the
+example is the double of another number.
+
+**Example:**
+
+```rl
+cls<UIValue A> Double:
+    A number
+
+fun<G, Language L, A> value_code(Emitter<G, L> out, Double<A> value) -> ValueCode:
+    let number = given_code(out, value.number)
+    number.code = "2 * ("s + number.code + ")"s
+    return number
+```
+
+**Satisfied by:** [`Add`](#add), [`Call`](#call), [`Constant`](#constant), [`OwnValue`](#ownvalue), [`Selected`](#selected).
+
+## Constant
+
+```rlc
+cls<Int N> Constant
+```
+
+Always the same number. For a `Bool` write 0 or 1, and for an enum the
+position of the value.
+
+**Example:**
+
+```rl
+map simulation_events:
+    for<I> Game.units[I] -> OnClick<GameHeal, I, Constant<1>>
+```
+
+**Satisfies:** [`UIValue`](#uivalue).
+
+## PathIndex
+
+```rlc
+cls<T, Int N> PathIndex
+```
+
+The position of an element in its list, starting from 0. You do not write
+it: `for<I>` makes it, and `I` is its name. `N` is 0 for the outermost list,
+so in the example `Y` is `PathIndex<Int, 0>` and `X` is `PathIndex<Int, 1>`.
+
+**Example:**
+
+```rl
+map simulation_events:
+    for<X, Y> Game.board[Y][X] -> OnClick<GameMark, X, Y>
+```
+
+## Get
+
+```rlc
+cls<Exactly<PathIndex> I, StringLiteral Name> Get:
+    I index
+```
+
+A field of the clicked element. Use it when the action needs something other
+than the position. In the example, `pick` gets the `id` of the unit.
+
+**Example:**
+
+```rl
+map simulation_events:
+    for<I> Game.units[I] -> OnClick<GamePick, Get<I, "id">>
+```
+
+## Add
+
+```rlc
+cls<UIValue A, UIValue B> Add:
+    A left
+    B right
+```
+
+The sum of two numbers. In the example, the units are counted from 1.
+
+**Example:**
+
+```rl
+map simulation_events:
+    for<I> Game.units[I] -> OnClick<GamePick, Add<I, Constant<1>>>
+```
+
+**Satisfies:** [`UIValue`](#uivalue).
+
+## Selected
+
+```rlc
+cls<StringLiteral Name> Selected
+```
+
+What the player selected with a `Select` of the same name. While nothing is
+selected, the action is not legal.
+
+**Example:**
+
+```rl
+map argument:
+    GameHeal.unit -> Selected<"unit">
+
+map simulation_events:
+    for<I> Game.units[I] -> OnClick<Select<"unit">, I>
+```
+
+**Satisfies:** [`UIValue`](#uivalue).
+
+## Call
+
+```rlc
+cls<Function F, UIValue... Args> Call:
+    Args args...
+```
+
+What a function returns. The function takes the game and the numbers after
+it, and returns an `Int`. In the example, a click gives a unit all the
+health it lacks.
+
+If the function has a precondition, the click does nothing while it is
+false.
+
+**Example:**
+
+```rl
+fun missing_health(Game game, Int unit) -> Int:
+    return 10 - game.units[unit].health
+
+map simulation_events:
+    for<I> Game.units[I] -> OnClick<GameHeal, I, Call<missing_health, I>>
+```
+
+**Satisfies:** [`UIValue`](#uivalue).
+
+## Functions
+
+```rlc
+fun<G, Language L> known_code(Emitter<G, L> out, String code) -> ValueCode
+```
+
+Returns a number that always has a value.
+
+```rlc
+fun<G, Language L> optional_code(Emitter<G, L> out, String code) -> ValueCode
+```
+
+Returns a number that has no value at times.
+
+```rlc
+fun<G, Language L, V> any_code(Emitter<G, L> out, V value) -> ValueCode
+```
+
+Returns how the interface computes a value, whose type is a `UIValue`.
+
+```rlc
+fun<G, Language L, V> given_code(Emitter<G, L> out, V value) -> ValueCode
+```
+
+As `any_code`, for a value that is not that of a button.
+
+```rlc
+fun<G, Language L, Int N> value_code(Emitter<G, L> out, Constant<N> value) -> ValueCode
+fun<G, Language L, Int N> value_code(
+    Emitter<G, L> out,
+    PathIndex<Int, N> value
+) -> ValueCode
+fun<G, Language L, Int N, StringLiteral Name> value_code(
+    Emitter<G, L> out,
+    Get<PathIndex<Int, N>, Name> value
+) -> ValueCode
+fun<G, Language L, A, B> value_code(Emitter<G, L> out, Add<A, B> value) -> ValueCode
+fun<G, Language L, StringLiteral Name> value_code(
+    Emitter<G, L> out,
+    Selected<Name> value
+) -> ValueCode
+fun<G, Language L, Function F, Args...> value_code(
+    Emitter<G, L> out,
+    Call<F, Args...> value
+) -> ValueCode
+```
+
+## The arguments of buttons
+
+### OwnValue
+
+```rlc
+cls OwnValue
+```
+
+Makes a button for each value of an argument. An argument without a rule
+already does this. You only need it to undo a more general rule: in the
+example, arguments of type `Paint` are always 0, except the one of
+`GamePaint`.
+
+**Example:**
+
+```rl
+map argument:
+    Paint -> Constant<0>
+    GamePaint.color -> OwnValue
+```
+
+**Satisfies:** [`UIValue`](#uivalue).
+
+### argument
+
+```rlc
+map argument -> UIValue:
+    for<T> T -> OwnValue
+```
+
+Where a button takes the arguments of an action from. Write a rule for one
+argument, or for every argument of a type. An argument without a rule gets a
+button for each of its values. `ActionSpots` uses these rules too.
+
+**Example:**
+
+```rl
+map argument:
+    Paint -> Constant<0>
+    GameHeal.unit -> Selected<"unit">
+    GameHeal.amount -> Constant<1>
+```
+
+If an argument is a class, write a rule for each of its fields, such as
+`GameMove.position.x`.
+
+### Titles
+
+```rlc
+cls<Int Count, StringLiteral[Count] Names> Titles:
+    Vector<String> names
+```
+
+Names for the values of an argument, starting from the smallest. The rules
+of `value_titles` give them.
+
+#### Methods of Titles
+
+```rlc
+fun init()
+```
+
+### value_titles
+
+```rlc
+map value_titles -> Exactly<Titles>:
+    for<T> T -> Titles<[]>
+```
+
+The names of the values of an argument, on the buttons. Write a rule for one
+argument, or for every argument of a type. Without a rule, you see the name of
+an enum value, "no" and "yes" for a `Bool`, and the number for a `BInt`.
+
+**Example:**
+
+```rl
+map value_titles:
+    GamePaint.color -> Titles<["warm", "cold"]>
+```
+
+### Functions
+
+```rlc
+fun<G, Language L> value_code(Emitter<G, L> out, OwnValue value) -> ValueCode
+```

@@ -1,0 +1,654 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ui.emitter &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ui.interface" href="interface.html" />
+    <link rel="prev" title="ui.emittable" href="emittable.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">serialization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">User interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="scene.html">ui.scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="drawable.html">ui.drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="event.html">ui.event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ui_value.html">ui.ui_value</a></li>
+<li class="toctree-l3"><a class="reference internal" href="theme.html">ui.theme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emittable.html">ui.emittable</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ui.emitter</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#language">Language</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#child">Child</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#emitted">Emitted</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#valuecode">ValueCode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#resolvedclick">ResolvedClick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scenetarget">SceneTarget</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#eventmatch">EventMatch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#emitter">Emitter</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="interface.html">ui.interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_shown.html">ui.emit_shown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_parts.html">ui.emit_parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_actions.html">ui.emit_actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_animations.html">ui.emit_animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clicks.html">ui.clicks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signatures.html">ui.signatures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="values.html">ui.values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inspect.html">ui.inspect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pygame_entry.html">ui.pygame_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="canvas_entry.html">ui.canvas_entry</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../action.html">action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bounded_arg.html">bounded_arg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn.html">learn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Standard library</a></li>
+          <li class="breadcrumb-item"><a href="index.html">User interfaces</a></li>
+      <li class="breadcrumb-item active">ui.emitter</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/stdlib/ui/emitter.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ui-emitter">
+<h1>ui.emitter<a class="headerlink" href="#ui-emitter" title="Link to this heading"></a></h1>
+<p>The source of an interface while it is written: a class for each distinct
+widget, in Python for pygame or in JavaScript for a browser.</p>
+<p>A widget (see <code class="docutils literal notranslate"><span class="pre">ui.emittable</span></code>) writes the fields and the methods of its class
+with the functions here. They write the syntax of the language, so most
+widgets are the same for both:</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">let</span> <span class="n">made</span> <span class="o">=</span> <span class="n">widget_class</span><span class="p">(</span><span class="s2">"Ring"</span><span class="n">s</span><span class="p">,</span> <span class="s2">"ring"</span><span class="n">s</span><span class="p">)</span>
+<span class="n">add_field</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">made</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">,</span> <span class="n">to_string</span><span class="p">(</span><span class="nc">C</span><span class="p">.</span><span class="n">radius</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>This is <code class="docutils literal notranslate"><span class="pre">radius</span> <span class="pre">=</span> <span class="pre">20</span></code> in Python and <code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">radius</span> <span class="pre">=</span> <span class="pre">20;</span></code> in JavaScript.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">emitter</span>
+</pre></div>
+</div>
+<p>It also imports <a class="reference internal" href="../string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>, <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="../diagnostics.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">diagnostics</span></code></span></a>, <a class="reference internal" href="../enum_utils.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enum_utils</span></code></span></a>, <a class="reference internal" href="theme.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.theme</span></code></span></a>, <a class="reference internal" href="values.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.values</span></code></span></a>.</p>
+<p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/ui/emitter.rl">Source</a></p>
+<section class="rl-type rl-enum" id="language">
+<h2>Language<a class="headerlink" href="#language" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">enum</span> <span class="nc">Language</span><span class="p">:</span>
+    <span class="n">python</span>
+    <span class="n">javascript</span>
+</pre></div>
+</div>
+<p>The languages in which an interface can be written.</p>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>, <a class="reference internal" href="../enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="child">
+<h2>Child<a class="headerlink" href="#child" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Child</span><span class="p">:</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">attribute</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">name</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">access</span>
+</pre></div>
+</div>
+<p>A widget inside of another: the attribute that holds it, its class, and the
+fields that lead from the value of its parent to its own, as
+<code class="docutils literal notranslate"><span class="pre">turn_count.value</span></code>, or nothing for the same value.</p>
+</section>
+<section class="rl-type rl-cls" id="emitted">
+<h2>Emitted<a class="headerlink" href="#emitted" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Emitted</span><span class="p">:</span>
+    <a href="#child"><span class="nc">Child</span></a> <span class="n">child</span>
+    <span class="nc">Bool</span> <span class="n">pending</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">base</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">body</span>
+    <span class="c1"># a text that names the class better than its path, as "End move"</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">caption</span>
+</pre></div>
+</div>
+<p>The class of a widget. While it is <code class="docutils literal notranslate"><span class="pre">pending</span></code> it is still to be declared, with
+<code class="docutils literal notranslate"><span class="pre">base</span></code> and <code class="docutils literal notranslate"><span class="pre">body</span></code>.</p>
+</section>
+<section class="rl-type rl-cls" id="valuecode">
+<h2>ValueCode<a class="headerlink" href="#valuecode" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ValueCode</span><span class="p">:</span>
+    <span class="c1"># the text, as `self.indices[0]`</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">code</span>
+    <span class="c1"># The number can be missing, as `Selected` while nothing is selected. A click</span>
+    <span class="c1"># does nothing then.</span>
+    <span class="nc">Bool</span> <span class="n">optional</span>
+    <span class="c1"># it is an `OwnValue`: each button has its own number</span>
+    <span class="nc">Bool</span> <span class="n">own</span>
+</pre></div>
+</div>
+<p>How the interface computes a number, as <code class="docutils literal notranslate"><span class="pre">value_code</span></code> returns it.</p>
+</section>
+<section class="rl-type rl-cls" id="resolvedclick">
+<h2>ResolvedClick<a class="headerlink" href="#resolvedclick" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ResolvedClick</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">button</span>
+    <span class="c1"># the action, or the function that returns it, or the selection</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span>
+    <span class="nc">Bool</span> <span class="n">returned</span>
+    <span class="nc">Bool</span> <span class="n">select</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ValueCode</span><span class="o">&gt;</span> <span class="n">arguments</span>
+    <span class="c1"># The numbers that the action receives, in order: the values that each can</span>
+    <span class="c1"># have, its path from the action, as position.x, and a name for it that can</span>
+    <span class="c1"># be a variable.</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ValueRange</span><span class="o">&gt;</span> <span class="n">ranges</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Bool</span><span class="o">&gt;</span> <span class="n">booleans</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">paths</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">fields</span>
+    <span class="c1"># another click with the same button comes first, and this one is made</span>
+    <span class="c1"># only when that one is not legal, as FirstLegal says</span>
+    <span class="nc">Bool</span> <span class="n">alternative</span>
+</pre></div>
+</div>
+<p>A click on a widget, checked: the button of the mouse, where 0 is the mouse
+over the widget, and what it does.</p>
+</section>
+<section class="rl-type rl-cls" id="scenetarget">
+<h2>SceneTarget<a class="headerlink" href="#scenetarget" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">SceneTarget</span><span class="p">:</span>
+    <span class="nc">StringLiteral</span> <span class="n">widget</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ResolvedClick</span><span class="o">&gt;</span> <span class="n">clicks</span>
+</pre></div>
+</div>
+<p>A widget that takes clicks, which <code class="docutils literal notranslate"><span class="pre">ui.inspect</span></code> lists.</p>
+</section>
+<section class="rl-type rl-cls" id="eventmatch">
+<h2>EventMatch<a class="headerlink" href="#eventmatch" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">EventMatch</span><span class="p">:</span>
+    <span class="nc">StringLiteral</span> <span class="n">location</span>
+    <span class="nc">StringLiteral</span> <span class="n">simulation</span>
+    <span class="nc">Bool</span> <span class="n">found</span>
+    <span class="nc">StringLiteral</span> <span class="n">first</span>
+</pre></div>
+</div>
+<p>A rule of <code class="docutils literal notranslate"><span class="pre">simulation_events</span></code> that looks for its widget.</p>
+</section>
+<section class="rl-type rl-cls" id="emitter">
+<h2>Emitter<a class="headerlink" href="#emitter" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="nc">Emitter</span><span class="p">:</span>
+    <span class="c1"># the declared classes, children first</span>
+    <span class="nc">String</span> <span class="n">module</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">keys</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">names</span>
+    <span class="c1"># what each name was made from, to number the next one</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">suggestions</span>
+    <span class="c1"># the element of each enclosing collection, as the language reads it, and</span>
+    <span class="c1"># its fields that are numbers, which Get reads</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">elements</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;&gt;</span> <span class="n">element_fields</span>
+    <span class="c1"># whether the functions of the next Placed take the indices of those too</span>
+    <span class="nc">Bool</span> <span class="n">every_index</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">EventMatch</span><span class="o">&gt;</span> <span class="n">matches</span>
+    <span class="c1"># the rules that errors point at</span>
+    <span class="nc">StringLiteral</span> <span class="n">scene_location</span>
+    <span class="nc">StringLiteral</span> <span class="n">event_location</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">SceneTarget</span><span class="o">&gt;</span> <span class="n">targets</span>
+</pre></div>
+</div>
+<p>The interface of the game G, in the language L.</p>
+<section id="functions-on-emitter">
+<h3>Functions on Emitter<a class="headerlink" href="#functions-on-emitter" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">is_python</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether the interface is written in Python.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">either</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">python</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">javascript</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">python</span></code> or <code class="docutils literal notranslate"><span class="pre">javascript</span></code>, whichever the interface is written in.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">record_target</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">widget</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ResolvedClick</span><span class="o">&gt;</span> <span class="n">clicks</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Lists a widget among those that take clicks.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">quoted</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">quoted</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">text</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>A text between double quotes, as both languages read it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">comma_separated</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="../string.html#id1"><span class="nc">String</span></a><span class="o">&gt;</span> <span class="n">parts</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Joins texts with commas.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">list_code</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="../string.html#id1"><span class="nc">String</span></a><span class="o">&gt;</span> <span class="n">parts</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">texts_code</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="../string.html#id1"><span class="nc">String</span></a><span class="o">&gt;</span> <span class="n">texts</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>A list of texts, as <code class="docutils literal notranslate"><span class="pre">[&quot;a&quot;,</span> <span class="pre">&quot;b&quot;]</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">bool_code</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">Bool</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">tuple_code</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="../string.html#id1"><span class="nc">String</span></a><span class="o">&gt;</span> <span class="n">parts</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>A few values together: <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b)</span></code> in Python and <code class="docutils literal notranslate"><span class="pre">[a,</span> <span class="pre">b]</span></code> in JavaScript.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">pair_code</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">first</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">second</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">color_code</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="theme.html#color"><span class="nc">Color</span></a> <span class="n">color</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>A color: its name, its numbers, or nothing for that of the theme.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">add_entry</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">entries</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span>
+    <span class="nc">String</span> <span class="n">code</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Adds <code class="docutils literal notranslate"><span class="pre">name</span></code> to the entries of a <code class="docutils literal notranslate"><span class="pre">dictionary_code</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">add_color</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">entries</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span>
+    <a href="theme.html#color"><span class="nc">Color</span></a> <span class="n">color</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>As <code class="docutils literal notranslate"><span class="pre">add_entry</span></code>, for a color that is not that of the theme.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">dictionary_code</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="../string.html#id1"><span class="nc">String</span></a><span class="o">&gt;</span> <span class="n">entries</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">root_code</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The state of the game.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">index_code</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">position</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The position of the element shown, in the collection number <code class="docutils literal notranslate"><span class="pre">position</span></code>
+around the widget, starting from the outermost.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">choice_code</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">position</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The value of the argument number <code class="docutils literal notranslate"><span class="pre">position</span></code> that a target of ActionSpots
+stands for.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">array_element</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">array</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">index</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">vector_element</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">vector</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">index</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">helper_call</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">helper</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">arguments</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">String</span>
+</pre></div>
+</div>
+<p>A call of <code class="docutils literal notranslate"><span class="pre">helper</span></code>, a function of the runtimes, with the function <code class="docutils literal notranslate"><span class="pre">name</span></code> of
+the game.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">call_code</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">arguments</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">String</span>
+</pre></div>
+</div>
+<p>The number that a function of the game returns, which is missing when the
+function cannot be called or an argument is missing.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">result_code</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">arguments</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">String</span>
+</pre></div>
+</div>
+<p>What a function of the game returns, when it is not a number.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">widget_class</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">base</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">attribute</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="#emitted"><span class="nc">Emitted</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">widget_class</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">base</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">attribute</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+<p>Starts the class of a widget. <code class="docutils literal notranslate"><span class="pre">base</span></code> is a class of the runtimes,
+rlc.pygame_ui.base and ui/canvas/base.mjs, and <code class="docutils literal notranslate"><span class="pre">attribute</span></code> is what the class
+around it calls the widget.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">field_text</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">code</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">add_field</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="#emitted"><span class="nc">Emitted</span></a> <span class="n">made</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">code</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Adds a field to a class.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">add_text</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="#emitted"><span class="nc">Emitted</span></a> <span class="n">made</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Adds methods, or other text, to a class, after a blank line.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">gen</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">python_method</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">parameters</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">code</span>
+<span class="p">)</span>
+<span class="kn">gen</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">javascript_method</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">parameters</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">code</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">add_method</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="#emitted"><span class="nc">Emitted</span></a> <span class="n">made</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">parameters</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">code</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Adds a method that returns <code class="docutils literal notranslate"><span class="pre">code</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">child_code</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="#child"><span class="nc">Child</span></a> <span class="n">child</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">named_child_code</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="#child"><span class="nc">Child</span></a> <span class="n">child</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">add_children</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="#emitted"><span class="nc">Emitted</span></a> <span class="n">made</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="#child"><span class="nc">Child</span></a><span class="o">&gt;</span> <span class="n">children</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Adds the field with the widgets inside of a class.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">gen</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">python_class</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">name</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">base</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">doc</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">body</span>
+<span class="p">)</span>
+<span class="kn">gen</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">javascript_class</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">name</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">base</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">doc</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">body</span>
+<span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">is_declared</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">declare</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="#emitted"><span class="nc">Emitted</span></a> <span class="n">made</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">suggested</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">doc</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+<p>Declares the class of a widget, as <code class="docutils literal notranslate"><span class="pre">suggested</span></code> or with a number after it, or
+finds one with the same base and body. A class that adds nothing to its base
+is the base.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">upper</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">Byte</span> <span class="n">c</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Byte</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">lower</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">Byte</span> <span class="n">c</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Byte</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">camel_case</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>EndMove for “End move” or “end_move”</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">snake_case</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>end_move for “End move”</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">short_name</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The name of a type up to its template arguments: Grid for Grid&lt;3&gt;.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">joined</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">first</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">second</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">turn_count.value</span></code> for the field turn_count followed by value.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">contains</span><span class="p">(</span>
+    <a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">names</span><span class="p">,</span>
+    <span class="nc">String</span> <span class="n">name</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">trimmed</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Returns the text without the new lines at the end.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="emittable.html" class="btn btn-neutral float-left" title="ui.emittable" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="interface.html" class="btn btn-neutral float-right" title="ui.interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

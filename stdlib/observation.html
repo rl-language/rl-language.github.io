@@ -1,0 +1,481 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>observation &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=efe4656f" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="python" href="python.html" />
+    <link rel="prev" title="none" href="none.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Standard library</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="algorithms/index.html">algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/index.html">math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="serialization/index.html">serialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui/index.html">User interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="action.html">action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bounded_arg.html">bounded_arg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enum_utils.html">enum_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hidden.html">hidden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="learn.html">learn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine_learning.html">machine_learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="none.html">none</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">observation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#tensorable">Tensorable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#customtensorwarnings">CustomTensorWarnings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#functions">Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="range.html">range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rng.html">rng</a></li>
+<li class="toctree-l2"><a class="reference internal" href="string.html">string</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Standard library</a></li>
+      <li class="breadcrumb-item active">observation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/stdlib/observation.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="observation">
+<h1>observation<a class="headerlink" href="#observation" title="Link to this heading"></a></h1>
+<p>Turning values into the numbers that machine learning observes.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="n">to_observation_tensor</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="c1"># what the first player sees</span>
+</pre></div>
+</div>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">observation</span>
+</pre></div>
+</div>
+<p>It also imports <a class="reference internal" href="collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>, <a class="reference internal" href="bounded_arg.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">bounded_arg</span></code></span></a>, <a class="reference internal" href="enum_utils.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enum_utils</span></code></span></a>, <a class="reference internal" href="enumeration.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enumeration</span></code></span></a>, <a class="reference internal" href="hidden.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">hidden</span></code></span></a>, <a class="reference internal" href="math/numeric.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">math.numeric</span></code></span></a>, <a class="reference internal" href="serialization/print.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.print</span></code></span></a>.</p>
+<p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/observation.rl">Source</a></p>
+<section class="rl-type rl-trait" id="tensorable">
+<h2>Tensorable<a class="headerlink" href="#tensorable" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Tensorable</span><span class="p">:</span>
+  <span class="kn">fun</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span><span class="nc">T</span> <span class="n">obj</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">counter</span><span class="p">)</span>
+  <span class="kn">fun</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><span class="nc">T</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>A type that chooses how machine learning observes it.
+<code class="docutils literal notranslate"><span class="pre">size_as_observation_tensor</span></code> returns how many numbers it takes, which must
+not depend on the value. <code class="docutils literal notranslate"><span class="pre">write_in_observation_tensor</span></code> writes that many from
+<code class="docutils literal notranslate"><span class="pre">counter</span></code> on, and moves <code class="docutils literal notranslate"><span class="pre">counter</span></code> after them. They should be from -1 to 1,
+and one-hot when they stand for a choice. <code class="docutils literal notranslate"><span class="pre">observer_id</span></code> is the player that
+observes, for what is not shown to everyone.</p>
+<p>Types that do not implement it are observed through their fields.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="bounded_arg.html#bint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BInt</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Bool</span></code>, <a class="reference internal" href="collections/vector.html#boundedvector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BoundedVector</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Byte</span></code>, <a class="reference internal" href="rng.html#configure-rng"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ConfigureRNG</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Float</span></code>, <a class="reference internal" href="hidden.html#id1"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Hidden</span></code></span></a>, <a class="reference internal" href="hidden.html#hiddeninformation"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">HiddenInformation</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Int</span></code>, <a class="reference internal" href="bounded_arg.html#linearlydistributedint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LinearlyDistributedInt</span></code></span></a>, <a class="reference internal" href="rng.html#id1"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RNG</span></code></span></a>, <a class="reference internal" href="collections/vector.html#vector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Vector</span></code></span></a>.</p>
+</section>
+<section class="rl-type rl-trait" id="customtensorwarnings">
+<h2>CustomTensorWarnings<a class="headerlink" href="#customtensorwarnings" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">CustomTensorWarnings</span><span class="p">:</span>
+  <span class="kn">fun</span> <span class="n">tensorable_warning</span><span class="p">(</span><span class="nc">T</span> <span class="n">x</span><span class="p">,</span> <a href="string.html#id1"><span class="nc">String</span></a> <span class="n">out</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="string.html#id1"><span class="nc">String</span></a><span class="o">&gt;</span> <span class="n">context</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A type that warns when machine learning would not observe it, or that looks
+for such types in its elements. <code class="docutils literal notranslate"><span class="pre">context</span></code> has the names of the fields that
+lead to <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="collections/vector.html#boundedvector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BoundedVector</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Float</span></code>, <code class="docutils literal notranslate"><span class="pre">Int</span></code>, <a class="reference internal" href="collections/vector.html#vector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Vector</span></code></span></a>.</p>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">write_zeros_in_observation_tensor</span><span class="p">(</span><span class="nc">Int</span> <span class="n">count</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes <code class="docutils literal notranslate"><span class="pre">count</span></code> zeros from <code class="docutils literal notranslate"><span class="pre">index</span></code> on and moves <code class="docutils literal notranslate"><span class="pre">index</span></code> after them. Whatever
+has nothing to show must still fill the room that size_as_observation_tensor
+declares: the tensor can hold the observation of another player.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span>
+    <span class="nc">Int</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">min</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">max</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes <code class="docutils literal notranslate"><span class="pre">value</span></code> as a one-hot vector: a number for each value from <code class="docutils literal notranslate"><span class="pre">min</span></code> to
+<code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">-</span> <span class="pre">1</span></code>, all of them 0 but that of <code class="docutils literal notranslate"><span class="pre">value</span></code>, which is 1.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span>
+    <span class="nc">Int</span> <span class="n">obj</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes nothing. What an Int without bounds means is not known, so it is not
+observed, and <code class="docutils literal notranslate"><span class="pre">tensorable_warning</span></code> tells it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><span class="nc">Int</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>An Int is not observed.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span>
+    <span class="nc">Float</span> <span class="n">obj</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes nothing, as for an Int.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><span class="nc">Float</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>A Float is not observed.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span>
+    <span class="nc">Bool</span> <span class="n">obj</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes 1 for true and 0 for false.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><span class="nc">Bool</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>A Bool is a number.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span>
+    <span class="nc">Byte</span> <span class="n">obj</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes a one-hot vector.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><span class="nc">Byte</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>A Byte has 256 values.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">X</span><span class="o">&gt;</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span>
+    <span class="nc">T</span><span class="p">[</span><span class="nc">X</span><span class="p">]</span> <span class="n">obj</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes the elements one after the other.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">X</span><span class="o">&gt;</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><span class="nc">T</span><span class="p">[</span><span class="nc">X</span><span class="p">]</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>An array takes the room of all of its elements.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes nothing, because a Vector can have any size. Use a <code class="docutils literal notranslate"><span class="pre">BoundedVector</span></code>
+for what must be observed.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>A Vector is not observed.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">max_size</span><span class="o">&gt;</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span>
+    <a href="collections/vector.html#boundedvector"><span class="nc">BoundedVector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="n">max_size</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes the elements one after the other, and zeros for those that are
+missing up to <code class="docutils literal notranslate"><span class="pre">max_size</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">max_size</span><span class="o">&gt;</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><a href="collections/vector.html#boundedvector"><span class="nc">BoundedVector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="n">max_size</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>A BoundedVector always takes the room of <code class="docutils literal notranslate"><span class="pre">max_size</span></code> elements.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="n">min</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span>
+    <a href="bounded_arg.html#bint"><span class="nc">BInt</span></a><span class="o">&lt;</span><span class="n">min</span><span class="p">,</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes a one-hot vector.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="n">min</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><a href="bounded_arg.html#bint"><span class="nc">BInt</span></a><span class="o">&lt;</span><span class="n">min</span><span class="p">,</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>A BInt has a number for each of its values.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="n">min</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span>
+    <a href="bounded_arg.html#linearlydistributedint"><span class="nc">LinearlyDistributedInt</span></a><span class="o">&lt;</span><span class="n">min</span><span class="p">,</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes a number, which is -0.5 for <code class="docutils literal notranslate"><span class="pre">min</span></code> and less than 0.5 for all the
+others.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="n">min</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span>
+    <a href="bounded_arg.html#linearlydistributedint"><span class="nc">LinearlyDistributedInt</span></a><span class="o">&lt;</span><span class="n">min</span><span class="p">,</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">obj</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>A LinearlyDistributedInt is a single number.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span>
+    <a href="hidden.html#id1"><span class="nc">Hidden</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes nothing, whoever observes.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><a href="hidden.html#id1"><span class="nc">Hidden</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>What is hidden takes no room.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">write_in_observation_tensor</span><span class="p">(</span>
+    <a href="hidden.html#hiddeninformation"><span class="nc">HiddenInformation</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes the value for the players that see it, and zeros for the others.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">size_as_observation_tensor</span><span class="p">(</span><a href="hidden.html#hiddeninformation"><span class="nc">HiddenInformation</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The room of the value, whether it is visible or not.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">to_observation_tensor</span><span class="p">(</span><span class="nc">T</span> <span class="n">obj</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes in <code class="docutils literal notranslate"><span class="pre">output</span></code> what the player <code class="docutils literal notranslate"><span class="pre">observer_id</span></code> sees of <code class="docutils literal notranslate"><span class="pre">obj</span></code>. <code class="docutils literal notranslate"><span class="pre">output</span></code>
+must already have room for the <code class="docutils literal notranslate"><span class="pre">observation_tensor_size</span></code> of <code class="docutils literal notranslate"><span class="pre">obj</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">to_observation_tensor</span><span class="p">(</span>
+    <span class="nc">T</span> <span class="n">obj</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">written_bytes</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The same, from the position <code class="docutils literal notranslate"><span class="pre">written_bytes</span></code> on, which is moved after what is
+written. In spite of its name it counts numbers.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">to_observation_tensor</span><span class="p">(</span><span class="nc">T</span> <span class="n">obj</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">observer_id</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Float</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Returns what the player <code class="docutils literal notranslate"><span class="pre">observer_id</span></code> sees of <code class="docutils literal notranslate"><span class="pre">obj</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">observation_tensor_size</span><span class="p">(</span><span class="nc">T</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>How many numbers the observation of <code class="docutils literal notranslate"><span class="pre">obj</span></code> takes. It does not depend on its
+value.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">tensorable_warning</span><span class="p">(</span><span class="nc">Int</span> <span class="n">x</span><span class="p">,</span> <span class="nc">String</span> <span class="n">out</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">context</span><span class="p">)</span>
+<span class="kn">fun</span> <span class="n">tensorable_warning</span><span class="p">(</span><span class="nc">Float</span> <span class="n">x</span><span class="p">,</span> <span class="nc">String</span> <span class="n">out</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">context</span><span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">tensorable_warning</span><span class="p">(</span><span class="nc">OwningPtr</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">x</span><span class="p">,</span> <span class="nc">String</span> <span class="n">out</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">context</span><span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">size</span><span class="o">&gt;</span> <span class="n">tensorable_warning</span><span class="p">(</span><span class="nc">T</span><span class="p">[</span><span class="n">size</span><span class="p">]</span> <span class="n">x</span><span class="p">,</span> <span class="nc">String</span> <span class="n">out</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">context</span><span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">max_size</span><span class="o">&gt;</span> <span class="n">tensorable_warning</span><span class="p">(</span>
+    <a href="collections/vector.html#boundedvector"><span class="nc">BoundedVector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="n">max_size</span><span class="o">&gt;</span> <span class="n">x</span><span class="p">,</span>
+    <span class="nc">String</span> <span class="n">out</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">context</span>
+<span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">tensorable_warning</span><span class="p">(</span><a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">x</span><span class="p">,</span> <span class="nc">String</span> <span class="n">out</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">context</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends to <code class="docutils literal notranslate"><span class="pre">out</span></code> that values of this type are not observed. The elements of
+arrays and bounded vectors are checked instead of them.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">to_observation_tensor_warnings</span><span class="p">(</span><span class="nc">T</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Returns the fields of <code class="docutils literal notranslate"><span class="pre">obj</span></code> that machine learning does not observe, and why,
+or an empty string if there are none. Wrap in <code class="docutils literal notranslate"><span class="pre">Hidden</span></code> what is left out on
+purpose.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">emit_observation_tensor_warnings</span><span class="p">(</span><span class="nc">T</span> <span class="n">obj</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Prints what <code class="docutils literal notranslate"><span class="pre">to_observation_tensor_warnings</span></code> returns, if there is something.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="none.html" class="btn btn-neutral float-left" title="none" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="python.html" class="btn btn-neutral float-right" title="python" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

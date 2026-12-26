@@ -1,0 +1,524 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abstract Interactive Programs &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e259d695"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stdlib/index.html">Standard library</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Abstract Interactive Programs</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/interactive_programs.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="abstract-interactive-programs">
+<h1>Abstract Interactive Programs<a class="headerlink" href="#abstract-interactive-programs" title="Link to this heading"></a></h1>
+<p>When people discuss <strong>interactive programs</strong> they usually concerns themselves with the issues such as:</p>
+<ul class="simple">
+<li><p>How do we present the data to the user?</p></li>
+<li><p>If the user is remote, how do we deliver the data to the user?</p></li>
+<li><p>How do we collect the data from the user?</p></li>
+</ul>
+<p>The nature of I/O systems is eterogeneus, and thus different answers to the previous questions will push the design of the system torward very different solutions. For example, a web framework may have been designed as a MVC system, intetionally limiting the ability of the programer of some regards but with the advantage of standardazing common patterns. That webframework would probably be not well suited to implement a videogame, since videogames I/O mechanism is very different than the typical web mechanism.</p>
+<p>This etereoregenity leads to low reusability of interactive libraries and low architectural standardization of interactive systems. As a follow up this leads to inhability to reuse testing techinques from a project to another, low adaptability of programmers to new architectures and similar issues.</p>
+<p>Surelly there must exist a theoretical framework able to describe interactive systems regardless of the particular implementation of the system. If that was the case then we would be able cathegories of programs, (for example: the cathegory of programs with finite enumerable inputs,  which can be automatically tested).</p>
+<p>This document explains exactly that, a theoretical framework to describe interactive programs, abstracted out from the particular implementation. In particular, we will show:</p>
+<ul class="simple">
+<li><p>Describe the typical needs of interactive programs, in particular we will focus on the 4 most common needs: <em>Serializability</em>, <em>Precondition checking</em>, <em>Inspectability</em>, <em>Non-main loop ownership</em>.</p></li>
+<li><p>How to cathegorize interactive programs into one of various possible <strong>Abstract Interactive programs</strong> cathegories, providing you with formal guarantees about their behaviour.</p></li>
+<li><p>Map that program onto a <strong>CPP</strong> program in a zero overhead implementation. We selected <strong>CPP</strong> over a simpler language such as <strong>Python</strong> because <strong>CPP</strong> allows to show more clearly that the mapping from the theoretical framework onto a concrete implementation does not incurr in overheads. However this document <strong>IS NOT</strong> specific to <strong>CPP</strong> and applies to any imperative language. The <strong>CPP</strong> features used are very basic, and a should be easy for any user of any other language to follow the explanations and apply the content to their language of choise.</p></li>
+</ul>
+<section id="what-is-a-interactive-program">
+<h2>What is a interactive program<a class="headerlink" href="#what-is-a-interactive-program" title="Link to this heading"></a></h2>
+<p>We will provide two equivalent definitions for the concept of a <strong>Interactive program</strong>, which separates them from <strong>Non-interactive programs</strong> or <strong>Batch programs</strong>.
+The first definition, a more informal one:</p>
+<blockquote>
+<div><blockquote>
+<div><p>A <strong>interactive program</strong> is a program where <strong>user input</strong> affects the program behaviour, and the program behaviour affects <strong>user input</strong>.</p>
+</div></blockquote>
+</div></blockquote>
+<p><strong>ToDo</strong> image</p>
+<p>Here are a series of examples:</p>
+<ul class="simple">
+<li><p>In chess a player(<strong>user</strong>) needs to view the state of the game(<strong>program</strong>) to be able to make a decision regarding what to do in the game.</p></li>
+<li><p>On a government web form (<strong>program</strong>), you <strong>user</strong> may be queried to insert some data only if you have children.</p></li>
+</ul>
+<p>Here are examples of things that are <strong>NOT</strong> interactive programs.</p>
+<ul class="simple">
+<li><p>a single webform website. There is no second decision that you have to take after you have filled the form and pressed the send button.</p></li>
+<li><p>a program rendering a video with which you cannot interact.</p></li>
+<li><p>the CPP compiler reading a program and compiling it into a executable.</p></li>
+</ul>
+<section id="formal-defintion-of-abstract-interactive-programs">
+<h3>Formal defintion of <strong>abstract interactive programs</strong><a class="headerlink" href="#formal-defintion-of-abstract-interactive-programs" title="Link to this heading"></a></h3>
+<p>This informal definition is all one need to start reasoning about interactive programs, but for compleatness this is the formal definition of a <strong>abstract interactive program</strong>:</p>
+<blockquote>
+<div><blockquote>
+<div><p>a <strong>abstract interactive program</strong> is a <a class="reference external" href="https://en.wikipedia.org/wiki/Control-flow_diagram">control flow diagram</a> (or <a class="reference external" href="https://en.wikipedia.org/wiki/Control-flow_graph">control flow graph</a> for compiler people), annotated with special special blocks, called <strong>action blocks</strong> that specify when users are requested to take a action.</p>
+</div></blockquote>
+</div></blockquote>
+</section>
+</section>
+<section id="running-example-rolling-dices">
+<h2>Running example, rolling dices<a class="headerlink" href="#running-example-rolling-dices" title="Link to this heading"></a></h2>
+<p>For the reminder of this document we will use variations of the same examples to show the various properties of interactive programs:</p>
+<blockquote>
+<div><blockquote>
+<div><p>You roll two dices, then you can decide to roll the again and keep the new result, if the first roll was less than 7.</p>
+</div></blockquote>
+</div></blockquote>
+<div class="graphviz"><img src="_images/graphviz-58b1e3eacd17cc1cf4b7d55ec293fa8313d57203.png" alt="digraph ControlFlowDice {
+  rankdir=TB;
+  node [fontname=&quot;Helvetica&quot;, fontsize=12, shape=rectangle];
+
+  start   [shape=oval, label=&quot;Start&quot;];
+  roll1   [label=&quot;Roll two dice (first roll)&quot;];
+  check7  [shape=diamond, label=&quot;Is first roll &lt; 7?&quot;];
+  choose  [shape=diamond, label=&quot;Do you choose to roll again?&quot;];
+  roll2   [label=&quot;Roll two dice again (second roll)&quot;];
+  keep1   [label=&quot;Keep first result&quot;];
+  keep2   [label=&quot;Keep new result&quot;];
+  end     [shape=oval, label=&quot;End&quot;];
+
+  start -&gt; roll1 -&gt; check7;
+
+  check7 -&gt; keep1 [label=&quot;No (≥ 7)&quot;];
+  check7 -&gt; choose [label=&quot;Yes (&lt; 7)&quot;];
+
+  choose -&gt; roll2 [label=&quot;Yes&quot;];
+  choose -&gt; keep1 [label=&quot;No&quot;];
+
+  roll2 -&gt; keep2 -&gt; end;
+  keep1 -&gt; end;
+}" class="graphviz" /></div>
+<p>A possible, bad, CPP implementation is</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">runningExample</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">result</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">userWantsToReroll</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="spin-properties-of-interactive-systems">
+<h2>SPIN properties of interactive systems<a class="headerlink" href="#spin-properties-of-interactive-systems" title="Link to this heading"></a></h2>
+<p>The description we provided of interactive systems is very abstract, and does not account for typical characteristics of interactive programs. We identify 4 such characteristics that are most common, a subset of which appears in almost all interactive systems, and often they all do. As a acronym to remember then you can think of them as the <strong>SPIN</strong> properties.</p>
+</section>
+<section id="non-main-loop-ownership">
+<h2>Non-main loop ownership<a class="headerlink" href="#non-main-loop-ownership" title="Link to this heading"></a></h2>
+<p>While N is the last caracter of the <strong>SPIN</strong> acronmyn, we are going to cover it first, the rationale is that typically when you need one of the other properties, you need the <strong>Non-main loop ownership</strong> too.
+This property is the least intuitive of the <strong>SPIN</strong> properties. Think of graphical engines, a graphical engine produces a image, puts that image on screen, queries all I/O systems to see if the user provided any input, and then invokes the main program logic, which must terminate before the next image can be put on screen again.</p>
+<p>That means that the rendering mechanism of the program, which is not the interactive part of the system since it is just renderning, owns the main loop.</p>
+<p>Think back at the running example. At some point that implementation must wait for the user to decide  if it must reroll the dices. While that is happening, control must be yielded back to the rendering engine to display the decision prompt. One way to solve the problem would be to create a thread where the game can wait indipendenly from the rendering engine. That solution is not zero overhead, so we will ignore it. Another solution that we will not discuss in depth is the usage of CPP coroutines. While CPP coroutines would be vaible solution for this problem, later SPIN requirements are not compatible with them.</p>
+<p>The final solution is the simplest, turning the function into a class.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">DiceGame</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="nc">State</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">NotStarted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">FirstDoneCanReroll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Finished</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">State</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotStarted</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">   </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">do_roll</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assert</span><span class="p">(</span><span class="n">state</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Finished</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s">"do_roll() after game finished"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">NotStarted</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">            </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">FirstDoneCanReroll</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Finished</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// FirstDoneCanReroll</span>
+<span class="w">            </span><span class="n">assert</span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s">"Reroll only allowed if first &lt; 7"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span><span class="w"> </span><span class="c1">// must keep new result</span>
+<span class="w">            </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Finished</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<section id="serializability">
+<h3>Serializability<a class="headerlink" href="#serializability" title="Link to this heading"></a></h3>
+<p>Often you want for the state of interactive systems to be stored on disk and later loaded. That property is called <strong>Serializability</strong>, that is, the ability of serialize the state of the program into some format and then reload it.</p>
+<p>Thinking back at the dice rolling example, maybe that example is part of a larger game, and the user is able to save and load the game to play later.</p>
+<p>You can think of a database of a interactive website as the serializability mechanism of the website.</p>
+<p>Think back at the running example, while the interactive program is waiting for the user to decide if it must reroll the dices. Since the roll of the previous dice is relevevant for the decision, you probably want to rewrite the running example as a class that exposes serialize and deserialize.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">DiceGame</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="nc">State</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">NotStarted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">FirstDoneCanReroll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Finished</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">State</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotStarted</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">   </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">ByteArray</span><span class="w"> </span><span class="n">serialize</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">deserialize</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ByteArray</span><span class="o">&amp;</span><span class="w"> </span><span class="n">input</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">do_roll</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assert</span><span class="p">(</span><span class="n">state</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Finished</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s">"do_roll() after game finished"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">NotStarted</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">            </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">FirstDoneCanReroll</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Finished</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// FirstDoneCanReroll</span>
+<span class="w">            </span><span class="n">assert</span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s">"Reroll only allowed if first &lt; 7"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span><span class="w"> </span><span class="c1">// must keep new result</span>
+<span class="w">            </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Finished</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="precondition-checkability">
+<h3>Precondition checkability<a class="headerlink" href="#precondition-checkability" title="Link to this heading"></a></h3>
+<p>Precondition checkability is the ability to check if a user action, in the running example, the dices can be rerolled only if the first roll was less than 7.</p>
+<p>We can augument the previous example to enable precondition checkability by inserting a function called <code class="docutils literal notranslate"><span class="pre">can_do_roll</span></code>.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">DiceGame</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="nc">State</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">NotStarted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">FirstDoneCanReroll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Finished</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">    </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">State</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotStarted</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">   </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">can_do_roll</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Finished</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">NotStarted</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w">           </span><span class="c1">// first roll always allowed</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span><span class="w">                                </span><span class="c1">// reroll allowed only if first &lt; 7</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="inspectability">
+<h3>Inspectability<a class="headerlink" href="#inspectability" title="Link to this heading"></a></h3>
+<p>The most common actvity to perform on interactive programs is to inspect their state and provide that information to the user. <strong>Inspectability</strong> is the ability to inspect the state of a program.</p>
+<p>While this may seems obvious that is always present, it is not a necessity. For example, a cpp program is not automatically inspectable by another program existing over the network.</p>
+<p>Similarly, <strong>inspectability</strong> is not the same as <strong>serializability</strong>. A inspectable program may be impossible to serialize or deserialize, similarly, a program may be serialized and restorable, but you may not see its content.</p>
+<p>To achieve inspectability, we turn each field public, of expose accessors.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">DiceGame</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="nc">State</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">NotStarted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">FirstDoneCanReroll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Finished</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">State</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotStarted</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">   </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">...</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="program-complexity">
+<h1>Program complexity<a class="headerlink" href="#program-complexity" title="Link to this heading"></a></h1>
+<p>In the previous sections we saw how to enable the <strong>SPIN</strong> properties in a very simple program. The enabling of some properties is somtimes trivial. Once you have turned a function in a class, enabling inspectability only requires to write accessors or turn field public.</p>
+<p>The largest complexity lies in turning a arbitrary function into a class.
+Indeed, we can basically rewrite every issue we face in</p>
+<blockquote>
+<div><p>Given a arbitrary <strong>interactive abstract program</strong>, how do we turn it into a class?</p>
+</div></blockquote>
+<p>Remember the definition of <strong>abstract interactive program</strong>, it is a control flow diagram annotated with special nodes that rapresent user action.</p>
+<p>We are going to consider 4 possible cathegories of <strong>abstract interactive programs</strong> and how to handle them in such a way that the still have the <strong>SPIN</strong> properties.</p>
+<section id="acyclical-interactive-programs">
+<h2>Acyclical interactive programs<a class="headerlink" href="#acyclical-interactive-programs" title="Link to this heading"></a></h2>
+<p>Acyclical interactive programs are programs where no user action on the control flow diagram is ever visited twice. Our running example was in this cathegory, the single action performed by the user is performed once.
+Remember how the program looked like when written in a in a blocking style.
+We will add a new piece of code to that example to make it a bit more complicated.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">runningExample</span><span class="p">(</span><span class="n">Int</span><span class="w"> </span><span class="n">player_money</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">result</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">userWantsToReroll</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">spent_money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player_spends_money</span><span class="p">();</span>
+<span class="w">        </span><span class="n">assert</span><span class="p">(</span><span class="n">player_money</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">spent_money</span><span class="p">);</span>
+<span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">spent_money</span><span class="p">;</span>
+<span class="w">        </span><span class="n">player_money</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">spent_money</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>We will now present a algorithm that translates any non cyclical function inot a class that respects the <strong>SPIN</strong> properties.</p>
+<section id="step-1-isolate-user-actions-into-statements">
+<h3>Step 1. isolate user actions into statements<a class="headerlink" href="#step-1-isolate-user-actions-into-statements" title="Link to this heading"></a></h3>
+<p>Before converting a function into into a class we need to standardize it. Let us rewrite it so that user actions are isolated in their own statements.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">runningExample</span><span class="p">(</span><span class="n">Int</span><span class="w"> </span><span class="n">player_money</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">result</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userWantsToReroll</span><span class="p">()</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">decision</span><span class="p">)</span>
+<span class="w">            </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">spent_money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player_spends_money</span><span class="p">();</span>
+<span class="w">        </span><span class="n">assert</span><span class="p">(</span><span class="n">player_money</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">spent_money</span><span class="p">);</span>
+<span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">spent_money</span><span class="p">;</span>
+<span class="w">        </span><span class="n">player_money</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">spent_money</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>In this case we could have hoisted <code class="docutils literal notranslate"><span class="pre">userWantsToReroll</span></code> before the if statement because it does not affect the calculation of <code class="docutils literal notranslate"><span class="pre">result</span> <span class="pre">&lt;</span> <span class="pre">7</span></code>, but hoisting it inside, after the expression has been calculated is less prone to errors.</p>
+</section>
+<section id="step-2-decide-which-variables-are-of-interet-to-the-user">
+<h3>Step 2. decide which variables are of interet to the user<a class="headerlink" href="#step-2-decide-which-variables-are-of-interet-to-the-user" title="Link to this heading"></a></h3>
+<p>In this particular case, the only variable of interest to the user is of course <code class="docutils literal notranslate"><span class="pre">result</span></code>. That variable must be exposed somehow if we are to respect the inspectability property.</p>
+<p>Let us mark every other variable with the prefix <code class="docutils literal notranslate"><span class="pre">dont_care</span></code> so that we can tell which variables are important and which are not.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">runningExample</span><span class="p">(</span><span class="n">Int</span><span class="w"> </span><span class="n">dont_care_player_money</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">result</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">dont_care_decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userWantsToReroll</span><span class="p">()</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dont_care_decision</span><span class="p">)</span>
+<span class="w">            </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player_spends_money</span><span class="p">();</span>
+<span class="w">        </span><span class="n">assert</span><span class="p">(</span><span class="n">dont_care_player_money</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">);</span>
+<span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dont_care_player_money</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="discover-the-variables-that-must-be-preserved-to-achieve-non-main-loop-ownership">
+<h3>3. Discover the variables that must be preserved to achieve non-main loop ownership.<a class="headerlink" href="#discover-the-variables-that-must-be-preserved-to-achieve-non-main-loop-ownership" title="Link to this heading"></a></h3>
+<p>Since we want to stop the execution of the program to yield back to some other piece of code, all variables that are set before one action and used after that action. In this case are are going to mark the variables that respect that condition with the prefix <code class="docutils literal notranslate"><span class="pre">hoisted</span></code>.</p>
+<p>The hoisted variables are only marked as such if they where marked as <code class="docutils literal notranslate"><span class="pre">dont_care</span></code> before, otherwise the will be already promoted to class members anyway.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">runningExample</span><span class="p">(</span><span class="n">Int</span><span class="w"> </span><span class="n">hoisted_player_money</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">result</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">dont_care_decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userWantsToReroll</span><span class="p">()</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dont_care_decision</span><span class="p">)</span>
+<span class="w">            </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player_spends_money</span><span class="p">();</span>
+<span class="w">        </span><span class="n">assert</span><span class="p">(</span><span class="n">dont_care_player_money</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">);</span>
+<span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dont_care_player_money</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>While it is obvious how to perform this step by hand, doing it formally it is a bit more complicated. For compleatness the full algorithm is a <a class="reference external" href="https://en.wikipedia.org/wiki/Data-flow_analysis">backward dataflow analysis</a>.</p>
+</section>
+<section id="replace-all-non-dont-care-variables-with-acceses-to-members">
+<h3>4. Replace all non <code class="docutils literal notranslate"><span class="pre">dont_care</span></code> variables with acceses to members<a class="headerlink" href="#replace-all-non-dont-care-variables-with-acceses-to-members" title="Link to this heading"></a></h3>
+<p>We have now discovered all the variables that must be hoisted out, we can replace them with class members. We are going to place the function into a class, called <code class="docutils literal notranslate"><span class="pre">GameFrame</span></code>. <code class="docutils literal notranslate"><span class="pre">dont_care</span></code> marked variables will stay where they are. <code class="docutils literal notranslate"><span class="pre">hoisted</span></code> variables will become private. Every other variable becomes a public variable instead.</p>
+<p>Return values are dropped, the result can be now accessed by accessing the variable.</p>
+<p>Furthermore we are going to introduce a state variable that we will use later.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GameFrame</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">state</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">hoisted_player_money</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">runningExample</span><span class="p">(</span><span class="n">Int</span><span class="w"> </span><span class="n">player_money</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hoisted_player_money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player_money</span><span class="p">;</span>
+<span class="w">        </span><span class="n">result</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">bool</span><span class="w"> </span><span class="n">dont_care_decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userWantsToReroll</span><span class="p">()</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dont_care_decision</span><span class="p">)</span>
+<span class="w">                </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player_spends_money</span><span class="p">();</span>
+<span class="w">            </span><span class="n">assert</span><span class="p">(</span><span class="n">dont_care_player_money</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">);</span>
+<span class="w">            </span><span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">;</span>
+<span class="w">            </span><span class="n">dont_care_player_money</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="create-a-suspension-mechanism">
+<h3>5. Create a suspension mechanism<a class="headerlink" href="#create-a-suspension-mechanism" title="Link to this heading"></a></h3>
+</section>
+</section>
+</section>
+<section id="todo-show-the-version-without-the-duff-device-trick-for-other-language">
+<h1>ToDo: show the version without the duff device trick for other language.<a class="headerlink" href="#todo-show-the-version-without-the-duff-device-trick-for-other-language" title="Link to this heading"></a></h1>
+<p>Now that we have extracted all the variables that are used across user actions, we have reached a point that when we reach a user action, no variable declared by a function needs to be on the stack. This means we can use a <a class="reference external" href="https://en.wikipedia.org/wiki/Duff%27s_device">duff device</a> to stop the execution.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GameFrame</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">state</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">hoisted_player_money</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">running</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">player_money</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hoisted_player_money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player_money</span><span class="p">;</span>
+<span class="w">        </span><span class="n">inner</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">inner</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">result</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span>
+<span class="w">                </span><span class="kt">bool</span><span class="w"> </span><span class="n">dont_care_decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userWantsToReroll</span><span class="p">()</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dont_care_decision</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player_spends_money</span><span class="p">();</span>
+<span class="w">                </span><span class="n">assert</span><span class="p">(</span><span class="n">dont_care_player_money</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">);</span>
+<span class="w">                </span><span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">;</span>
+<span class="w">                </span><span class="n">dont_care_player_money</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>The bizzarre <code class="docutils literal notranslate"><span class="pre">state</span> <span class="pre">=</span> <span class="pre">x;</span> <span class="pre">return;</span> <span class="pre">case</span> <span class="pre">x:</span></code> can be hidden inside macros</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">runningExample</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">COROUTINE</span>
+<span class="w">    </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">dont_care_decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WAIT_FOR_USER_INPUT</span><span class="p">(</span><span class="n">userWantsToReroll</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dont_care_decision</span><span class="p">)</span>
+<span class="w">            </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollTwoDice</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WAIT_FOR_USER_INPUT</span><span class="p">(</span><span class="n">playerSpendsMoney</span><span class="p">);</span>
+<span class="w">        </span><span class="n">assert</span><span class="p">(</span><span class="n">dont_care_player_money</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">);</span>
+<span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dont_care_player_money</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">dont_care_spent</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<section id="id1">
+<h2>5.<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

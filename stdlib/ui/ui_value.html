@@ -1,0 +1,454 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ui.ui_value &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ui.theme" href="theme.html" />
+    <link rel="prev" title="ui.event" href="event.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">serialization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">User interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="scene.html">ui.scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="drawable.html">ui.drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="event.html">ui.event</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ui.ui_value</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uivalue">UIValue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#constant">Constant</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pathindex">PathIndex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get">Get</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#add">Add</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#selected">Selected</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#call">Call</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-arguments-of-buttons">The arguments of buttons</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="theme.html">ui.theme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emittable.html">ui.emittable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emitter.html">ui.emitter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interface.html">ui.interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_shown.html">ui.emit_shown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_parts.html">ui.emit_parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_actions.html">ui.emit_actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_animations.html">ui.emit_animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clicks.html">ui.clicks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signatures.html">ui.signatures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="values.html">ui.values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inspect.html">ui.inspect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pygame_entry.html">ui.pygame_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="canvas_entry.html">ui.canvas_entry</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../action.html">action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bounded_arg.html">bounded_arg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../learn.html">learn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Standard library</a></li>
+          <li class="breadcrumb-item"><a href="index.html">User interfaces</a></li>
+      <li class="breadcrumb-item active">ui.ui_value</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/stdlib/ui/ui_value.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ui-ui-value">
+<h1>ui.ui_value<a class="headerlink" href="#ui-ui-value" title="Link to this heading"></a></h1>
+<p>The numbers that a click passes to an action, such as the position of the
+square that was clicked. <code class="docutils literal notranslate"><span class="pre">ui.scene</span></code> imports this.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">ui_value</span>
+</pre></div>
+</div>
+<p>It also imports <a class="reference internal" href="emitter.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emitter</span></code></span></a>, <a class="reference internal" href="signatures.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.signatures</span></code></span></a>.</p>
+<p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/ui/ui_value.rl">Source</a></p>
+<section class="rl-type rl-trait" id="uivalue">
+<h2>UIValue<a class="headerlink" href="#uivalue" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">UIValue</span><span class="p">:</span>
+    <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">value_code</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">T</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#valuecode"><span class="nc">ValueCode</span></a>
+</pre></div>
+</div>
+<p>A number that you pass to an action or to a function: a <code class="docutils literal notranslate"><span class="pre">Constant</span></code>, the
+position of what was clicked, or what is <code class="docutils literal notranslate"><span class="pre">Selected</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">value_code</span></code> returns the text that computes the number in the generated
+interface. In Python:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Constant&lt;1&gt;</span></code> gives <code class="docutils literal notranslate"><span class="pre">1</span></code></p></li>
+<li><p>the I of <code class="docutils literal notranslate"><span class="pre">for&lt;I&gt;</span> <span class="pre">Game.units[I]</span></code> gives <code class="docutils literal notranslate"><span class="pre">self.indices[0]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Add&lt;I,</span> <span class="pre">Constant&lt;1&gt;&gt;</span></code> gives <code class="docutils literal notranslate"><span class="pre">self.indices[0]</span> <span class="pre">+</span> <span class="pre">1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Selected&lt;&quot;unit&quot;&gt;</span></code> gives <code class="docutils literal notranslate"><span class="pre">selected(state,</span> <span class="pre">&quot;unit&quot;)</span></code>.</p></li>
+</ul>
+<p>A click on a unit with <code class="docutils literal notranslate"><span class="pre">OnClick&lt;GameHeal,</span> <span class="pre">I,</span> <span class="pre">Constant&lt;1&gt;&gt;</span></code> then runs
+<code class="docutils literal notranslate"><span class="pre">unit</span> <span class="pre">=</span> <span class="pre">self.indices[0]</span></code> and <code class="docutils literal notranslate"><span class="pre">amount</span> <span class="pre">=</span> <span class="pre">1</span></code>.</p>
+<p>You only write a <code class="docutils literal notranslate"><span class="pre">value_code</span></code> to add a kind of number of your own. The one in the
+example is the double of another number.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#uivalue"><span class="nc">UIValue</span></a> <span class="nc">A</span><span class="o">&gt;</span> <span class="nc">Double</span><span class="p">:</span>
+    <span class="nc">A</span> <span class="n">number</span>
+
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">value_code</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">Double</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#valuecode"><span class="nc">ValueCode</span></a><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">number</span> <span class="o">=</span> <span class="n">given_code</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">value</span><span class="p">.</span><span class="n">number</span><span class="p">)</span>
+    <span class="n">number</span><span class="p">.</span><span class="n">code</span> <span class="o">=</span> <span class="s2">"2 * ("</span><span class="n">s</span> <span class="o">+</span> <span class="n">number</span><span class="p">.</span><span class="n">code</span> <span class="o">+</span> <span class="s2">")"</span><span class="n">s</span>
+    <span class="kr">return</span> <span class="n">number</span>
+</pre></div>
+</div>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="#add"><code class="docutils literal notranslate"><span class="pre">Add</span></code></a>, <a class="reference internal" href="#call"><code class="docutils literal notranslate"><span class="pre">Call</span></code></a>, <a class="reference internal" href="#constant"><code class="docutils literal notranslate"><span class="pre">Constant</span></code></a>, <a class="reference internal" href="#ownvalue"><code class="docutils literal notranslate"><span class="pre">OwnValue</span></code></a>, <a class="reference internal" href="#selected"><code class="docutils literal notranslate"><span class="pre">Selected</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="constant">
+<h2>Constant<a class="headerlink" href="#constant" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="nc">Constant</span>
+</pre></div>
+</div>
+<p>Always the same number. For a <code class="docutils literal notranslate"><span class="pre">Bool</span></code> write 0 or 1, and for an enum the
+position of the value.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">I</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="nc">I</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="event.html#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">GameHeal</span><span class="p">,</span> <span class="nc">I</span><span class="p">,</span> <a href="#constant"><span class="nc">Constant</span></a><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#uivalue"><code class="docutils literal notranslate"><span class="pre">UIValue</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="pathindex">
+<h2>PathIndex<a class="headerlink" href="#pathindex" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="nc">PathIndex</span>
+</pre></div>
+</div>
+<p>The position of an element in its list, starting from 0. You do not write
+it: <code class="docutils literal notranslate"><span class="pre">for&lt;I&gt;</span></code> makes it, and <code class="docutils literal notranslate"><span class="pre">I</span></code> is its name. <code class="docutils literal notranslate"><span class="pre">N</span></code> is 0 for the outermost list,
+so in the example <code class="docutils literal notranslate"><span class="pre">Y</span></code> is <code class="docutils literal notranslate"><span class="pre">PathIndex&lt;Int,</span> <span class="pre">0&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">X</span></code> is <code class="docutils literal notranslate"><span class="pre">PathIndex&lt;Int,</span> <span class="pre">1&gt;</span></code>.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">[</span><span class="nc">Y</span><span class="p">][</span><span class="nc">X</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="event.html#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">GameMark</span><span class="p">,</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section class="rl-type rl-cls" id="get">
+<h2>Get<a class="headerlink" href="#get" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Exactly</span><span class="o">&lt;</span><span class="nc">PathIndex</span><span class="o">&gt;</span> <span class="nc">I</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Name</span><span class="o">&gt;</span> <a href="#get"><span class="nc">Get</span></a><span class="p">:</span>
+    <span class="nc">I</span> <span class="n">index</span>
+</pre></div>
+</div>
+<p>A field of the clicked element. Use it when the action needs something other
+than the position. In the example, <code class="docutils literal notranslate"><span class="pre">pick</span></code> gets the <code class="docutils literal notranslate"><span class="pre">id</span></code> of the unit.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">I</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="nc">I</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="event.html#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">GamePick</span><span class="p">,</span> <a href="#get"><span class="nc">Get</span></a><span class="o">&lt;</span><span class="nc">I</span><span class="p">,</span> <span class="s2">"id"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+</section>
+<section class="rl-type rl-cls" id="add">
+<h2>Add<a class="headerlink" href="#add" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><a href="#uivalue"><span class="nc">UIValue</span></a> <span class="nc">A</span><span class="p">,</span> <a href="#uivalue"><span class="nc">UIValue</span></a> <span class="nc">B</span><span class="o">&gt;</span> <span class="nc">Add</span><span class="p">:</span>
+    <span class="nc">A</span> <span class="n">left</span>
+    <span class="nc">B</span> <span class="n">right</span>
+</pre></div>
+</div>
+<p>The sum of two numbers. In the example, the units are counted from 1.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">I</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="nc">I</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="event.html#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">GamePick</span><span class="p">,</span> <a href="#add"><span class="nc">Add</span></a><span class="o">&lt;</span><span class="nc">I</span><span class="p">,</span> <a href="#constant"><span class="nc">Constant</span></a><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#uivalue"><code class="docutils literal notranslate"><span class="pre">UIValue</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="selected">
+<h2>Selected<a class="headerlink" href="#selected" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">Name</span><span class="o">&gt;</span> <span class="nc">Selected</span>
+</pre></div>
+</div>
+<p>What the player selected with a <code class="docutils literal notranslate"><span class="pre">Select</span></code> of the same name. While nothing is
+selected, the action is not legal.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">argument</span><span class="p">:</span>
+    <span class="nc">GameHeal</span><span class="p">.</span><span class="n">unit</span> <span class="o">-&gt;</span> <a href="#selected"><span class="nc">Selected</span></a><span class="o">&lt;</span><span class="s2">"unit"</span><span class="o">&gt;</span>
+
+<span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">I</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="nc">I</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="event.html#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><a href="event.html#select"><span class="nc">Select</span></a><span class="o">&lt;</span><span class="s2">"unit"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">I</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#uivalue"><code class="docutils literal notranslate"><span class="pre">UIValue</span></code></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="call">
+<h2>Call<a class="headerlink" href="#call" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <a href="#uivalue"><span class="nc">UIValue</span></a><span class="p">...</span> <span class="nc">Args</span><span class="o">&gt;</span> <span class="nc">Call</span><span class="p">:</span>
+    <span class="nc">Args</span> <span class="n">args</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>What a function returns. The function takes the game and the numbers after
+it, and returns an <code class="docutils literal notranslate"><span class="pre">Int</span></code>. In the example, a click gives a unit all the
+health it lacks.</p>
+<p>If the function has a precondition, the click does nothing while it is
+false.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">missing_health</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">unit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="mi">10</span> <span class="o">-</span> <span class="n">game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="n">unit</span><span class="p">].</span><span class="n">health</span>
+
+<span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">I</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="nc">I</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="event.html#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">GameHeal</span><span class="p">,</span> <span class="nc">I</span><span class="p">,</span> <a href="#call"><span class="nc">Call</span></a><span class="o">&lt;</span><span class="n">missing_health</span><span class="p">,</span> <span class="nc">I</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#uivalue"><code class="docutils literal notranslate"><span class="pre">UIValue</span></code></a>.</p>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">known_code</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">code</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#valuecode"><span class="nc">ValueCode</span></a>
+</pre></div>
+</div>
+<p>Returns a number that always has a value.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">optional_code</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">code</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#valuecode"><span class="nc">ValueCode</span></a>
+</pre></div>
+</div>
+<p>Returns a number that has no value at times.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="o">&gt;</span> <span class="n">any_code</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">V</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#valuecode"><span class="nc">ValueCode</span></a>
+</pre></div>
+</div>
+<p>Returns how the interface computes a value, whose type is a <code class="docutils literal notranslate"><span class="pre">UIValue</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="o">&gt;</span> <span class="n">given_code</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">V</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#valuecode"><span class="nc">ValueCode</span></a>
+</pre></div>
+</div>
+<p>As <code class="docutils literal notranslate"><span class="pre">any_code</span></code>, for a value that is not that of a button.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="n">value_code</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="#constant"><span class="nc">Constant</span></a><span class="o">&lt;</span><span class="nc">N</span><span class="o">&gt;</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#valuecode"><span class="nc">ValueCode</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="n">value_code</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="#pathindex"><span class="nc">PathIndex</span></a><span class="o">&lt;</span><span class="nc">Int</span><span class="p">,</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="n">value</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#valuecode"><span class="nc">ValueCode</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Name</span><span class="o">&gt;</span> <span class="n">value_code</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="#get"><span class="nc">Get</span></a><span class="o">&lt;</span><a href="#pathindex"><span class="nc">PathIndex</span></a><span class="o">&lt;</span><span class="nc">Int</span><span class="p">,</span> <span class="nc">N</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Name</span><span class="o">&gt;</span> <span class="n">value</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#valuecode"><span class="nc">ValueCode</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">B</span><span class="o">&gt;</span> <span class="n">value_code</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="#add"><span class="nc">Add</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">B</span><span class="o">&gt;</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#valuecode"><span class="nc">ValueCode</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Name</span><span class="o">&gt;</span> <span class="n">value_code</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="#selected"><span class="nc">Selected</span></a><span class="o">&lt;</span><span class="nc">Name</span><span class="o">&gt;</span> <span class="n">value</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#valuecode"><span class="nc">ValueCode</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">value_code</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="#call"><span class="nc">Call</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">value</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#valuecode"><span class="nc">ValueCode</span></a>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="the-arguments-of-buttons">
+<h2>The arguments of buttons<a class="headerlink" href="#the-arguments-of-buttons" title="Link to this heading"></a></h2>
+<section class="rl-type rl-cls" id="ownvalue">
+<h3>OwnValue<a class="headerlink" href="#ownvalue" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">OwnValue</span>
+</pre></div>
+</div>
+<p>Makes a button for each value of an argument. An argument without a rule
+already does this. You only need it to undo a more general rule: in the
+example, arguments of type <code class="docutils literal notranslate"><span class="pre">Paint</span></code> are always 0, except the one of
+<code class="docutils literal notranslate"><span class="pre">GamePaint</span></code>.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">argument</span><span class="p">:</span>
+    <span class="nc">Paint</span> <span class="o">-&gt;</span> <a href="#constant"><span class="nc">Constant</span></a><span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span>
+    <span class="nc">GamePaint</span><span class="p">.</span><span class="n">color</span> <span class="o">-&gt;</span> <a href="#ownvalue"><span class="nc">OwnValue</span></a>
+</pre></div>
+</div>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="#uivalue"><code class="docutils literal notranslate"><span class="pre">UIValue</span></code></a>.</p>
+</section>
+<section class="rl-type rl-map" id="argument">
+<h3>argument<a class="headerlink" href="#argument" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">argument</span> <span class="o">-&gt;</span> <a href="#uivalue"><span class="nc">UIValue</span></a><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">T</span> <span class="o">-&gt;</span> <a href="#ownvalue"><span class="nc">OwnValue</span></a>
+</pre></div>
+</div>
+<p>Where a button takes the arguments of an action from. Write a rule for one
+argument, or for every argument of a type. An argument without a rule gets a
+button for each of its values. <code class="docutils literal notranslate"><span class="pre">ActionSpots</span></code> uses these rules too.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">argument</span><span class="p">:</span>
+    <span class="nc">Paint</span> <span class="o">-&gt;</span> <a href="#constant"><span class="nc">Constant</span></a><span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span>
+    <span class="nc">GameHeal</span><span class="p">.</span><span class="n">unit</span> <span class="o">-&gt;</span> <a href="#selected"><span class="nc">Selected</span></a><span class="o">&lt;</span><span class="s2">"unit"</span><span class="o">&gt;</span>
+    <span class="nc">GameHeal</span><span class="p">.</span><span class="n">amount</span> <span class="o">-&gt;</span> <a href="#constant"><span class="nc">Constant</span></a><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>If an argument is a class, write a rule for each of its fields, such as
+<code class="docutils literal notranslate"><span class="pre">GameMove.position.x</span></code>.</p>
+</section>
+<section class="rl-type rl-cls" id="titles">
+<h3>Titles<a class="headerlink" href="#titles" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">Count</span><span class="p">,</span> <span class="nc">StringLiteral</span><span class="p">[</span><span class="nc">Count</span><span class="p">]</span> <span class="nc">Names</span><span class="o">&gt;</span> <span class="nc">Titles</span><span class="p">:</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">names</span>
+</pre></div>
+</div>
+<p>Names for the values of an argument, starting from the smallest. The rules
+of <code class="docutils literal notranslate"><span class="pre">value_titles</span></code> give them.</p>
+<section id="methods-of-titles">
+<h4>Methods of Titles<a class="headerlink" href="#methods-of-titles" title="Link to this heading"></a></h4>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">init</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section class="rl-type rl-map" id="value-titles">
+<h3>value_titles<a class="headerlink" href="#value-titles" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">value_titles</span> <span class="o">-&gt;</span> <span class="nc">Exactly</span><span class="o">&lt;</span><a href="#titles"><span class="nc">Titles</span></a><span class="o">&gt;</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">T</span> <span class="o">-&gt;</span> <a href="#titles"><span class="nc">Titles</span></a><span class="o">&lt;</span><span class="p">[]</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>The names of the values of an argument, on the buttons. Write a rule for one
+argument, or for every argument of a type. Without a rule, you see the name of
+an enum value, “no” and “yes” for a <code class="docutils literal notranslate"><span class="pre">Bool</span></code>, and the number for a <code class="docutils literal notranslate"><span class="pre">BInt</span></code>.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">value_titles</span><span class="p">:</span>
+    <span class="nc">GamePaint</span><span class="p">.</span><span class="n">color</span> <span class="o">-&gt;</span> <a href="#titles"><span class="nc">Titles</span></a><span class="o">&lt;</span><span class="p">[</span><span class="s2">"warm"</span><span class="p">,</span> <span class="s2">"cold"</span><span class="p">]</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="id1">
+<h3>Functions<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">value_code</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="#ownvalue"><span class="nc">OwnValue</span></a> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#valuecode"><span class="nc">ValueCode</span></a>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="event.html" class="btn btn-neutral float-left" title="ui.event" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="theme.html" class="btn btn-neutral float-right" title="ui.theme" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

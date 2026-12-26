@@ -1,0 +1,627 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interfaces: the details &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e259d695"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="How an interface is generated" href="interface_generation.html" />
+    <link rel="prev" title="All the widgets" href="interface-widgets.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Interfaces: the details</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#start-faster">Start faster</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#chance-and-other-players">Chance and other players</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#one-screen-for-everyone">One screen for everyone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#make-a-video">Make a video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-browser">The browser</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#clicks">Clicks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#which-widget-gets-the-click">Which widget gets the click</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#arguments-of-an-action">Arguments of an action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#buttons">Buttons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#functions">Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#positions">Positions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#places">Places</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#your-own-widget">Your own widget</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#draw-from-python">Draw from Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#report-an-error">Report an error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test-an-interface-without-a-window">Test an interface without a window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-large-example">A large example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stdlib/index.html">Standard library</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Interfaces: the details</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/interface-details.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="interfaces-the-details">
+<h1>Interfaces: the details<a class="headerlink" href="#interfaces-the-details" title="Link to this heading"></a></h1>
+<p>This page is for when the <a class="reference internal" href="game-interfaces.html"><span class="std std-doc">guide</span></a> isn’t enough. You don’t need
+to read it from top to bottom.</p>
+<ul class="simple">
+<li><p><strong>Playing:</strong> <a class="reference internal" href="#start-faster">start faster</a>, <a class="reference internal" href="#chance-and-other-players">chance and other
+players</a>, <a class="reference internal" href="#one-screen-for-everyone">one screen for
+everyone</a>, <a class="reference internal" href="#make-a-video">make a video</a>,
+<a class="reference internal" href="#the-browser">the browser</a></p></li>
+<li><p><strong>Rules:</strong> <a class="reference internal" href="#clicks">clicks</a>, <a class="reference internal" href="#arguments-of-an-action">arguments</a>,
+<a class="reference internal" href="#buttons">buttons</a>, <a class="reference internal" href="#functions">functions</a>, <a class="reference internal" href="#positions">positions</a>,
+<a class="reference internal" href="#places">places</a></p></li>
+<li><p><strong>Extending:</strong> <a class="reference internal" href="#your-own-widget">your own widget</a>, <a class="reference internal" href="#report-an-error">errors</a>,
+<a class="reference internal" href="#test-an-interface-without-a-window">tests</a></p></li>
+<li><p><strong>Example:</strong> <a class="reference internal" href="#a-large-example">Space Hulk</a></p></li>
+</ul>
+<section id="start-faster">
+<h2>Start faster<a class="headerlink" href="#start-faster" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rlc-pygame</span> <span class="pre">game_ui.rl</span></code> compiles the game every time. To compile it only once,
+do it yourself:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>game_ui.rl<span class="w"> </span><span class="nv">$STDLIB</span>/learn.rl<span class="w"> </span>--shared<span class="w"> </span>-O2<span class="w"> </span>-o<span class="w"> </span>lib.so
+rlc<span class="w"> </span>game_ui.rl<span class="w"> </span><span class="nv">$STDLIB</span>/learn.rl<span class="w"> </span>--python<span class="w"> </span>-o<span class="w"> </span>wrapper.py
+rlc<span class="w"> </span>game_ui.rl<span class="w"> </span><span class="nv">$STDLIB</span>/ui/pygame_entry.rl<span class="w"> </span>--interpret<span class="o">=</span>emit_ui<span class="w"> </span>-o<span class="w"> </span>ui.py
+</pre></div>
+</div>
+<p>Then start it with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc-pygame<span class="w"> </span>wrapper.py<span class="w"> </span>--ui<span class="w"> </span>ui.py
+</pre></div>
+</div>
+<p>The three commands make the compiled game, its Python module and its interface.
+<code class="docutils literal notranslate"><span class="pre">$STDLIB</span></code> is the folder <code class="docutils literal notranslate"><span class="pre">lib/rlc/stdlib</span></code> of your installation.</p>
+<p><strong>What is <code class="docutils literal notranslate"><span class="pre">learn.rl</span></code>?</strong> Despite its name, you need it here even if you train
+nothing. It adds the function that lists the legal moves. The window uses that list
+for random moves, for other players and for the A key. <code class="docutils literal notranslate"><span class="pre">rlc-pygame</span> <span class="pre">game_ui.rl</span></code> adds
+the file by itself.</p>
+<p>Run the three commands again after each change. In a CMake project,
+<code class="docutils literal notranslate"><span class="pre">rlc_add_pygame</span></code> does it for you.</p>
+</section>
+<section id="chance-and-other-players">
+<h2>Chance and other players<a class="headerlink" href="#chance-and-other-players" title="Link to this heading"></a></h2>
+<p>When <code class="docutils literal notranslate"><span class="pre">get_current_player</span></code> returns -1, chance has the turn. The window plays a
+random legal action after a short pause. Use <code class="docutils literal notranslate"><span class="pre">--delay</span></code> to change the pause, and
+<code class="docutils literal notranslate"><span class="pre">--no-chance</span></code> to choose the outcome with the mouse.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--player</span></code> gives a seat to a program:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc-pygame<span class="w"> </span>game_ui.rl<span class="w"> </span>--player<span class="w"> </span><span class="nv">1</span><span class="o">=</span>random
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Player</p></th>
+<th class="head"><p>Who plays</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">random</span></code></p></td>
+<td><p>random moves</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">network.pt</span></code></p></td>
+<td><p>a network trained with <code class="docutils literal notranslate"><span class="pre">rlc-learn</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bots.py:choose</span></code></p></td>
+<td><p>a Python function. It gets the state and returns one of <code class="docutils literal notranslate"><span class="pre">state.legal_actions</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rl:choose</span></code></p></td>
+<td><p>a function written in Rulebook. It also works in the browser</p></td>
+</tr>
+</tbody>
+</table>
+<p>This is a player written in Rulebook. It makes the last legal action it finds:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">action</span>
+
+<span class="kn">fun</span> <span class="n">choose</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">player</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">random</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">AnyGameAction</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">best</span> <span class="p">:</span> <span class="nc">AnyGameAction</span>
+    <span class="kr">for</span> <span class="n">action</span> <span class="kr">in</span> <span class="n">enumerate</span><span class="p">(</span><span class="n">best</span><span class="p">):</span>
+        <span class="kr">if</span> <span class="n">can</span> <span class="n">apply</span><span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="n">game</span><span class="p">):</span>
+            <span class="n">best</span> <span class="o">=</span> <span class="n">action</span>
+    <span class="kr">return</span> <span class="n">best</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">game</span></code> is a copy, so the function can try moves on it with <code class="docutils literal notranslate"><span class="pre">apply</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">random</span></code> is a random number, zero or more. Use it as in <code class="docutils literal notranslate"><span class="pre">random</span> <span class="pre">%</span> <span class="pre">6</span></code>.</p></li>
+<li><p>The copy also has what is hidden from this player. A fair player doesn’t look.</p></li>
+</ul>
+<p>A scene with nothing to click plays random moves by itself. <code class="docutils literal notranslate"><span class="pre">--move-every</span> <span class="pre">15</span></code>
+does it for any scene, once every 15 frames.</p>
+</section>
+<section id="one-screen-for-everyone">
+<h2>One screen for everyone<a class="headerlink" href="#one-screen-for-everyone" title="Link to this heading"></a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">--hotseat</span></code>, players share a screen. When the turn changes, the screen is
+covered until the next player presses <strong>Ready</strong>. The game needs
+<code class="docutils literal notranslate"><span class="pre">get_current_player</span></code>, and secrets must be in a <code class="docutils literal notranslate"><span class="pre">HiddenInformation</span></code> or an
+<code class="docutils literal notranslate"><span class="pre">OwnerOnly</span></code>.</p>
+</section>
+<section id="make-a-video">
+<h2>Make a video<a class="headerlink" href="#make-a-video" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc-pygame<span class="w"> </span>game_ui.rl<span class="w"> </span>--video<span class="w"> </span>game.mp4<span class="w"> </span>--show-clicks
+</pre></div>
+</div>
+<p>This plays a whole game without opening a window. It needs the program <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code>.
+Seats without a <code class="docutils literal notranslate"><span class="pre">--player</span></code> play random moves. <code class="docutils literal notranslate"><span class="pre">--show-clicks</span></code> draws a mouse that
+clicks each move. A move that has no click in your interface is shown without the
+mouse.</p>
+<p>For a single picture, use <code class="docutils literal notranslate"><span class="pre">--screenshot</span> <span class="pre">shot.png</span> <span class="pre">--frames</span> <span class="pre">30</span></code>. On a computer
+without a screen, also set <code class="docutils literal notranslate"><span class="pre">SDL_VIDEODRIVER=dummy</span></code>.</p>
+</section>
+<section id="the-browser">
+<h2>The browser<a class="headerlink" href="#the-browser" title="Link to this heading"></a></h2>
+<p>The rules you wrote also work in a web page. The game runs there as WebAssembly.
+This writes the interface as a JavaScript module:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>game_ui.rl<span class="w"> </span><span class="nv">$STDLIB</span>/ui/canvas_entry.rl<span class="w"> </span>--interpret<span class="o">=</span>emit_ui<span class="w"> </span>-o<span class="w"> </span>ui.mjs
+</pre></div>
+</div>
+<p>The page also needs the game itself and its wrapper. <code class="docutils literal notranslate"><span class="pre">module.mjs</span></code> is the program
+compiled with emcc, <code class="docutils literal notranslate"><span class="pre">game.js</span></code> is what <code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">--javascript</span></code> writes, and <code class="docutils literal notranslate"><span class="pre">base.mjs</span></code> is
+in <code class="docutils literal notranslate"><span class="pre">stdlib/ui/canvas</span></code>.
+<a class="reference external" href="https://github.com/drblallo/rlc/blob/master/tool/rlc/test/wasm_build.py">wasm_build.py</a>
+shows the commands. The page then does:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nx">createModule</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./module.mjs"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">rl</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./game.js"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">build</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./ui.mjs"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">gameState</span><span class="p">,</span><span class="w"> </span><span class="nx">run</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./base.mjs"</span><span class="p">;</span>
+
+<span class="k">await</span><span class="w"> </span><span class="nx">rl</span><span class="p">.</span><span class="nx">load</span><span class="p">(</span><span class="nx">createModule</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">gameState</span><span class="p">(</span><span class="nx">rl</span><span class="p">,</span><span class="w"> </span><span class="nx">rl</span><span class="p">.</span><span class="nx">play</span><span class="p">());</span>
+<span class="nx">run</span><span class="p">(</span><span class="nx">build</span><span class="p">,</span><span class="w"> </span><span class="nx">state</span><span class="p">,</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"canvas"</span><span class="p">),</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">actions</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
+</pre></div>
+</div>
+<p>The last argument of <code class="docutils literal notranslate"><span class="pre">run</span></code> has the options:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actions</span></code></p></td>
+<td><p>lists the legal actions</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">players</span></code></p></td>
+<td><p>gives seats to programs: <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">1:</span> <span class="pre">&quot;rl:choose&quot;,</span> <span class="pre">2:</span> <span class="pre">&quot;random&quot;,</span> <span class="pre">3:</span> <span class="pre">(state,</span> <span class="pre">legal)</span> <span class="pre">=&gt;</span> <span class="pre">legal[0]</span> <span class="pre">}</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chance:</span> <span class="pre">false</span></code></p></td>
+<td><p>lets the mouse choose what chance does</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delay</span></code></p></td>
+<td><p>milliseconds before a move of chance or of a program</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">viewer</span></code></p></td>
+<td><p>who looks</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">assets</span></code></p></td>
+<td><p>the URL of the folder of the pictures</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">animations:</span> <span class="pre">false</span></code></p></td>
+<td><p>plays no animations</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">theme</span></code></p></td>
+<td><p>other colors and sizes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">random</span></code></p></td>
+<td><p>replaces <code class="docutils literal notranslate"><span class="pre">Math.random</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Compile the game with <code class="docutils literal notranslate"><span class="pre">learn.rl</span></code> if you want chance, other players or the list of
+actions. <a class="reference internal" href="#start-faster">Start faster</a> says why.</p>
+<p>In a browser, the whole game is in the memory of the page. <code class="docutils literal notranslate"><span class="pre">viewer</span></code> hides secrets
+from the screen, but not from someone who inspects the page.</p>
+</section>
+<section id="clicks">
+<h2>Clicks<a class="headerlink" href="#clicks" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">OnClick</span></code> is for the left button, <code class="docutils literal notranslate"><span class="pre">OnRightClick</span></code> for the right one and <code class="docutils literal notranslate"><span class="pre">OnHover</span></code>
+for the mouse passing over. <code class="docutils literal notranslate"><span class="pre">Events</span></code> holds more than one.</p>
+<p>If things overlap, the click goes to the one on top that has a legal move. A soldier
+on a square doesn’t block the click of the square.</p>
+<p><strong>The same click for different actions.</strong> <code class="docutils literal notranslate"><span class="pre">FirstLegal</span></code> makes the first action that
+is legal:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="nc">FirstLegal</span><span class="o">&lt;</span><span class="nc">OnClick</span><span class="o">&lt;</span><span class="nc">GameMoveTo</span><span class="p">,</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">OnClick</span><span class="o">&lt;</span><span class="nc">GameDeployAt</span><span class="p">,</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><strong>An action chosen by a function.</strong> <code class="docutils literal notranslate"><span class="pre">ActionFrom</span></code> calls a function that returns the
+action:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">action_on</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">row</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">column</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">AnyGameAction</span> <span class="p">{</span><span class="n">game</span><span class="p">.</span><span class="n">is_square</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">)}:</span>
+    <span class="p">...</span>
+
+<span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">.</span><span class="n">slots</span><span class="p">[</span><span class="nc">Y</span><span class="p">][</span><span class="nc">X</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">OnClick</span><span class="o">&lt;</span><span class="nc">ActionFrom</span><span class="o">&lt;</span><span class="n">action_on</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">X</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>The function runs while drawing, to know what is legal, so it must not change the
+game. Nothing can be clicked while its precondition is false. It can’t be an
+overloaded or a template function.</p>
+<p><strong>A click on one widget.</strong> Rules in <code class="docutils literal notranslate"><span class="pre">simulation_events</span></code> belong to a value of the
+game. <code class="docutils literal notranslate"><span class="pre">WithEvents&lt;widget,</span> <span class="pre">OnClick&lt;...&gt;&gt;</span></code> gives a click to one widget instead, inside
+<code class="docutils literal notranslate"><span class="pre">to_scene</span></code>.</p>
+<section id="which-widget-gets-the-click">
+<h3>Which widget gets the click<a class="headerlink" href="#which-widget-gets-the-click" title="Link to this heading"></a></h3>
+<p>The value may be shown by several widgets, one inside the other. The click goes to
+the first that can take it. If there is none, or more than one side by side, RLC
+reports an error at your rule. Use <code class="docutils literal notranslate"><span class="pre">WithEvents</span></code> to choose one.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Switch</span></code>, <code class="docutils literal notranslate"><span class="pre">Square</span></code>, <code class="docutils literal notranslate"><span class="pre">Ring</span></code>, <code class="docutils literal notranslate"><span class="pre">Filled</span></code>, <code class="docutils literal notranslate"><span class="pre">Disc</span></code>, <code class="docutils literal notranslate"><span class="pre">PictureOf</span></code>, <code class="docutils literal notranslate"><span class="pre">Framed</span></code> and <code class="docutils literal notranslate"><span class="pre">Button</span></code> take clicks. To
+let another widget take them, write a function <code class="docutils literal notranslate"><span class="pre">is_clickable</span></code> for it. Here
+<code class="docutils literal notranslate"><span class="pre">Portrait</span></code> is a widget named with <code class="docutils literal notranslate"><span class="pre">using</span></code>:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">is_clickable</span><span class="p">(</span><span class="nc">Portrait</span> <span class="n">kind</span><span class="p">):</span>
+    <span class="kr">return</span>
+</pre></div>
+</div>
+<p>A widget can have only one click for each mouse button.</p>
+</section>
+</section>
+<section id="arguments-of-an-action">
+<h2>Arguments of an action<a class="headerlink" href="#arguments-of-an-action" title="Link to this heading"></a></h2>
+<p>In <code class="docutils literal notranslate"><span class="pre">OnClick&lt;GameMark,</span> <span class="pre">X,</span> <span class="pre">Y&gt;</span></code>, the arguments follow the order of the action. Each
+can be:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>What it gives</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">X</span></code></p></td>
+<td><p>a position taken from the left side of the rule</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Constant&lt;1&gt;</span></code></p></td>
+<td><p>always the same number. For a <code class="docutils literal notranslate"><span class="pre">Bool</span></code> use 0 or 1, for an enum the position of its value</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Selected&lt;&quot;name&quot;&gt;</span></code></p></td>
+<td><p>what the player selected</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Get&lt;I,</span> <span class="pre">&quot;id&quot;&gt;</span></code></p></td>
+<td><p>the field <code class="docutils literal notranslate"><span class="pre">id</span></code> of the element at position <code class="docutils literal notranslate"><span class="pre">I</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Add&lt;I,</span> <span class="pre">Constant&lt;1&gt;&gt;</span></code></p></td>
+<td><p>a sum</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Call&lt;function,</span> <span class="pre">X,</span> <span class="pre">Y&gt;</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">Int</span></code> that a function returns for the game and these arguments</p></td>
+</tr>
+</tbody>
+</table>
+<p>For example, in a list whose second unit has the id 7, a click on it passes
+<code class="docutils literal notranslate"><span class="pre">(7,</span> <span class="pre">2,</span> <span class="pre">90)</span></code>:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">I</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="nc">I</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">OnClick</span><span class="o">&lt;</span><span class="nc">GamePick</span><span class="p">,</span> <span class="nc">Get</span><span class="o">&lt;</span><span class="nc">I</span><span class="p">,</span> <span class="s2">"id"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Add</span><span class="o">&lt;</span><span class="nc">I</span><span class="p">,</span> <span class="nc">Constant</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;&gt;</span><span class="p">,</span> <span class="nc">Constant</span><span class="o">&lt;</span><span class="mi">90</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>An action can take a number, a <code class="docutils literal notranslate"><span class="pre">BInt</span></code>, a <code class="docutils literal notranslate"><span class="pre">Bool</span></code>, an enum or a class made of
+these. For a class <code class="docutils literal notranslate"><span class="pre">Position</span></code> with <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>, give two arguments, <code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">Y</span></code>.</p></li>
+<li><p>It can’t take a class that holds a list or a text.</p></li>
+<li><p>The function of a <code class="docutils literal notranslate"><span class="pre">Call</span></code> can return a number that isn’t legal, such as -1, to say
+that there is nothing to do. A <code class="docutils literal notranslate"><span class="pre">Call</span></code> can’t be inside an <code class="docutils literal notranslate"><span class="pre">Add</span></code>.</p></li>
+</ul>
+</section>
+<section id="buttons">
+<h2>Buttons<a class="headerlink" href="#buttons" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">argument</span></code> says where the arguments of a button come from. A rule can name one
+argument, or a type:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">argument</span><span class="p">:</span>
+    <span class="nc">UnitArgType</span> <span class="o">-&gt;</span> <span class="nc">Selected</span><span class="o">&lt;</span><span class="s2">"unit"</span><span class="o">&gt;</span>
+    <span class="nc">GameHeal</span><span class="p">.</span><span class="n">amount</span> <span class="o">-&gt;</span> <span class="nc">Constant</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span>
+    <span class="nc">GameMoveTo</span><span class="p">.</span><span class="n">where</span><span class="p">.</span><span class="n">x</span> <span class="o">-&gt;</span> <span class="nc">Constant</span><span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>An argument without a rule is a choice, with one button for each value. An action
+can have one choice. An <code class="docutils literal notranslate"><span class="pre">Int</span></code> always needs a rule, since it has too many values.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">value_titles</span></code> gives other names to the values, from the smallest:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">value_titles</span><span class="p">:</span>
+    <span class="nc">GameBet</span><span class="p">.</span><span class="n">amount</span> <span class="o">-&gt;</span> <span class="nc">Titles</span><span class="o">&lt;</span><span class="p">[</span><span class="s2">"low"</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">]</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">button_content</span></code> replaces the text of a button. It can also show the value the
+button stands for:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">button_content</span><span class="p">:</span>
+    <span class="nc">GameWait</span> <span class="o">-&gt;</span> <span class="nc">Caption</span><span class="o">&lt;</span><span class="s2">"Stay in the harbor"</span><span class="o">&gt;</span>
+    <span class="nc">GamePlay</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"card"</span><span class="p">,</span> <span class="nc">PictureOf</span><span class="o">&lt;</span><span class="s2">"cards/{}.png"</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">190</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Two <code class="docutils literal notranslate"><span class="pre">using</span></code> names for the same type count as one type. Name the argument instead,
+or use an enum.</p></li>
+</ul>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<p>The functions of <code class="docutils literal notranslate"><span class="pre">Computed</span></code>, <code class="docutils literal notranslate"><span class="pre">When</span></code> and the others take the value that is shown, or
+the whole game. If one has a precondition, nothing is shown while it is false.</p>
+<p><strong>Know who looks.</strong> Add an <code class="docutils literal notranslate"><span class="pre">Int</span></code> at the end to get the viewer:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">turn</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">viewer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">String</span><span class="p">:</span>
+    <span class="kr">if</span> <span class="n">game</span><span class="p">.</span><span class="n">current</span> <span class="o">==</span> <span class="n">viewer</span><span class="p">:</span>
+        <span class="kr">return</span> <span class="s2">"your turn"</span><span class="n">s</span>
+    <span class="kr">return</span> <span class="s2">"wait"</span><span class="n">s</span>
+</pre></div>
+</div>
+<p>It is the number of the player, -1 for someone who sees no secrets, or -2 for
+someone who sees them all. A function can read any secret, so check the viewer
+before you return one.</p>
+<p>The legal moves that are shown are always those of the player who has the turn. They
+can reveal the cards of that player to someone else who looks at the same screen.</p>
+<p><strong>Click on what a function returns.</strong> Start the rule from the type it returns. This
+makes a button for each order:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Order</span><span class="p">:</span>
+    <span class="nc">String</span> <span class="n">text</span>
+
+<span class="kn">cls</span> <span class="nc">Orders</span><span class="p">:</span>
+    <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">Order</span><span class="o">&gt;</span> <span class="n">list</span>
+
+<span class="kn">fun</span> <span class="n">orders</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Orders</span><span class="p">:</span>
+    <span class="p">...</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Computed</span><span class="o">&lt;</span><span class="n">orders</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"list"</span><span class="p">,</span> <span class="nc">List</span><span class="o">&lt;</span><span class="nc">Framed</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"text"</span><span class="o">&gt;&gt;&gt;&gt;&gt;</span>
+
+<span class="kn">map</span> <span class="n">simulation_events</span><span class="p">:</span>
+    <span class="kr">for</span><span class="o">&lt;</span><span class="nc">I</span><span class="o">&gt;</span> <span class="nc">Orders</span><span class="p">.</span><span class="n">list</span><span class="p">[</span><span class="nc">I</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">OnClick</span><span class="o">&lt;</span><span class="nc">ActionFrom</span><span class="o">&lt;</span><span class="n">order_of</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">I</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="positions">
+<h2>Positions<a class="headerlink" href="#positions" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code> and <code class="docutils literal notranslate"><span class="pre">ActionSpotsAt</span></code> ask a function for a pixel, counted from the top left
+corner. The function returns a class with fields <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<ul class="simple">
+<li><p>For <code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code>, it takes the game and the position in the list. While its
+precondition is false, that element isn’t shown.</p></li>
+<li><p>For <code class="docutils literal notranslate"><span class="pre">ActionSpotsAt</span></code>, it takes the game and the arguments of the action.</p></li>
+<li><p>Things at the same pixel are put side by side. To draw them over each other,
+write <code class="docutils literal notranslate"><span class="pre">Stacked&lt;PlacedAt&lt;at,</span> <span class="pre">widget&gt;&gt;</span></code>.</p></li>
+<li><p>For a list inside a list, <code class="docutils literal notranslate"><span class="pre">EveryIndex&lt;PlacedAt&lt;model_at,</span> <span class="pre">widget&gt;&gt;</span></code> passes
+both positions, as in <code class="docutils literal notranslate"><span class="pre">fun</span> <span class="pre">model_at(Game</span> <span class="pre">game,</span> <span class="pre">Int</span> <span class="pre">unit,</span> <span class="pre">Int</span> <span class="pre">model)</span> <span class="pre">-&gt;</span> <span class="pre">Pixel</span></code>.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/drblallo/rlc/blob/master/tool/rlc/test/ui/harbor/harbor_ui.rl">harbor_ui.rl</a>
+is a complete game on a picture.</p>
+</section>
+<section id="places">
+<h2>Places<a class="headerlink" href="#places" title="Link to this heading"></a></h2>
+<p>The left side of a rule can go deep, as <code class="docutils literal notranslate"><span class="pre">Game.player.stats.health</span></code>. RLC tries the
+whole place first, then shorter ones such as <code class="docutils literal notranslate"><span class="pre">Stats.health</span></code>, and last the type,
+<code class="docutils literal notranslate"><span class="pre">Int</span></code>.</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Stats</span><span class="p">.</span><span class="n">health</span> <span class="o">-&gt;</span> <span class="nc">Label</span><span class="o">&lt;</span><span class="nc">Text</span><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"HP "</span><span class="p">}</span><span class="o">&gt;</span>
+    <span class="nc">Stats</span><span class="p">.</span><span class="n">ammo</span> <span class="o">-&gt;</span> <span class="nc">Label</span><span class="o">&lt;</span><span class="nc">Text</span><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"Ammo "</span><span class="p">}</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">[Int]</span></code> matches any position. <code class="docutils literal notranslate"><span class="pre">for&lt;I&gt;</span> <span class="pre">Game.units[I]</span></code> also gives it a name.</p></li>
+<li><p>Each <code class="docutils literal notranslate"><span class="pre">[]</span></code> gives one position. An array of nine elements shown with <code class="docutils literal notranslate"><span class="pre">Grid&lt;3&gt;</span></code> gives
+a number from 0 to 8, not a row and a column.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Path&lt;Game,</span> <span class="pre">&quot;units&quot;,</span> <span class="pre">Int&gt;</span></code> is the long form of <code class="docutils literal notranslate"><span class="pre">Game.units[Int]</span></code>. You need it for a
+place that starts with a position, because <code class="docutils literal notranslate"><span class="pre">T[N]</span></code> means an array.</p></li>
+<li><p>RLC checks the names, so a wrong field is an error.</p></li>
+</ul>
+</section>
+<section id="your-own-widget">
+<h2>Your own widget<a class="headerlink" href="#your-own-widget" title="Link to this heading"></a></h2>
+<p>A widget is a class with a function <code class="docutils literal notranslate"><span class="pre">emit</span></code>, which writes its code in Python and in
+JavaScript. You only need the language you use. This is a bar for a number, from
+<code class="docutils literal notranslate"><span class="pre">tool/rlc/test/ui/new_kind.rl</span></code>:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">scene</span>
+<span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">emittable</span>
+
+<span class="c1"># A bar whose length says how large a number is between 0 and Max.</span>
+<span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">Max</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Width</span><span class="o">&gt;</span> <span class="nc">Bar</span><span class="p">:</span>
+    <span class="nc">Bool</span> <span class="n">unused</span>
+
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">Max</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Width</span><span class="o">&gt;</span> <span class="n">is_drawable</span><span class="p">(</span><span class="nc">Bar</span><span class="o">&lt;</span><span class="nc">Max</span><span class="p">,</span> <span class="nc">Width</span><span class="o">&gt;</span> <span class="n">kind</span><span class="p">):</span>
+    <span class="kr">return</span>
+
+<span class="kn">gen</span> <span class="n">python_bar</span><span class="p">(</span><span class="nc">Int</span> <span class="n">most</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">width</span><span class="p">):</span>
+    <span class="dl">"""</span>
+    <span class="n">def</span> <span class="n">measure</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="kn">ctx</span><span class="p">):</span>
+        <span class="kr">return</span> <span class="p">(@</span><span class="n">width</span><span class="p">@,</span> <span class="mi">12</span><span class="p">)</span>
+
+    <span class="n">def</span> <span class="n">draw</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">surface</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="kn">ctx</span><span class="p">):</span>
+        <span class="n">surface</span><span class="p">.</span><span class="n">fill</span><span class="p">(</span><span class="kn">ctx</span><span class="p">.</span><span class="n">theme</span><span class="p">.</span><span class="n">cell</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">rect</span><span class="p">)</span>
+        <span class="n">filled</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">rect</span><span class="p">.</span><span class="n">w</span> <span class="o">*</span> <span class="n">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">as_number</span><span class="p">(</span><span class="n">value</span><span class="p">))</span> <span class="o">//</span> <span class="p">@</span><span class="n">most</span><span class="p">@</span>
+        <span class="n">surface</span><span class="p">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">"green4"</span><span class="p">,</span> <span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">rect</span><span class="p">.</span><span class="n">topleft</span><span class="p">,</span> <span class="p">(</span><span class="n">filled</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">rect</span><span class="p">.</span><span class="n">h</span><span class="p">)))</span>
+    <span class="dl">"""</span>
+
+<span class="kn">gen</span> <span class="n">javascript_bar</span><span class="p">(</span><span class="nc">Int</span> <span class="n">most</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">width</span><span class="p">):</span>
+    <span class="dl">"""</span>
+    <span class="n">measure</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="kn">ctx</span><span class="p">)</span> <span class="p">{</span>
+      <span class="kr">return</span> <span class="p">[@</span><span class="n">width</span><span class="p">@,</span> <span class="mi">12</span><span class="p">];</span>
+    <span class="p">}</span>
+
+    <span class="n">draw</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="kn">ctx</span><span class="p">)</span> <span class="p">{</span>
+      <span class="kr">const</span> <span class="p">{</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="p">}</span> <span class="o">=</span> <span class="n">this</span><span class="p">.</span><span class="n">rect</span><span class="p">;</span>
+      <span class="kn">ctx</span><span class="p">.</span><span class="n">g</span><span class="p">.</span><span class="n">fillStyle</span> <span class="o">=</span> <span class="kn">ctx</span><span class="p">.</span><span class="n">theme</span><span class="p">.</span><span class="n">cell</span><span class="p">;</span>
+      <span class="kn">ctx</span><span class="p">.</span><span class="n">g</span><span class="p">.</span><span class="n">fillRect</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">);</span>
+      <span class="kn">ctx</span><span class="p">.</span><span class="n">g</span><span class="p">.</span><span class="n">fillStyle</span> <span class="o">=</span> <span class="s2">"green"</span><span class="p">;</span>
+      <span class="kn">ctx</span><span class="p">.</span><span class="n">g</span><span class="p">.</span><span class="n">fillRect</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span> <span class="o">*</span> <span class="nc">Math</span><span class="p">.</span><span class="n">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">as_number</span><span class="p">(</span><span class="n">value</span><span class="p">))</span> <span class="o">/</span> <span class="p">@</span><span class="n">most</span><span class="p">@,</span> <span class="n">h</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="dl">"""</span>
+
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">Language</span> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Max</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Width</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span><span class="nc">Emitter</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">Bar</span><span class="o">&lt;</span><span class="nc">Max</span><span class="p">,</span> <span class="nc">Width</span><span class="o">&gt;</span> <span class="n">kind</span><span class="p">,</span> <span class="nc">V</span> <span class="n">value</span><span class="p">,</span> <span class="nc">Cursor</span><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Emitted</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">made</span> <span class="o">=</span> <span class="n">widget_class</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="s2">"Node"</span><span class="p">,</span> <span class="s2">"bar"</span><span class="p">)</span>
+    <span class="kr">if</span> <span class="n">is_python</span><span class="p">(</span><span class="n">out</span><span class="p">):</span>
+        <span class="n">add_text</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">made</span><span class="p">,</span> <span class="n">python_bar</span><span class="p">(</span><span class="nc">Max</span><span class="p">,</span> <span class="nc">Width</span><span class="p">))</span>
+    <span class="kr">else</span><span class="p">:</span>
+        <span class="n">add_text</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">made</span><span class="p">,</span> <span class="n">javascript_bar</span><span class="p">(</span><span class="nc">Max</span><span class="p">,</span> <span class="nc">Width</span><span class="p">))</span>
+    <span class="kr">return</span> <span class="n">made</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"health"</span><span class="p">,</span> <span class="nc">Bar</span><span class="o">&lt;</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">is_drawable</span></code> lets you put the bar inside <code class="docutils literal notranslate"><span class="pre">Column</span></code>, <code class="docutils literal notranslate"><span class="pre">Field</span></code> and the other widgets.
+It does nothing else.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">measure</span></code> returns the size of the widget, or <code class="docutils literal notranslate"><span class="pre">None</span></code> (<code class="docutils literal notranslate"><span class="pre">null</span></code> in JavaScript) to show
+nothing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">draw</span></code> draws the value inside <code class="docutils literal notranslate"><span class="pre">self.rect</span></code>. <code class="docutils literal notranslate"><span class="pre">ctx.theme</span></code> has the colors and sizes,
+and <code class="docutils literal notranslate"><span class="pre">ctx.state</span></code> the game.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">emit</span></code> returns the class. <code class="docutils literal notranslate"><span class="pre">out</span></code> is the file that is being written, and <code class="docutils literal notranslate"><span class="pre">cursor</span></code>
+is the place in the game that the widget shows.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">widget_class(out,</span> <span class="pre">base,</span> <span class="pre">name)</span></code> starts the class. <code class="docutils literal notranslate"><span class="pre">base</span></code> is a class of
+<code class="docutils literal notranslate"><span class="pre">rlc.pygame_ui.base</span></code> or of <code class="docutils literal notranslate"><span class="pre">ui/canvas/base.mjs</span></code>. <code class="docutils literal notranslate"><span class="pre">&quot;bar&quot;</span></code> is what its parent calls
+it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">add_text</span></code> adds methods to the class. <code class="docutils literal notranslate"><span class="pre">add_field(out,</span> <span class="pre">made,</span> <span class="pre">&quot;radius&quot;,</span> <span class="pre">&quot;20&quot;)</span></code> adds
+<code class="docutils literal notranslate"><span class="pre">radius</span> <span class="pre">=</span> <span class="pre">20</span></code>, in either language.</p></li>
+<li><p>To let the bar take clicks, write <code class="docutils literal notranslate"><span class="pre">is_clickable</span></code> for it too.</p></li>
+<li><p>To arrange children in a new way, derive from <code class="docutils literal notranslate"><span class="pre">Container</span></code> and define <code class="docutils literal notranslate"><span class="pre">arrange</span></code>,
+which returns the size, and <code class="docutils literal notranslate"><span class="pre">place</span></code>, which places the children in <code class="docutils literal notranslate"><span class="pre">self.shown</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ActionButtons</span></code>, in <code class="docutils literal notranslate"><span class="pre">stdlib/ui/emit_actions.rl</span></code>, is an example that makes a
+widget out of others.</p></li>
+</ul>
+<section id="draw-from-python">
+<h3>Draw from Python<a class="headerlink" href="#draw-from-python" title="Link to this heading"></a></h3>
+<p>A program that calls <code class="docutils literal notranslate"><span class="pre">draw</span></code> itself passes the state too, to get the borders of
+what can be clicked: <code class="docutils literal notranslate"><span class="pre">draw(surface,</span> <span class="pre">root,</span> <span class="pre">state.state,</span> <span class="pre">ctx,</span> <span class="pre">state)</span></code>. Call
+<code class="docutils literal notranslate"><span class="pre">animate(ctx,</span> <span class="pre">state)</span></code> once to play the animations. If you change <code class="docutils literal notranslate"><span class="pre">state.state</span></code>
+without <code class="docutils literal notranslate"><span class="pre">state.step</span></code>, add 1 to <code class="docutils literal notranslate"><span class="pre">state.version</span></code>.</p>
+</section>
+</section>
+<section id="report-an-error">
+<h2>Report an error<a class="headerlink" href="#report-an-error" title="Link to this heading"></a></h2>
+<p>A widget can check how it is used, and report the mistake at the rule of the user:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">diagnostics</span>
+
+<span class="kr">let</span> <span class="n">location</span> <span class="o">=</span> <span class="n">source_location</span><span class="p">(</span><span class="n">events</span><span class="p">(</span><span class="nc">K</span><span class="p">))</span>
+<span class="n">error_at</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="s2">"invalid event"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">source_location</span></code> gives the file, line and column of the rule that chose a type.
+<code class="docutils literal notranslate"><span class="pre">error_at</span></code> prints the message there and stops.</p>
+</section>
+<section id="test-an-interface-without-a-window">
+<h2>Test an interface without a window<a class="headerlink" href="#test-an-interface-without-a-window" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ui.inspect</span></code> lists what can be clicked, without drawing. Call
+<code class="docutils literal notranslate"><span class="pre">resolve_scene(game)</span></code> from a function run by the interpreter. It returns one entry
+for each widget that takes clicks, with its type and its clicks.</p>
+<p>A list is visited once, with one element that stands for all. A container of your
+own needs an overload of <code class="docutils literal notranslate"><span class="pre">inspect_children</span></code>; other widgets of yours count as having
+nothing inside.</p>
+<p>To write a new backend, read <a class="reference internal" href="interface_generation.html"><span class="std std-doc">How an interface is generated</span></a> first.</p>
+</section>
+<section id="a-large-example">
+<h2>A large example<a class="headerlink" href="#a-large-example" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://github.com/drblallo/rlc/blob/master/tool/rlc/test/examples/space_hulk/ui.rl">ui.rl of Space Hulk</a>
+is an interface where every action can be made with the mouse. Units are drawn over a
+map of 28 rows of 29 squares, with the orders beside it. It mostly uses what the guide
+shows: <code class="docutils literal notranslate"><span class="pre">Layers</span></code>, <code class="docutils literal notranslate"><span class="pre">Scatter</span></code>, <code class="docutils literal notranslate"><span class="pre">ActionButtons</span></code> and a selection.</p>
+<p><img alt="The map of Space Hulk with the orders beside it" src="_images/space_hulk.png" /></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="interface-widgets.html" class="btn btn-neutral float-left" title="All the widgets" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="interface_generation.html" class="btn btn-neutral float-right" title="How an interface is generated" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

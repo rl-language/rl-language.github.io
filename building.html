@@ -1,0 +1,251 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build and test RLC from source &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e259d695"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Interoperation with engines and languages" href="interoperating.html" />
+    <link rel="prev" title="Compiler and tools" href="rlc.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Build and test RLC from source</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prepare-the-workspace">Prepare the workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-the-compiler">Build the compiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rebuild-and-run-tests">Rebuild and run tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#run-the-compiler">Run the compiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#package-for-python">Package for Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-benchmarks">Running benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#preview-the-documentation">Preview the documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#document-the-standard-library">Document the standard library</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stdlib/index.html">Standard library</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Build and test RLC from source</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/building.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="build-and-test-rlc-from-source">
+<h1>Build and test RLC from source<a class="headerlink" href="#build-and-test-rlc-from-source" title="Link to this heading"></a></h1>
+<p>To run Rulebook programs with a packaged compiler, follow the <a class="reference internal" href="tutorial.html#installation"><span class="std std-ref">installation guide</span></a>. Use a source build to work on the compiler, runtime or standard library.</p>
+<section id="prepare-the-workspace">
+<h2>Prepare the workspace<a class="headerlink" href="#prepare-the-workspace" title="Link to this heading"></a></h2>
+<p>These instructions use Bash on Linux or macOS. Install Git, Python 3 with virtual environment support, CMake, Ninja, Clang and Clang++. The default Linux build also uses LLD. On macOS, install the Xcode command line tools for the system SDK.</p>
+<p>Run the commands below from the <strong>parent</strong> of the checkout. The build script expects the checkout to be named <code class="docutils literal notranslate"><span class="pre">rlc</span></code> and creates sibling directories for LLVM and RLC. If you already have this layout, skip the clone and update the submodules with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">-C</span> <span class="pre">rlc</span> <span class="pre">submodule</span> <span class="pre">update</span> <span class="pre">--init</span> <span class="pre">--recursive</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>rlc-infrastructure
+<span class="nb">cd</span><span class="w"> </span>rlc-infrastructure
+git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/rl-language/rlc.git<span class="w"> </span>rlc
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>rlc/environment.sh
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>rlc/requirements.txt
+</pre></div>
+</div>
+<p>In each new shell, return to <code class="docutils literal notranslate"><span class="pre">rlc-infrastructure</span></code> and run <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">rlc/environment.sh</span></code>. This activates the virtual environment and adds the local LLVM tools and libraries to the search paths.</p>
+</section>
+<section id="build-the-compiler">
+<h2>Build the compiler<a class="headerlink" href="#build-the-compiler" title="Link to this heading"></a></h2>
+<p>The first build downloads and builds LLVM if a suitable installation is missing. To inspect the commands first, append <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code>. For a release build on Linux, run</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>rlc/build.py<span class="w"> </span>--no-debug-llvm<span class="w"> </span>--no-debug-rlc
+</pre></div>
+</div>
+<p>On macOS, add <code class="docutils literal notranslate"><span class="pre">--no-use-lld</span></code>. The script configures, builds, tests and installs RLC. The installed compiler is <code class="docutils literal notranslate"><span class="pre">rlc-release/install/bin/rlc</span></code>.</p>
+<ul class="simple">
+<li><p>Omit <code class="docutils literal notranslate"><span class="pre">--no-debug-rlc</span></code> to also build <code class="docutils literal notranslate"><span class="pre">rlc-debug</span></code>. Keep <code class="docutils literal notranslate"><span class="pre">--no-debug-llvm</span></code> to use release LLVM for both compilers.</p></li>
+<li><p>Omit both flags to build debug and release versions of LLVM and RLC.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">--llvm-dir</span> <span class="pre">/path/to/llvm-install</span></code> to reuse a compatible LLVM installation containing Clang and MLIR. See <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">rlc/build.py</span> <span class="pre">--help</span></code> for linkage and compiler options.</p></li>
+</ul>
+</section>
+<section id="rebuild-and-run-tests">
+<h2>Rebuild and run tests<a class="headerlink" href="#rebuild-and-run-tests" title="Link to this heading"></a></h2>
+<p>After editing sources, reuse the configured build directory. Replace <code class="docutils literal notranslate"><span class="pre">rlc-release</span></code> with <code class="docutils literal notranslate"><span class="pre">rlc-debug</span></code> throughout for a debug build.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ninja<span class="w"> </span>-C<span class="w"> </span>rlc-release
+ctest<span class="w"> </span>--test-dir<span class="w"> </span>rlc-release<span class="w"> </span>--output-on-failure
+ninja<span class="w"> </span>-C<span class="w"> </span>rlc-release<span class="w"> </span>install
+</pre></div>
+</div>
+<p>To run just the compiler tests, use Lit. The second command selects tests by name. The third runs the interpreter configuration.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>lit<span class="w"> </span>-sv<span class="w"> </span>rlc-release/tool/rlc/test
+lit<span class="w"> </span>-sv<span class="w"> </span>rlc-release/tool/rlc/test<span class="w"> </span>--filter<span class="w"> </span>tic_tac_toe
+lit<span class="w"> </span>-sv<span class="w"> </span>-Dinterpret<span class="o">=</span><span class="m">1</span><span class="w"> </span>rlc-release/tool/rlc/test
+</pre></div>
+</div>
+</section>
+<section id="run-the-compiler">
+<h2>Run the compiler<a class="headerlink" href="#run-the-compiler" title="Link to this heading"></a></h2>
+<p>Save the <a class="reference internal" href="language-reference.html#rlc"><span class="std std-ref">first example</span></a> as <code class="docutils literal notranslate"><span class="pre">example.rl</span></code> in the workspace. The installed compiler locates its own runtime and standard library.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc-release/install/bin/rlc<span class="w"> </span>example.rl<span class="w"> </span>-o<span class="w"> </span>example
+./example
+</pre></div>
+</div>
+<p>For the Linux build tree, point the compiler at the source modules and runtime archive explicitly.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc-release/tool/rlc/rlc<span class="w"> </span>example.rl<span class="w"> </span>-i<span class="w"> </span>rlc/stdlib<span class="w"> </span>--runtime-lib<span class="w"> </span>rlc-release/lib/runtime/libruntime.a<span class="w"> </span>-o<span class="w"> </span>example
+</pre></div>
+</div>
+</section>
+<section id="package-for-python">
+<h2>Package for Python<a class="headerlink" href="#package-for-python" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ninja<span class="w"> </span>-C<span class="w"> </span>rlc-release<span class="w"> </span>pip_package
+ls<span class="w"> </span>rlc-release/dist
+</pre></div>
+</div>
+<p>Install the wheel for your Python version and platform using <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span></code> followed by its path.</p>
+</section>
+<section id="running-benchmarks">
+<h2>Running benchmarks<a class="headerlink" href="#running-benchmarks" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">rlc-release/install/bin/rlc</span> <span class="pre">example.rl</span> <span class="pre">--timing</span> <span class="pre">-o</span> <span class="pre">example</span></code> to measure compilation. To measure the execution speed of compiled code, run <code class="docutils literal notranslate"><span class="pre">rlc-release/lib/utils/benchmark/ConnectFourBenchmark</span></code>. Other benchmark executables live in the same directory.</p>
+</section>
+<section id="preview-the-documentation">
+<h2>Preview the documentation<a class="headerlink" href="#preview-the-documentation" title="Link to this heading"></a></h2>
+<p>Install Graphviz and a TeX distribution with TikZ and PDF conversion tools for diagrams. Install the documentation dependencies in the active environment and build with warnings treated as errors.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>sphinx<span class="w"> </span>myst-parser<span class="w"> </span>sphinx-rtd-theme<span class="w"> </span>sphinxcontrib-tikz
+python<span class="w"> </span>-m<span class="w"> </span>sphinx<span class="w"> </span>-W<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>rlc/docs/sphinx_doc<span class="w"> </span>docs-html
+</pre></div>
+</div>
+<p>Open <code class="docutils literal notranslate"><span class="pre">docs-html/index.html</span></code>.</p>
+</section>
+<section id="document-the-standard-library">
+<h2>Document the standard library<a class="headerlink" href="#document-the-standard-library" title="Link to this heading"></a></h2>
+<p>The pages under <code class="docutils literal notranslate"><span class="pre">rlc/docs/sphinx_doc/stdlib</span></code> are written by <code class="docutils literal notranslate"><span class="pre">rlc-doc</span></code> from the comments of the modules in <code class="docutils literal notranslate"><span class="pre">rlc/stdlib</span></code>. Edit the comments instead of the pages, then update them.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ninja<span class="w"> </span>-C<span class="w"> </span>rlc-release<span class="w"> </span>update_stdlibdoc
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">stdlibdoc_is_up_to_date</span></code> test fails when a page differs from its module. The <code class="docutils literal notranslate"><span class="pre">index.rst</span></code> files are written by hand.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rlc-doc</span></code> reads comments as follows.</p>
+<ul class="simple">
+<li><p>The comment above a declaration describes it. Use backticks for code, and indent examples by four more spaces. The page writes <strong>Example:</strong> above them.</p></li>
+<li><p>The first comment of a file describes the module if an empty line or an import follows it. License headers are left out.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">----</span> <span class="pre">colors</span></code> starts a section of the page. A comment right below it introduces the section.</p></li>
+<li><p>Names that start with an underscore are private and are left out, and so is a field named <code class="docutils literal notranslate"><span class="pre">unused</span></code>.</p></li>
+<li><p>A function without a comment whose body is only <code class="docutils literal notranslate"><span class="pre">return</span></code> is left out. It gives a trait to a type, and the page lists the traits of each type.</p></li>
+<li><p>Functions without a comment are shown together. A function without a comment that follows one with the same name shares its description.</p></li>
+<li><p>Functions that follow each other and have the same comment, as operators do, are shown once with it.</p></li>
+<li><p>Functions whose first parameter is a type of the module are shown with that type.</p></li>
+<li><p>The first sentence about a module is its description in the list of the modules.</p></li>
+</ul>
+<p>The pages of a library, which <code class="docutils literal notranslate"><span class="pre">--library</span></code> writes, link the names of types and modules. The lists of the types that satisfy each trait come from the type checker. A module that uses declarations of the program it is compiled with, as <code class="docutils literal notranslate"><span class="pre">learn</span></code> does, cannot be type checked and must be given to <code class="docutils literal notranslate"><span class="pre">--entry-module</span></code> in <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>.</p>
+<p>The pages are plain Markdown. <code class="docutils literal notranslate"><span class="pre">_ext/stdlib_pages.py</span></code> and <code class="docutils literal notranslate"><span class="pre">_static/custom.css</span></code> choose how the site shows them.</p>
+<p>List the public declarations of a module that have no comment with <code class="docutils literal notranslate"><span class="pre">--undocumented</span></code>. The tool also works on your own programs.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc-release/tool/rlc-doc/rlc-doc<span class="w"> </span>--undocumented<span class="w"> </span>rlc/stdlib/rng.rl
+rlc-release/tool/rlc-doc/rlc-doc<span class="w"> </span>game.rl<span class="w"> </span>-o<span class="w"> </span>game.md
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rlc.html" class="btn btn-neutral float-left" title="Compiler and tools" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="interoperating.html" class="btn btn-neutral float-right" title="Interoperation with engines and languages" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
