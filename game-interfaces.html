@@ -71,6 +71,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#hide-what-others-must-not-see">Hide what others must not see</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#use-pictures">Use pictures</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#show-details-under-the-mouse">Show details under the mouse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#zoom-in-on-a-map">Zoom in on a map</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#change-colors-and-sizes">Change colors and sizes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#make-panels-and-buttons-look-good">Make panels and buttons look good</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#give-each-player-a-color">Give each player a color</a></li>
@@ -469,7 +470,7 @@ rule. <code class="docutils literal notranslate"><span class="pre">OwnerOnly</sp
 <h3>Use pictures<a class="headerlink" href="#use-pictures" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">Picture</span></code> shows a file at the size you give, in pixels. To put pieces on it, write
 a function that says where each one goes:</p>
-<!-- draw battle_pictures -->
+<!-- code battle_sea -->
 <div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Pixel</span><span class="p">:</span>
     <span class="nc">Int</span> <span class="n">x</span>
     <span class="nc">Int</span> <span class="n">y</span>
@@ -480,11 +481,15 @@ a function that says where each one goes:</p>
     <span class="n">pixel</span><span class="p">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">40</span> <span class="o">+</span> <span class="n">game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">[</span><span class="n">soldier</span><span class="p">].</span><span class="n">y</span><span class="p">.</span><span class="n">value</span> <span class="o">*</span> <span class="mi">80</span>
     <span class="kr">return</span> <span class="n">pixel</span>
 
-<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
-    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span>
-        <span class="nc">Picture</span><span class="o">&lt;</span><span class="s2">"map.png"</span><span class="p">,</span> <span class="mi">520</span><span class="p">,</span> <span class="mi">320</span><span class="o">&gt;</span><span class="p">,</span>
-        <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"soldiers"</span><span class="p">,</span> <span class="nc">PlacedAt</span><span class="o">&lt;</span><span class="n">soldier_at</span><span class="o">&gt;&gt;</span>
-    <span class="o">&gt;</span>
+<span class="kr">using</span> <span class="nc">Sea</span> <span class="o">=</span> <span class="nc">Layers</span><span class="o">&lt;</span>
+    <span class="nc">Picture</span><span class="o">&lt;</span><span class="s2">"map.png"</span><span class="p">,</span> <span class="mi">520</span><span class="p">,</span> <span class="mi">320</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"soldiers"</span><span class="p">,</span> <span class="nc">PlacedAt</span><span class="o">&lt;</span><span class="n">soldier_at</span><span class="o">&gt;&gt;</span>
+<span class="o">&gt;</span>
+</pre></div>
+</div>
+<!-- draw battle_pictures with battle_sea -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Sea</span>
     <span class="nc">Soldier</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="p">,</span> <span class="nc">PictureOf</span><span class="o">&lt;</span><span class="s2">"ship_{}.png"</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="o">&gt;&gt;</span>
 </pre></div>
 </div>
@@ -521,6 +526,50 @@ card with two fields:</p>
 <p><code class="docutils literal notranslate"><span class="pre">ComputedFor</span></code> is a <code class="docutils literal notranslate"><span class="pre">Computed</span></code> whose function also takes arguments, here the
 soldier under the mouse. Without <code class="docutils literal notranslate"><span class="pre">Tooltip</span></code> around it, the card stays in the
 window.</p>
+<p>Such a function can read secrets. When a card is one, take the viewer after the other
+arguments, and show nothing to anyone else:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">card_seen</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">card</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">viewer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Card</span> <span class="p">{</span> <span class="n">game</span><span class="p">.</span><span class="n">cards</span><span class="p">[</span><span class="n">card</span><span class="p">].</span><span class="n">owner</span> <span class="o">==</span> <span class="n">viewer</span> <span class="o">or</span> <span class="n">viewer</span> <span class="o">==</span> <span class="o">-</span><span class="mi">2</span> <span class="p">}:</span>
+    <span class="kr">return</span> <span class="n">game</span><span class="p">.</span><span class="n">cards</span><span class="p">[</span><span class="n">card</span><span class="p">]</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">WithTooltip</span></code> is shorter when the tooltip only needs the value under the mouse. It
+takes what to show, and what to show beside the mouse. Here that is the ship again, four
+times as large, and its health:</p>
+<!-- draw battle_beside with battle_sea -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Ship</span> <span class="o">=</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="p">,</span> <span class="nc">PictureOf</span><span class="o">&lt;</span><span class="s2">"ship_{}.png"</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="o">&gt;&gt;</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Sea</span>
+    <span class="nc">Soldier</span> <span class="o">-&gt;</span> <span class="nc">WithTooltip</span><span class="o">&lt;</span><span class="nc">Ship</span><span class="p">,</span> <span class="nc">Boxed</span><span class="o">&lt;</span><span class="nc">Area</span><span class="p">{</span><span class="n">padding</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">white</span><span class="p">},</span>
+        <span class="nc">Column</span><span class="o">&lt;</span><span class="nc">Scaled</span><span class="o">&lt;</span><span class="mi">400</span><span class="p">,</span> <span class="nc">Ship</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Health "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"health"</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><img alt="The ship under the mouse, larger, with its health" src="_images/battle_beside.png" /></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Scaled</span></code> makes any widget larger or smaller. It also works outside a tooltip.</p></li>
+<li><p>Nothing in the tooltip can be clicked.</p></li>
+<li><p>For a secret, put what is beside the mouse in an <code class="docutils literal notranslate"><span class="pre">OwnerOnly</span></code>. Then only its owner sees it.</p></li>
+</ul>
+</section>
+<section id="zoom-in-on-a-map">
+<h3>Zoom in on a map<a class="headerlink" href="#zoom-in-on-a-map" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Viewport</span></code> is a window onto something that is too large or too detailed to see at once.
+The player zooms with the wheel of the mouse or two fingers, and drags to move around:</p>
+<!-- draw battle_viewport with battle_sea -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Row</span><span class="o">&lt;</span><span class="nc">Viewport</span><span class="o">&lt;</span><span class="nc">View</span><span class="p">{</span><span class="n">width</span><span class="p">:</span> <span class="mi">520</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="mi">320</span><span class="p">,</span> <span class="n">max_zoom</span><span class="p">:</span> <span class="mi">500</span><span class="p">},</span> <span class="nc">Sea</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Round "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"round"</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="nc">Soldier</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="p">,</span> <span class="nc">PictureOf</span><span class="o">&lt;</span><span class="s2">"ship_{}.png"</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p><img alt="A part of the map, two and a half times as large" src="_images/battle_viewport.png" /></p>
+<ul class="simple">
+<li><p>At first, all of it shows. Write <code class="docutils literal notranslate"><span class="pre">start_zoom:</span> <span class="pre">100</span></code> to start at its usual size.</p></li>
+<li><p>Two clicks on something that cannot be clicked show again what was there at first.</p></li>
+<li><p>Clicks take what the player sees. Your events stay as they are.</p></li>
+<li><p>What the player looks at is no part of the game: it is no action, and others do not see it.</p></li>
+<li><p>Texts and shapes stay sharp. A picture does too, as long as its file has enough pixels.</p></li>
+</ul>
 </section>
 <section id="change-colors-and-sizes">
 <h3>Change colors and sizes<a class="headerlink" href="#change-colors-and-sizes" title="Link to this heading"></a></h3>

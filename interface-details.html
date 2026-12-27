@@ -414,7 +414,8 @@ or use an enum.</p></li>
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
 <p>The functions of <code class="docutils literal notranslate"><span class="pre">Computed</span></code>, <code class="docutils literal notranslate"><span class="pre">When</span></code> and the others take the value that is shown, or
 the whole game. If one has a precondition, nothing is shown while it is false.</p>
-<p><strong>Know who looks.</strong> Add an <code class="docutils literal notranslate"><span class="pre">Int</span></code> at the end to get the viewer:</p>
+<p><strong>Know who looks.</strong> Add an <code class="docutils literal notranslate"><span class="pre">Int</span></code> at the end to get the viewer. In a <code class="docutils literal notranslate"><span class="pre">ComputedFor</span></code> it
+comes after the other arguments:</p>
 <div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">turn</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">viewer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">String</span><span class="p">:</span>
     <span class="kr">if</span> <span class="n">game</span><span class="p">.</span><span class="n">current</span> <span class="o">==</span> <span class="n">viewer</span><span class="p">:</span>
         <span class="kr">return</span> <span class="s2">"your turn"</span><span class="n">s</span>
