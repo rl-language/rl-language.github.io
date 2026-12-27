@@ -84,6 +84,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#interop-with-unity-and-csharp">Interop with Unity and CSharp</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#interop-with-godot">Interop with godot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#interop-with-unreal">Interop with unreal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#names-that-are-keywords">Names that are keywords</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#cmake">CMake</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#changes-from-0-5-0">Changes from 0.5.0</a></li>
 </ul>
@@ -511,6 +512,43 @@ Relevant files are:</p>
 <section id="interop-with-unreal">
 <h2>Interop with unreal<a class="headerlink" href="#interop-with-unreal" title="Link to this heading"></a></h2>
 <p>Unfortunately there is no way for an Unreal engine plugin to hook into the build system of Unreal. We have no way to package Rulebook in a way that can be hot reloaded from Unreal without the Unreal programmer providing some code themselves. For Unreal you have to start from the CPP interop and build from there.</p>
+</section>
+<section id="names-that-are-keywords">
+<h2>Names that are keywords<a class="headerlink" href="#names-that-are-keywords" title="Link to this heading"></a></h2>
+<p>A name of your program can be a keyword of the other language, as <code class="docutils literal notranslate"><span class="pre">from</span></code> in
+Python. The wrapper then uses another name:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Wrapper</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">from</span></code>, <code class="docutils literal notranslate"><span class="pre">class</span></code>, <code class="docutils literal notranslate"><span class="pre">new</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Python</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">from_</span></code>, <code class="docutils literal notranslate"><span class="pre">class_</span></code>, <code class="docutils literal notranslate"><span class="pre">new</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>JavaScript, for functions and classes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">from</span></code>, <code class="docutils literal notranslate"><span class="pre">class_</span></code>, <code class="docutils literal notranslate"><span class="pre">new_</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>C and C++</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">from</span></code>, <code class="docutils literal notranslate"><span class="pre">class_</span></code>, <code class="docutils literal notranslate"><span class="pre">new_</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Ruby</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">from</span></code>, <code class="docutils literal notranslate"><span class="pre">class_</span></code>, <code class="docutils literal notranslate"><span class="pre">new</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>C#</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">from</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;class</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;new</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The C headers avoid the keywords of C++ too, since both languages can include
+them. In Python, <code class="docutils literal notranslate"><span class="pre">lib</span></code>, <code class="docutils literal notranslate"><span class="pre">ctypes</span></code>, <code class="docutils literal notranslate"><span class="pre">builtins</span></code>, <code class="docutils literal notranslate"><span class="pre">wrappers</span></code> and <code class="docutils literal notranslate"><span class="pre">signatures</span></code> get
+an underscore as well, because the wrapper uses them. In Ruby, a class starts
+with a capital letter: <code class="docutils literal notranslate"><span class="pre">unit</span></code> is <code class="docutils literal notranslate"><span class="pre">Unit</span></code>.</p>
+<p>Do not give the names <code class="docutils literal notranslate"><span class="pre">from</span></code> and <code class="docutils literal notranslate"><span class="pre">from_</span></code> to two fields of the same class, or to
+two functions: they would be the same in the wrapper.</p>
+<p><a class="reference internal" href="game-interfaces.html"><span class="std std-doc">Interfaces</span></a> do this on their own. In their rules, write the
+names of your program.</p>
 </section>
 <section id="cmake">
 <h2>CMake<a class="headerlink" href="#cmake" title="Link to this heading"></a></h2>

@@ -200,14 +200,6 @@ returns its class.</p>
 <p>Where a widget is: the path C of its value, how the language reads the value,
 and the events P of simulation_events that no widget around it took. Layout
 widgets pass it on unchanged.</p>
-<section id="functions-on-cursor">
-<h3>Functions on Cursor<a class="headerlink" href="#functions-on-cursor" title="Link to this heading"></a></h3>
-<div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">at_field</span><span class="p">(</span><a href="#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span><span class="p">,</span> <span class="nc">F</span> <span class="n">path</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span>
-</pre></div>
-</div>
-</div>
-</section>
 </section>
 <section id="functions">
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
@@ -286,6 +278,16 @@ widgets pass it on unchanged.</p>
 </pre></div>
 </div>
 <p>Game.board.slots[i0][i1]</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">at_field</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span><span class="p">,</span>
+    <span class="nc">F</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span>
+</pre></div>
+</div>
 </div>
 </section>
 </section>

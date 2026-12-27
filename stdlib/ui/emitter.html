@@ -94,6 +94,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#scenetarget">SceneTarget</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#eventmatch">EventMatch</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#emitter">Emitter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-names-of-the-game">The names of the game</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-declared-classes">The declared classes</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="interface.html">ui.interface</a></li>
@@ -390,6 +392,41 @@ over the widget, and what it does.</p>
 </div>
 </div>
 <div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">is_keyword</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether <code class="docutils literal notranslate"><span class="pre">name</span></code> is a keyword of the language.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">member_name</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">member_name</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The name of a field or of a method in the wrapper. A keyword can be one in
+JavaScript, but not what every value of the wrapper has.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">member_path</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">member_name</span></code> of each field of a path, as <code class="docutils literal notranslate"><span class="pre">position.from_</span></code> for
+<code class="docutils literal notranslate"><span class="pre">position.from</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">class_name</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The name of a class in the wrapper.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">is_taken_in_methods</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether a method that makes an action cannot have a variable with this name,
+because it is a keyword or because the method uses the name for something
+else.</p>
+</div>
+<div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">root_code</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
 </pre></div>
 </div>
@@ -554,7 +591,17 @@ around it calls the widget.</p>
     <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">doc</span><span class="p">,</span>
     <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">body</span>
 <span class="p">)</span>
-<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">is_declared</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">runtime_classes</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The same, as an import needs them.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">is_declared</span><span class="p">(</span><a href="#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
 </pre></div>
 </div>
 </div>
@@ -617,6 +664,24 @@ is the base.</p>
 <p>Returns the text without the new lines at the end.</p>
 </div>
 </section>
+</section>
+<section id="the-names-of-the-game">
+<h2>The names of the game<a class="headerlink" href="#the-names-of-the-game" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">is_one_of</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">name</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">words</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether <code class="docutils literal notranslate"><span class="pre">name</span></code> is one of <code class="docutils literal notranslate"><span class="pre">words</span></code>, which are separated by spaces.</p>
+</div>
+</section>
+<section id="the-declared-classes">
+<h2>The declared classes<a class="headerlink" href="#the-declared-classes" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">runtime_class_names</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">StringLiteral</span>
+</pre></div>
+</div>
+<p>The classes of the runtimes, which a generated class cannot be named as.</p>
+</div>
 </section>
 </section>
 

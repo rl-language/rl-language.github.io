@@ -72,6 +72,9 @@
 <li class="toctree-l3"><a class="reference internal" href="#use-pictures">Use pictures</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#show-details-under-the-mouse">Show details under the mouse</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#change-colors-and-sizes">Change colors and sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#make-panels-and-buttons-look-good">Make panels and buttons look good</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#give-each-player-a-color">Give each player a color</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#move-pieces-smoothly">Move pieces smoothly</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#animate-a-move">Animate a move</a></li>
 </ul>
 </li>
@@ -294,6 +297,9 @@ In short, it is:</p>
 <li><p><a class="reference internal" href="#use-pictures">Use pictures</a></p></li>
 <li><p><a class="reference internal" href="#show-details-under-the-mouse">Show details under the mouse</a></p></li>
 <li><p><a class="reference internal" href="#change-colors-and-sizes">Change colors and sizes</a></p></li>
+<li><p><a class="reference internal" href="#make-panels-and-buttons-look-good">Make panels and buttons look good</a></p></li>
+<li><p><a class="reference internal" href="#give-each-player-a-color">Give each player a color</a></p></li>
+<li><p><a class="reference internal" href="#move-pieces-smoothly">Move pieces smoothly</a></p></li>
 <li><p><a class="reference internal" href="#animate-a-move">Animate a move</a></p></li>
 </ul>
 <section id="put-pieces-on-a-board">
@@ -537,6 +543,71 @@ one part:</p>
 </pre></div>
 </div>
 <p><img alt="The same map, smaller and on a dark background" src="_images/battle_theme.png" /></p>
+</section>
+<section id="make-panels-and-buttons-look-good">
+<h3>Make panels and buttons look good<a class="headerlink" href="#make-panels-and-buttons-look-good" title="Link to this heading"></a></h3>
+<p>A <code class="docutils literal notranslate"><span class="pre">Boxed</span></code> can go from one color to another, let you see what is behind it, and
+have a shadow. <code class="docutils literal notranslate"><span class="pre">WithButtons</span></code> does it for the buttons inside. <code class="docutils literal notranslate"><span class="pre">Centered</span></code> puts what
+is in a row at the middle of its height:</p>
+<!-- draw battle_looks with battle_board -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Panel</span> <span class="o">=</span> <span class="nc">Boxed</span><span class="o">&lt;</span>
+    <span class="nc">Area</span><span class="p">{</span>
+        <span class="n">width</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span> <span class="n">padding</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span> <span class="n">shadow</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="n">color</span><span class="p">:</span> <span class="nc">Rgb</span><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">58</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">92</span><span class="p">,</span> <span class="n">transparency</span><span class="p">:</span> <span class="mi">15</span><span class="p">},</span>
+        <span class="n">fade</span><span class="p">:</span> <span class="nc">Rgb</span><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">36</span><span class="p">,</span> <span class="n">transparency</span><span class="p">:</span> <span class="mi">15</span><span class="p">}</span>
+    <span class="p">},</span>
+    <span class="nc">WithSizes</span><span class="o">&lt;</span><span class="nc">Sizes</span><span class="p">{</span><span class="n">color</span><span class="p">:</span> <span class="n">white</span><span class="p">},</span> <span class="nc">Centered</span><span class="o">&lt;</span><span class="nc">Row</span><span class="o">&lt;</span>
+        <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Round "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"round"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+        <span class="nc">WithButtons</span><span class="o">&lt;</span>
+            <span class="nc">Buttons</span><span class="p">{</span><span class="n">color</span><span class="p">:</span> <span class="nc">Rgb</span><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">224</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">150</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">50</span><span class="p">},</span> <span class="n">fade</span><span class="p">:</span> <span class="nc">Rgb</span><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">176</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">84</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">30</span><span class="p">},</span> <span class="n">radius</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="n">shadow</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="n">padding</span><span class="p">:</span> <span class="mi">12</span><span class="p">},</span>
+            <span class="nc">Button</span><span class="o">&lt;</span><span class="s2">"End turn"</span><span class="p">,</span> <span class="nc">OnClick</span><span class="o">&lt;</span><span class="nc">GameEndTurn</span><span class="o">&gt;&gt;</span>
+        <span class="o">&gt;</span>
+    <span class="o">&gt;&gt;&gt;</span>
+<span class="o">&gt;</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Battlefield</span><span class="p">,</span> <span class="nc">Panel</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><img alt="A see-through panel over the map, with a round orange button" src="_images/battle_looks.png" /></p>
+</section>
+<section id="give-each-player-a-color">
+<h3>Give each player a color<a class="headerlink" href="#give-each-player-a-color" title="Link to this heading"></a></h3>
+<p>A color in a rule never changes. <code class="docutils literal notranslate"><span class="pre">Tinted</span></code> takes one from a function, and the
+widgets inside have it where you write <code class="docutils literal notranslate"><span class="pre">tint</span></code>:</p>
+<!-- draw battle_tinted with battle_board -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">side_color</span><span class="p">(</span><span class="nc">Soldier</span> <span class="n">soldier</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Rgb</span><span class="p">:</span>
+    <span class="kr">if</span> <span class="n">soldier</span><span class="p">.</span><span class="n">player</span><span class="p">.</span><span class="n">value</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="kr">return</span> <span class="n">rgb</span><span class="p">(</span><span class="mi">52</span><span class="p">,</span> <span class="mi">112</span><span class="p">,</span> <span class="mi">205</span><span class="p">)</span>
+    <span class="kr">return</span> <span class="n">rgb</span><span class="p">(</span><span class="mi">190</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span>
+
+<span class="kr">using</span> <span class="nc">Token</span> <span class="o">=</span> <span class="nc">Tinted</span><span class="o">&lt;</span><span class="n">side_color</span><span class="p">,</span> <span class="nc">Layers</span><span class="o">&lt;</span>
+    <span class="nc">Ring</span><span class="o">&lt;</span><span class="nc">Circle</span><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">tint</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span>
+    <span class="nc">Ring</span><span class="o">&lt;</span><span class="nc">Circle</span><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">white</span><span class="p">}</span><span class="o">&gt;</span>
+<span class="o">&gt;&gt;</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"map"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"soldiers"</span><span class="p">,</span> <span class="nc">Scatter</span><span class="o">&lt;</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="nc">Token</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p><img alt="Two blue and two red soldiers" src="_images/battle_tinted.png" /></p>
+<p>The function can also return a name, as <code class="docutils literal notranslate"><span class="pre">Palette::red</span></code>. Then it returns a
+<code class="docutils literal notranslate"><span class="pre">Palette</span></code>.</p>
+</section>
+<section id="move-pieces-smoothly">
+<h3>Move pieces smoothly<a class="headerlink" href="#move-pieces-smoothly" title="Link to this heading"></a></h3>
+<p>With a <code class="docutils literal notranslate"><span class="pre">Glides</span></code> around them, pieces go to their new place instead of jumping
+there. This takes 300 milliseconds:</p>
+<!-- draw battle_glides with battle_board -->
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"map"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"soldiers"</span><span class="p">,</span> <span class="nc">Glides</span><span class="o">&lt;</span><span class="mi">300</span><span class="p">,</span> <span class="nc">Scatter</span><span class="o">&lt;</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="p">,</span> <span class="nc">Piece</span><span class="o">&gt;&gt;&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p><img alt="A soldier between two squares" src="_images/battle_glides.png" /></p>
+<p><code class="docutils literal notranslate"><span class="pre">Glides</span></code> also takes a <code class="docutils literal notranslate"><span class="pre">Placed</span></code>, a <code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code>, a <code class="docutils literal notranslate"><span class="pre">Stacked</span></code> or an <code class="docutils literal notranslate"><span class="pre">EveryIndex</span></code>.
+It knows a piece by its number in the list. If you remove a piece from the middle
+of a <code class="docutils literal notranslate"><span class="pre">Vector</span></code>, the ones after it take its number and move to the wrong place, so
+keep the pieces in an array.</p>
 </section>
 <section id="animate-a-move">
 <h3>Animate a move<a class="headerlink" href="#animate-a-move" title="Link to this heading"></a></h3>

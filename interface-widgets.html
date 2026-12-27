@@ -335,13 +335,29 @@ picture.</p>
 <td><p><img alt="7 in a yellow box" src="_images/w_boxed.png" /></p></td>
 <td><p>a box around something. <code class="docutils literal notranslate"><span class="pre">Area</span></code> also has <code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code>, <code class="docutils literal notranslate"><span class="pre">border</span></code> and <code class="docutils literal notranslate"><span class="pre">centered</span></code></p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Boxed&lt;Area{padding:</span> <span class="pre">14,</span> <span class="pre">radius:</span> <span class="pre">14,</span> <span class="pre">color:</span> <span class="pre">orange,</span> <span class="pre">fade:</span> <span class="pre">red,</span> <span class="pre">shadow:</span> <span class="pre">4},</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
+<td><p><img alt="7 in a box that goes from orange to red, with a shadow" src="_images/w_depth.png" /></p></td>
+<td><p>a second color at the bottom, and a shadow. <code class="docutils literal notranslate"><span class="pre">Rectangle</span></code> has them too</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Centered&lt;Row&lt;Ring&lt;Circle{radius:</span> <span class="pre">24,</span> <span class="pre">color:</span> <span class="pre">orange}&gt;,</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;&gt;</span></code></p></td>
+<td><p><img alt="A large disc, and a 7 at the middle of its height" src="_images/w_centered.png" /></p></td>
+<td><p>the widgets of a <code class="docutils literal notranslate"><span class="pre">Row</span></code> at the middle of its height, or those of a <code class="docutils literal notranslate"><span class="pre">Column</span></code> at the middle of its width</p></td>
+</tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WithSizes&lt;Sizes{font:</span> <span class="pre">44,</span> <span class="pre">weight:</span> <span class="pre">bold},</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
 <td><p><img alt="A large 7" src="_images/w_style.png" /></p></td>
 <td><p>other sizes, font or color</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Framed&lt;Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Tinted&lt;warm,</span> <span class="pre">Row&lt;Ring&lt;Circle{radius:</span> <span class="pre">12,</span> <span class="pre">color:</span> <span class="pre">tint}&gt;,</span> <span class="pre">WithSizes&lt;Sizes{color:</span> <span class="pre">tint},</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;&gt;&gt;</span></code></p></td>
+<td><p><img alt="A 7 beside a disc, both red" src="_images/w_tinted.png" /></p></td>
+<td><p>gives the color <code class="docutils literal notranslate"><span class="pre">tint</span></code> inside. A function returns it, as an <code class="docutils literal notranslate"><span class="pre">Rgb</span></code> or a <code class="docutils literal notranslate"><span class="pre">Palette</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Framed&lt;Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
 <td><p><img alt="7 on a button" src="_images/w_framed.png" /></p></td>
 <td><p>the background of a button</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WithButtons&lt;Buttons{color:</span> <span class="pre">orange,</span> <span class="pre">fade:</span> <span class="pre">yellow,</span> <span class="pre">radius:</span> <span class="pre">14,</span> <span class="pre">shadow:</span> <span class="pre">4,</span> <span class="pre">padding:</span> <span class="pre">12},</span> <span class="pre">Framed&lt;Field&lt;&quot;number&quot;&gt;&gt;&gt;</span></code></p></td>
+<td><p><img alt="7 on a round button with a shadow" src="_images/w_buttons.png" /></p></td>
+<td><p>changes how the buttons inside look</p></td>
 </tr>
 </tbody>
 </table>
@@ -404,10 +420,13 @@ picture.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Tooltip&lt;&quot;name&quot;,</span> <span class="pre">widget&gt;</span></code></p></td>
 <td><p>a box beside the mouse. See <a class="reference internal" href="game-interfaces.html#show-details-under-the-mouse"><span class="std std-ref">the recipe</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Unmarked&lt;widget&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Glides&lt;300,</span> <span class="pre">widget&gt;</span></code></p></td>
+<td><p>moves the elements of a <code class="docutils literal notranslate"><span class="pre">Scatter</span></code>, <code class="docutils literal notranslate"><span class="pre">Placed</span></code> or <code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code> to their new places in 300 milliseconds. See <a class="reference internal" href="game-interfaces.html#move-pieces-smoothly"><span class="std std-ref">the recipe</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Unmarked&lt;widget&gt;</span></code></p></td>
 <td><p>leaves out the green borders, for when nearly everything can be clicked</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Unseen</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Unseen</span></code></p></td>
 <td><p>nothing at all</p></td>
 </tr>
 </tbody>
@@ -487,7 +506,11 @@ picture.</p>
 <code class="docutils literal notranslate"><span class="pre">active</span></code> for what can be clicked, <code class="docutils literal notranslate"><span class="pre">secondary</span></code> for the right button, <code class="docutils literal notranslate"><span class="pre">hover</span></code> for
 what is under the mouse, and <code class="docutils literal notranslate"><span class="pre">selected</span></code>. What you leave out keeps its usual
 color.</p>
-<p>A color is a name such as <code class="docutils literal notranslate"><span class="pre">red</span></code>, or <code class="docutils literal notranslate"><span class="pre">Rgb{r:</span> <span class="pre">47,</span> <span class="pre">g:</span> <span class="pre">56,</span> <span class="pre">b:</span> <span class="pre">73}</span></code>.</p>
+<p>A color is a name such as <code class="docutils literal notranslate"><span class="pre">red</span></code>, or <code class="docutils literal notranslate"><span class="pre">Rgb{r:</span> <span class="pre">47,</span> <span class="pre">g:</span> <span class="pre">56,</span> <span class="pre">b:</span> <span class="pre">73}</span></code>. In a function, write
+<code class="docutils literal notranslate"><span class="pre">Palette::red</span></code> or <code class="docutils literal notranslate"><span class="pre">rgb(47,</span> <span class="pre">56,</span> <span class="pre">73)</span></code>. <code class="docutils literal notranslate"><span class="pre">tint</span></code> is the color of the <code class="docutils literal notranslate"><span class="pre">Tinted</span></code> around the
+widget.</p>
+<p>To see what is behind a color, write how much of it you see, from 0 to 100:
+<code class="docutils literal notranslate"><span class="pre">Rgb{r:</span> <span class="pre">0,</span> <span class="pre">g:</span> <span class="pre">0,</span> <span class="pre">b:</span> <span class="pre">0,</span> <span class="pre">transparency:</span> <span class="pre">60}</span></code>, or <code class="docutils literal notranslate"><span class="pre">rgb(0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">60)</span></code> in a function.</p>
 </section>
 <section id="fonts">
 <h2>Fonts<a class="headerlink" href="#fonts" title="Link to this heading"></a></h2>
@@ -522,6 +545,9 @@ folder of the pictures. <code class="docutils literal notranslate"><span class="
 
 <span class="kn">fun</span> <span class="n">radius</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
     <span class="kr">return</span> <span class="n">game</span><span class="p">.</span><span class="n">number</span> <span class="o">*</span> <span class="mi">4</span>
+
+<span class="kn">fun</span> <span class="n">warm</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Rgb</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">rgb</span><span class="p">(</span><span class="mi">20</span> <span class="o">*</span> <span class="n">game</span><span class="p">.</span><span class="n">number</span> <span class="o">+</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 
 <span class="kn">fun</span> <span class="n">corners</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">Pixel</span><span class="o">&gt;</span><span class="p">:</span>
     <span class="kr">let</span> <span class="n">points</span> <span class="p">:</span> <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">Pixel</span><span class="o">&gt;</span>

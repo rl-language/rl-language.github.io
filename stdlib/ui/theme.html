@@ -170,9 +170,11 @@
     <span class="n">black</span>
     <span class="n">white</span>
     <span class="n">gray</span>
+    <span class="n">tint</span>
 </pre></div>
 </div>
-<p>The colors that have a name. <code class="docutils literal notranslate"><span class="pre">none</span></code> is the usual color of the interface.</p>
+<p>The colors that have a name. <code class="docutils literal notranslate"><span class="pre">none</span></code> is the usual color of the interface, and
+<code class="docutils literal notranslate"><span class="pre">tint</span></code> is the color that the <code class="docutils literal notranslate"><span class="pre">Tinted</span></code> around a widget gives.</p>
 <p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>, <a class="reference internal" href="../enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>.</p>
 </section>
 <section class="rl-type rl-cls" id="rgb">
@@ -181,6 +183,7 @@
     <span class="nc">Int</span> <span class="n">r</span>
     <span class="nc">Int</span> <span class="n">g</span>
     <span class="nc">Int</span> <span class="n">b</span>
+    <span class="nc">Int</span> <span class="n">transparency</span>
 </pre></div>
 </div>
 <p>Any other color, as its amounts of red, green and blue, from 0 to 255.</p>
@@ -189,6 +192,8 @@
     <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="drawable.html#filled"><span class="nc">Filled</span></a><span class="o">&lt;</span><a href="drawable.html#rectangle"><span class="nc">Rectangle</span></a><span class="p">{</span><span class="n">width</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <a href="#rgb"><span class="nc">Rgb</span></a><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">47</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">56</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">73</span><span class="p">}}</span><span class="o">&gt;</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">transparency</span></code> is how much you see of what is behind, from 0 for nothing to 100
+for everything.</p>
 </section>
 <section class="rl-type rl-using" id="color">
 <h3>Color<a class="headerlink" href="#color" title="Link to this heading"></a></h3>
@@ -196,6 +201,28 @@
 </pre></div>
 </div>
 <p>A color: a name such as <code class="docutils literal notranslate"><span class="pre">red</span></code>, or an <code class="docutils literal notranslate"><span class="pre">Rgb</span></code>.</p>
+</section>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">rgb</span><span class="p">(</span><span class="nc">Int</span> <span class="n">r</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">g</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">b</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#rgb"><span class="nc">Rgb</span></a>
+</pre></div>
+</div>
+<p>Returns a color, for a function that gives one to a <code class="docutils literal notranslate"><span class="pre">Tinted</span></code>.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">owner_color</span><span class="p">(</span><span class="nc">Unit</span> <span class="n">unit</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#rgb"><span class="nc">Rgb</span></a><span class="p">:</span>
+    <span class="kr">if</span> <span class="n">unit</span><span class="p">.</span><span class="n">owner</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="kr">return</span> <span class="n">rgb</span><span class="p">(</span><span class="mi">52</span><span class="p">,</span> <span class="mi">112</span><span class="p">,</span> <span class="mi">205</span><span class="p">)</span>
+    <span class="kr">return</span> <span class="n">rgb</span><span class="p">(</span><span class="mi">190</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">rgb</span><span class="p">(</span><span class="nc">Int</span> <span class="n">r</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">g</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">b</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">transparency</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#rgb"><span class="nc">Rgb</span></a>
+</pre></div>
+</div>
+<p>The same, for a color that lets you see what is behind.</p>
+</div>
 </section>
 </section>
 <section id="sizes">
@@ -249,6 +276,28 @@ change.</p>
 <p><strong>Example:</strong></p>
 <div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
     <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="drawable.html#withsizes"><span class="nc">WithSizes</span></a><span class="o">&lt;</span><a href="#id1"><span class="nc">Sizes</span></a><span class="p">{</span><span class="n">font</span><span class="p">:</span> <span class="mi">32</span><span class="p">,</span> <span class="n">font_name</span><span class="p">:</span> <span class="s2">"fonts/map.ttf"</span><span class="p">},</span> <a href="drawable.html#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="s2">"score"</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+</section>
+<section class="rl-type rl-cls" id="buttons">
+<h3>Buttons<a class="headerlink" href="#buttons" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Buttons</span><span class="p">:</span>
+    <a href="#color"><span class="nc">Color</span></a> <span class="n">color</span>
+    <span class="c1"># the color at the bottom, for a button that changes slowly from `color`</span>
+    <span class="c1"># at the top to this one</span>
+    <a href="#color"><span class="nc">Color</span></a> <span class="n">fade</span>
+    <span class="c1"># how round the corners are</span>
+    <a href="#size"><span class="nc">Size</span></a> <span class="n">radius</span>
+    <span class="c1"># how many pixels the shadow reaches around the button</span>
+    <a href="#size"><span class="nc">Size</span></a> <span class="n">shadow</span>
+    <span class="c1"># the space between the border and what is inside</span>
+    <a href="#size"><span class="nc">Size</span></a> <span class="n">padding</span>
+</pre></div>
+</div>
+<p>How the buttons in a <code class="docutils literal notranslate"><span class="pre">WithButtons</span></code> look. What you leave out does not change.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="drawable.html#withbuttons"><span class="nc">WithButtons</span></a><span class="o">&lt;</span><a href="#buttons"><span class="nc">Buttons</span></a><span class="p">{</span><span class="n">color</span><span class="p">:</span> <span class="n">orange</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="n">shadow</span><span class="p">:</span> <span class="mi">6</span><span class="p">},</span> <a href="drawable.html#button"><span class="nc">Button</span></a><span class="o">&lt;</span><span class="s2">"Wait"</span><span class="p">,</span> <a href="event.html#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">GameWait</span><span class="o">&gt;&gt;&gt;</span>
 </pre></div>
 </div>
 </section>
