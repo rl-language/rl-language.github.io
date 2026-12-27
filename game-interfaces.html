@@ -72,6 +72,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#use-pictures">Use pictures</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#show-details-under-the-mouse">Show details under the mouse</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#zoom-in-on-a-map">Zoom in on a map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#open-a-panel-over-the-board">Open a panel over the board</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#change-colors-and-sizes">Change colors and sizes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#make-panels-and-buttons-look-good">Make panels and buttons look good</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#give-each-player-a-color">Give each player a color</a></li>
@@ -555,7 +556,7 @@ times as large, and its health:</p>
 <section id="zoom-in-on-a-map">
 <h3>Zoom in on a map<a class="headerlink" href="#zoom-in-on-a-map" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">Viewport</span></code> is a window onto something that is too large or too detailed to see at once.
-The player zooms with the wheel of the mouse or two fingers, and drags to move around:</p>
+The player zooms smoothly with the wheel of the mouse or two fingers, and drags to move around:</p>
 <!-- draw battle_viewport with battle_sea -->
 <div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
     <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Row</span><span class="o">&lt;</span><span class="nc">Viewport</span><span class="o">&lt;</span><span class="nc">View</span><span class="p">{</span><span class="n">width</span><span class="p">:</span> <span class="mi">520</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="mi">320</span><span class="p">,</span> <span class="n">max_zoom</span><span class="p">:</span> <span class="mi">500</span><span class="p">},</span> <span class="nc">Sea</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Round "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"round"</span><span class="o">&gt;&gt;&gt;</span>
@@ -569,6 +570,23 @@ The player zooms with the wheel of the mouse or two fingers, and drags to move a
 <li><p>Clicks take what the player sees. Your events stay as they are.</p></li>
 <li><p>What the player looks at is no part of the game: it is no action, and others do not see it.</p></li>
 <li><p>Texts and shapes stay sharp. A picture does too, as long as its file has enough pixels.</p></li>
+</ul>
+</section>
+<section id="open-a-panel-over-the-board">
+<h3>Open a panel over the board<a class="headerlink" href="#open-a-panel-over-the-board" title="Link to this heading"></a></h3>
+<p>A click goes to the topmost widget with a legal action, even if something is drawn
+over it, so that a unit does not hide the square it stands on. Put a panel in an
+<code class="docutils literal notranslate"><span class="pre">InputBlocking</span></code> to keep the mouse from what is behind it:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Menu</span> <span class="o">=</span> <span class="nc">Boxed</span><span class="o">&lt;</span><span class="nc">Area</span><span class="p">{</span><span class="n">width</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">white</span><span class="p">},</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"offers"</span><span class="o">&gt;&gt;</span>
+
+<span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">When</span><span class="o">&lt;</span><span class="n">is_trading</span><span class="p">,</span> <span class="nc">InputBlocking</span><span class="o">&lt;</span><span class="nc">Menu</span><span class="o">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>What is behind gets no clicks and no tooltips, and a <code class="docutils literal notranslate"><span class="pre">Viewport</span></code> there does not move.</p></li>
+<li><p>The buttons in the panel work as usual.</p></li>
+<li><p>It blocks only the rectangle of the panel, and only while the panel shows.</p></li>
 </ul>
 </section>
 <section id="change-colors-and-sizes">
