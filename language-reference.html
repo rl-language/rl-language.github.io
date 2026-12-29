@@ -628,10 +628,10 @@ name the resulting specialization.</p></li>
 </section>
 <section id="function-references">
 <h5><a class="toc-backref" href="#id17" role="doc-backlink">Function references</a><a class="headerlink" href="#function-references" title="Link to this heading"></a></h5>
-<p>A <code class="docutils literal notranslate"><span class="pre">Function</span></code> parameter accepts the unquoted name of a unique,
-non-template free function. An overloaded name, member function or
-function template is rejected. Two functions with the same signature
-but different names give distinct specializations.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Function</span></code> parameter accepts a free function such as <code class="docutils literal notranslate"><span class="pre">increment</span></code> or an
+unbound method such as <code class="docutils literal notranslate"><span class="pre">Counter::add</span></code>. Use the name of the declaring
+class to qualify the method. Overloads and templates are rejected.
+Two classes with a method of the same name give distinct specializations.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Function</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="nc">Handler</span><span class="p">:</span>
     <span class="nc">Bool</span> <span class="n">enabled</span>
 
@@ -656,7 +656,11 @@ but different names give distinct specializations.</p>
 </div>
 <p>The reference supplies compile-time metadata without adding a field to
 <code class="docutils literal notranslate"><span class="pre">Handler</span></code>. A generator can inspect the signature and emit a call using
-<code class="docutils literal notranslate"><span class="pre">function_name(F)</span></code>. Calling an unconstrained <code class="docutils literal notranslate"><span class="pre">F</span></code> directly is unsupported.</p>
+<code class="docutils literal notranslate"><span class="pre">function_name(F)</span></code>. A template can also call <code class="docutils literal notranslate"><span class="pre">F</span></code> directly. Pass the receiver
+first for a method. For example, with <code class="docutils literal notranslate"><span class="pre">Handler&lt;Counter::add&gt;</span></code>, the call
+<code class="docutils literal notranslate"><span class="pre">F(counter,</span> <span class="pre">n)</span></code> invokes <code class="docutils literal notranslate"><span class="pre">counter.add(n)</span></code>. The arguments must match the
+input types exactly. Check the result type with <code class="docutils literal notranslate"><span class="pre">is</span></code> before using it as
+a concrete type.</p>
 </section>
 <section id="variadic-types-and-pack-expansion">
 <h5><a class="toc-backref" href="#id18" role="doc-backlink">Variadic types and pack expansion</a><a class="headerlink" href="#variadic-types-and-pack-expansion" title="Link to this heading"></a></h5>
@@ -832,27 +836,30 @@ no calls. A bare pack in a scalar position is an error.</p>
 <td><p>the type of the elements of the array <code class="docutils literal notranslate"><span class="pre">T</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">function_name(F)</span></code></p></td>
-<td><p>the name of a function reference as a <code class="docutils literal notranslate"><span class="pre">StringLiteral</span></code></p></td>
+<td><p>the unqualified function name as a <code class="docutils literal notranslate"><span class="pre">StringLiteral</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">function_inputs(F)</span></code></p></td>
-<td><p>the list of parameter types in declaration order</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">function_is_member(F)</span></code></p></td>
+<td><p>whether the reference names a method</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">function_result(F)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">function_inputs(F)</span></code></p></td>
+<td><p>the parameter types in order, including the receiver first for methods</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">function_result(F)</span></code></p></td>
 <td><p>the return type, or <code class="docutils literal notranslate"><span class="pre">Void</span></code> for a function with no result</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">source_location(call)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">source_location(call)</span></code></p></td>
 <td><p>the selected result location of a type-returning compile-time call</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">path_root(P)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">path_root(P)</span></code></p></td>
 <td><p>the type at the start of a path</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">path_steps(P)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">path_steps(P)</span></code></p></td>
 <td><p>the ordered list of field and index step types, excluding the root</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">field_paths(P)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">field_paths(P)</span></code></p></td>
 <td><p>child paths for the fields at path <code class="docutils literal notranslate"><span class="pre">P</span></code>, in declaration order</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">indexed_path(P)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">indexed_path(P)</span></code></p></td>
 <td><p>the path obtained by appending one index step to <code class="docutils literal notranslate"><span class="pre">P</span></code></p></td>
 </tr>
 </tbody>

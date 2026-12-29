@@ -1,0 +1,417 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ui.screen_layout &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Standard library</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">ui.screen_layout</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/stdlib/ui/screen_layout.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ui-screen-layout">
+<h1>ui.screen_layout<a class="headerlink" href="#ui-screen-layout" title="Link to this heading"></a></h1>
+<p>Where everything on the screen goes. <code class="docutils literal notranslate"><span class="pre">ui.show</span></code> makes a <code class="docutils literal notranslate"><span class="pre">ScreenBox</span></code> for each widget, and the
+functions here give it a size and a place.</p>
+<p>It takes two walks. In the first, each widget opens a box, then those inside of it
+open theirs, and when they are done the outer one knows its size. The second is
+<code class="docutils literal notranslate"><span class="pre">place_all</span></code>: it goes from the outermost box to the innermost, and turns the places
+inside of each box into places in the window.</p>
+<p>All of this only needs numbers. It opens no window, so it runs also in the fuzzer.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">screen_layout</span>
+</pre></div>
+</div>
+<p>It also imports <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="../math/numeric.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">math.numeric</span></code></span></a>, <a class="reference internal" href="../string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>.</p>
+<p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/ui/screen_layout.rl">Source</a></p>
+<section class="rl-type rl-cls" id="screenbox">
+<h2>ScreenBox<a class="headerlink" href="#screenbox" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ScreenBox</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">x</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+    <span class="nc">Int</span> <span class="n">width</span>
+    <span class="nc">Int</span> <span class="n">height</span>
+    <span class="c1"># the position in the list after the last box inside of this one</span>
+    <span class="nc">Int</span> <span class="n">end</span>
+    <span class="c1"># for an element of a list, its position there, otherwise -1</span>
+    <span class="nc">Int</span> <span class="n">number</span>
+    <span class="c1"># whether those inside go in the middle, also when the box gets larger</span>
+    <span class="nc">Bool</span> <span class="n">centers</span>
+    <span class="c1"># 0 when the boxes inside are side by side, 1 when one is under the other, and</span>
+    <span class="c1"># otherwise -1</span>
+    <span class="nc">Int</span> <span class="n">axis</span>
+    <span class="c1"># whether a `Wrap` around it can continue its boxes on the next line</span>
+    <span class="nc">Bool</span> <span class="n">flows</span>
+    <span class="c1"># whether it only holds the box inside of it, as for a `Field`</span>
+    <span class="nc">Bool</span> <span class="n">is_field</span>
+    <span class="c1"># how large the boxes inside are drawn, in percent. It is 0 when they are as large</span>
+    <span class="c1"># as they say, and -1 in a `Viewport`, where the player chooses</span>
+    <span class="nc">Int</span> <span class="n">percent</span>
+    <span class="c1"># the `Scaled` or the `Viewport` that it is in, by its position in the list, or</span>
+    <span class="c1"># -1. Its place is counted in the pixels of that one</span>
+    <span class="nc">Int</span> <span class="n">frame</span>
+    <span class="c1"># whether `lay_at_pixels` moved it already</span>
+    <span class="nc">Bool</span> <span class="n">placed</span>
+    <span class="c1"># whether it is beside the mouse. It is not at its place, and cannot be clicked</span>
+    <span class="nc">Bool</span> <span class="n">beside</span>
+</pre></div>
+</div>
+<p>The rectangle of a widget. Its position is counted from the box around it until
+<code class="docutils literal notranslate"><span class="pre">place_all</span></code>, and then from the top left of the window.</p>
+</section>
+<section class="rl-type rl-cls" id="widgetsizes">
+<h2>WidgetSizes<a class="headerlink" href="#widgetsizes" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">WidgetSizes</span><span class="p">:</span>
+    <span class="c1"># the side of a `Square`</span>
+    <span class="nc">Int</span> <span class="n">square</span>
+    <span class="nc">Int</span> <span class="n">font</span>
+    <span class="c1"># the space between widgets</span>
+    <span class="nc">Int</span> <span class="n">gap</span>
+    <span class="c1"># the space around the text of a button</span>
+    <span class="nc">Int</span> <span class="n">padding</span>
+</pre></div>
+</div>
+<p>The sizes that the widgets use, which <code class="docutils literal notranslate"><span class="pre">WithSizes</span></code> and <code class="docutils literal notranslate"><span class="pre">WithButtons</span></code> change.</p>
+<section id="methods-of-widgetsizes">
+<h3>Methods of WidgetSizes<a class="headerlink" href="#methods-of-widgetsizes" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">init</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="functions-on-widgetsizes">
+<h3>Functions on WidgetSizes<a class="headerlink" href="#functions-on-widgetsizes" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">text_width</span><span class="p">(</span><a href="#widgetsizes"><span class="nc">WidgetSizes</span></a> <span class="n">look</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>How wide and high a text is. Without a window there is no font to measure, so each
+character counts as much as one of usual size.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">text_height</span><span class="p">(</span><a href="#widgetsizes"><span class="nc">WidgetSizes</span></a> <span class="n">look</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section class="rl-type rl-cls" id="screenlayout">
+<h2>ScreenLayout<a class="headerlink" href="#screenlayout" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ScreenLayout</span><span class="p">:</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ScreenBox</span><span class="o">&gt;</span> <span class="n">list</span>
+    <a href="#widgetsizes"><span class="nc">WidgetSizes</span></a> <span class="n">look</span>
+    <span class="c1"># the box that is being made</span>
+    <span class="nc">Int</span> <span class="n">current</span>
+    <span class="c1"># whether some box is beside the mouse</span>
+    <span class="nc">Bool</span> <span class="n">has_beside</span>
+    <span class="c1"># the boxes with nothing behind them that can be clicked, as `InputBlocking`</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Int</span><span class="o">&gt;</span> <span class="n">blockers</span>
+</pre></div>
+</div>
+<p>The boxes of a screen, each before those inside of it.</p>
+<section id="methods-of-screenlayout">
+<h3>Methods of ScreenLayout<a class="headerlink" href="#methods-of-screenlayout" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">init</span><span class="p">()</span>
+<span class="kn">fun</span> <span class="n">clear</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">open</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>Opens a box in the current one, and returns its position.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">put_beside</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Says that the current box is beside the mouse.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">close</span><span class="p">(</span><span class="nc">Int</span> <span class="n">position</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">around</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Finishes a box. The current one is then <code class="docutils literal notranslate"><span class="pre">around</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">forget</span><span class="p">(</span><span class="nc">Int</span> <span class="n">position</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">around</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Forgets a box and those inside of it, since it shows nothing.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">at</span><span class="p">(</span><span class="nc">Int</span> <span class="n">position</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kn">ref</span> <a href="#screenbox"><span class="nc">ScreenBox</span></a>
+</pre></div>
+</div>
+<p>The box at a position, which must be in the list. There is no check, since these
+functions look at every box of the screen several times.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">now</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kn">ref</span> <a href="#screenbox"><span class="nc">ScreenBox</span></a>
+</pre></div>
+</div>
+<p>The current box. Do not keep it while others are opened.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">size</span><span class="p">(</span><span class="nc">Int</span> <span class="n">width</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">height</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Gives a size to the current box.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">size_text</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Gives the size of a text to the current box.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">add_text</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Opens a box with a text, and closes it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">next_inside</span><span class="p">(</span><span class="nc">Int</span> <span class="n">position</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>Returns a box that is directly inside of the current one, or the next one that takes
+room if it is beside the mouse. It is the size of the list when there is none.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">lay_over</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Puts the boxes inside of the current one on top of each other, and makes it as
+large as the largest of them.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">lay_in_line</span><span class="p">(</span><span class="nc">Int</span> <span class="n">axis</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Puts them one after the other: side by side when <code class="docutils literal notranslate"><span class="pre">axis</span></code> is 0, and one under
+the other when it is 1.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">center_line</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Moves the boxes of a line to the middle of its other side.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">lay_in_grid</span><span class="p">(</span><span class="nc">Int</span> <span class="n">columns</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">count</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Puts them in rows of <code class="docutils literal notranslate"><span class="pre">columns</span></code>, by their numbers, where all of them are as large
+as the largest. <code class="docutils literal notranslate"><span class="pre">count</span></code> is how many there would be if all of them showed.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">lay_in_lines</span><span class="p">(</span><span class="nc">Int</span> <span class="n">limit</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Puts them side by side in lines that are at most <code class="docutils literal notranslate"><span class="pre">limit</span></code> pixels wide. What is in
+a list, or in a row of buttons, continues on the next line too.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">inside_fields</span><span class="p">(</span><span class="nc">Int</span> <span class="n">position</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The box that a <code class="docutils literal notranslate"><span class="pre">Field</span></code> holds, or the one at <code class="docutils literal notranslate"><span class="pre">position</span></code> when that is not a <code class="docutils literal notranslate"><span class="pre">Field</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">lay_on_squares</span><span class="p">(</span><span class="nc">Int</span> <span class="n">side</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">pitch</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Puts them on squares of a board: the x and y of each one are its column and its
+row, and <code class="docutils literal notranslate"><span class="pre">pitch</span></code> is how far the squares are from each other.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">lay_at_pixels</span><span class="p">(</span><span class="nc">Bool</span> <span class="n">stacked</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Puts them around pixels: the x and y of each one are where its middle goes. Those
+at the same pixel go side by side, unless they are <code class="docutils literal notranslate"><span class="pre">stacked</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">lay_at_pixel</span><span class="p">(</span><span class="nc">Int</span> <span class="n">first</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Puts a box and those after it that are at the same pixel side by side.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">pad</span><span class="p">(</span><span class="nc">Int</span> <span class="n">padding</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">least_width</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">least_height</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Makes the current box larger than what is inside of it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">has_children</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether some box is directly inside of the current one.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">place_all</span><span class="p">(</span><span class="nc">Int</span> <span class="n">margin</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The second walk: turns the places inside of the boxes into places in the window,
+where the outermost box is <code class="docutils literal notranslate"><span class="pre">margin</span></code> pixels from the corner.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">is_in_window</span><span class="p">(</span><span class="nc">Int</span> <span class="n">position</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether some of a box is in the window. What is in a <code class="docutils literal notranslate"><span class="pre">Viewport</span></code> or in a <code class="docutils literal notranslate"><span class="pre">Scaled</span></code>
+counts as if it was, since the player can move there.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">covers</span><span class="p">(</span><span class="nc">Int</span> <span class="n">above</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">below</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether one box hides all of another.</p>
+</div>
+</section>
+</section>
+<section class="rl-type rl-cls" id="lineofboxes">
+<h2>LineOfBoxes<a class="headerlink" href="#lineofboxes" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">LineOfBoxes</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">gap</span>
+    <span class="nc">Int</span> <span class="n">limit</span>
+    <span class="nc">Int</span> <span class="n">x</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+    <span class="nc">Int</span> <span class="n">height</span>
+    <span class="nc">Int</span> <span class="n">widest</span>
+</pre></div>
+</div>
+<p>The lines of a <code class="docutils literal notranslate"><span class="pre">Wrap</span></code>, while boxes are added to them.</p>
+<section id="methods-of-lineofboxes">
+<h3>Methods of LineOfBoxes<a class="headerlink" href="#methods-of-lineofboxes" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">add</span><span class="p">(</span><a href="#screenbox"><span class="nc">ScreenBox</span></a> <span class="n">box</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Puts a box after the others, or in the next line if there is no room.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

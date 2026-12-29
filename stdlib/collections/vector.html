@@ -21,7 +21,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="math" href="../math/index.html" />
+    <link rel="next" title="What starts a game" href="../entry/index.html" />
     <link rel="prev" title="collections.dictionary" href="dictionary.html" /> 
 </head>
 
@@ -85,6 +85,7 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../entry/index.html">What starts a game</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">serialization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ui/index.html">User interfaces</a></li>
@@ -93,8 +94,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export.html">export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../learn.html">learn</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
@@ -147,7 +148,7 @@
 <p>Stores elements contiguously, as the vector of C++. Operations that
 reallocate storage invalidate references to its elements. Retrieve an
 element again after changing the vector.</p>
-<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="../enumeration.html#customenumerationerror"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CustomEnumerationError</span></code></span></a>, <a class="reference internal" href="../algorithms/equal.html#customequal"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CustomEqual</span></code></span></a>, <a class="reference internal" href="../observation.html#customtensorwarnings"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CustomTensorWarnings</span></code></span></a>, <a class="reference internal" href="../algorithms/hash.html#hashable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Hashable</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>, <a class="reference internal" href="../observation.html#tensorable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Tensorable</span></code></span></a>.</p>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="../enumeration.html#customenumerationerror"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CustomEnumerationError</span></code></span></a>, <a class="reference internal" href="../algorithms/equal.html#customequal"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CustomEqual</span></code></span></a>, <a class="reference internal" href="../observation.html#customtensorwarnings"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CustomTensorWarnings</span></code></span></a>, <a class="reference internal" href="../algorithms/hash.html#hashable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Hashable</span></code></span></a>, <a class="reference internal" href="../ui/show.html#listed"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Listed</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>, <a class="reference internal" href="../observation.html#tensorable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Tensorable</span></code></span></a>.</p>
 <section id="methods-of-vector">
 <h3>Methods of Vector<a class="headerlink" href="#methods-of-vector" title="Link to this heading"></a></h3>
 <div class="rl-entry docutils container">
@@ -258,7 +259,7 @@ them does not move the others.</p>
 <p>A vector that never has more than <code class="docutils literal notranslate"><span class="pre">max_size</span></code> elements.</p>
 <p>Machine learning can observe it, since the room it takes is known: that of
 <code class="docutils literal notranslate"><span class="pre">max_size</span></code> elements, however many there are.</p>
-<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../observation.html#customtensorwarnings"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CustomTensorWarnings</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>, <a class="reference internal" href="../observation.html#tensorable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Tensorable</span></code></span></a>.</p>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../observation.html#customtensorwarnings"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CustomTensorWarnings</span></code></span></a>, <a class="reference internal" href="../ui/show.html#listed"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Listed</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>, <a class="reference internal" href="../observation.html#tensorable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Tensorable</span></code></span></a>.</p>
 <section id="methods-of-boundedvector">
 <h3>Methods of BoundedVector<a class="headerlink" href="#methods-of-boundedvector" title="Link to this heading"></a></h3>
 <div class="rl-entry docutils container">
@@ -329,7 +330,7 @@ there are already <code class="docutils literal notranslate"><span class="pre">m
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="dictionary.html" class="btn btn-neutral float-left" title="collections.dictionary" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../math/index.html" class="btn btn-neutral float-right" title="math" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../entry/index.html" class="btn btn-neutral float-right" title="What starts a game" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

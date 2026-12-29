@@ -169,15 +169,15 @@ so <code class="docutils literal notranslate"><span class="pre">Column&lt;Circle
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;number&quot;&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;Game.number&gt;</span></code></p></td>
 <td><p><img alt="7" src="_images/w_field.png" /></p></td>
 <td><p>one field</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;number&quot;,</span> <span class="pre">Label&lt;Text{prefix:</span> <span class="pre">&quot;Turn</span> <span class="pre">&quot;}&gt;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;Game.number,</span> <span class="pre">Label&lt;Text{prefix:</span> <span class="pre">&quot;Turn</span> <span class="pre">&quot;}&gt;&gt;</span></code></p></td>
 <td><p><img alt="Turn 7" src="_images/w_label.png" /></p></td>
-<td><p>a text, with something before or after it (<code class="docutils literal notranslate"><span class="pre">prefix</span></code>, <code class="docutils literal notranslate"><span class="pre">suffix</span></code>). <code class="docutils literal notranslate"><span class="pre">method</span></code> shows what a method returns</p></td>
+<td><p>a text, with something before or after it (<code class="docutils literal notranslate"><span class="pre">prefix</span></code>, <code class="docutils literal notranslate"><span class="pre">suffix</span></code>). use <code class="docutils literal notranslate"><span class="pre">Computed&lt;Board::current_player,</span> <span class="pre">Label&lt;Text{}&gt;&gt;</span></code> to show a method result</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;color&quot;,</span> <span class="pre">EnumLabel&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;Game.color,</span> <span class="pre">EnumLabel&gt;</span></code></p></td>
 <td><p><img alt="green" src="_images/w_enum.png" /></p></td>
 <td><p>the name of an enum value</p></td>
 </tr>
@@ -185,27 +185,31 @@ so <code class="docutils literal notranslate"><span class="pre">Column&lt;Circle
 <td><p><img alt="A red square with X" src="_images/w_square.png" /></p></td>
 <td><p>a colored square with a text, always the same</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;mark&quot;,</span> <span class="pre">Mark&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;Game.mark,</span> <span class="pre">Mark&gt;</span></code></p></td>
 <td><p><img alt="A red square with X" src="_images/w_switch.png" /></p></td>
 <td><p>one of the widgets of a <code class="docutils literal notranslate"><span class="pre">Switch</span></code>, chosen by a number. <code class="docutils literal notranslate"><span class="pre">Mark</span></code> is a <code class="docutils literal notranslate"><span class="pre">Switch</span></code> with three squares</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;player&quot;,</span> <span class="pre">Fields&lt;&gt;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;Game.player,</span> <span class="pre">Fields&lt;&gt;&gt;</span></code></p></td>
 <td><p><img alt="Score and coins" src="_images/w_fields.png" /></p></td>
 <td><p>every field, after its name</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;player&quot;,</span> <span class="pre">NamedFields&lt;[&quot;coins&quot;]&gt;&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;Game.player,</span> <span class="pre">Unnamed&gt;</span></code></p></td>
+<td><p><img alt="The score and the coins, without names" src="_images/w_unnamed.png" /></p></td>
+<td><p>every field, without its name</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;Game.player,</span> <span class="pre">NamedFields&lt;Player.coins&gt;&gt;</span></code></p></td>
 <td><p><img alt="Coins only" src="_images/w_named.png" /></p></td>
 <td><p>only the fields in the list</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;story&quot;,</span> <span class="pre">Paragraph&lt;220&gt;&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;Game.story,</span> <span class="pre">Paragraph&lt;220&gt;&gt;</span></code></p></td>
 <td><p><img alt="A text on three lines" src="_images/w_paragraph.png" /></p></td>
 <td><p>a text that goes to a new line after that many pixels</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Caption&lt;&quot;Hello&quot;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Caption&lt;&quot;Hello&quot;&gt;</span></code></p></td>
 <td><p><img alt="Hello" src="_images/w_caption.png" /></p></td>
 <td><p>always the same text</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Computed&lt;double,</span> <span class="pre">Label&lt;Text{}&gt;&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Computed&lt;double,</span> <span class="pre">Label&lt;Text{}&gt;&gt;</span></code></p></td>
 <td><p><img alt="14" src="_images/w_computed.png" /></p></td>
 <td><p>what a function returns</p></td>
 </tr>
@@ -234,19 +238,19 @@ so <code class="docutils literal notranslate"><span class="pre">Column&lt;Circle
 <td><p><img alt="A text on yellow" src="_images/w_layers.png" /></p></td>
 <td><p>one on top of the other, the first at the bottom</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;hand&quot;,</span> <span class="pre">Grid&lt;3,</span> <span class="pre">Mark&gt;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;Game.hand,</span> <span class="pre">Grid&lt;3,</span> <span class="pre">Mark&gt;&gt;</span></code></p></td>
 <td><p><img alt="Two rows of three" src="_images/w_grid.png" /></p></td>
 <td><p>a list in rows of 3</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;board&quot;,</span> <span class="pre">Grid2D&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;Game.board,</span> <span class="pre">Grid2D&gt;</span></code></p></td>
 <td><p><img alt="Two rows of four numbers" src="_images/w_grid2d.png" /></p></td>
 <td><p>an array of rows. Its cells follow their own rule</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WithSizes&lt;Sizes{square:</span> <span class="pre">32,</span> <span class="pre">font:</span> <span class="pre">20},</span> <span class="pre">Field&lt;&quot;hand&quot;,</span> <span class="pre">List&lt;Mark&gt;&gt;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WithSizes&lt;Sizes{square:</span> <span class="pre">32,</span> <span class="pre">font:</span> <span class="pre">20},</span> <span class="pre">Field&lt;Game.hand,</span> <span class="pre">List&lt;Mark&gt;&gt;&gt;</span></code></p></td>
 <td><p><img alt="Six squares, one under the other" src="_images/w_list.png" /></p></td>
 <td><p>a list, one under the other</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WithSizes&lt;Sizes{square:</span> <span class="pre">32,</span> <span class="pre">font:</span> <span class="pre">20},</span> <span class="pre">Wrap&lt;130,</span> <span class="pre">Field&lt;&quot;hand&quot;,</span> <span class="pre">List&lt;Mark&gt;&gt;&gt;&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WithSizes&lt;Sizes{square:</span> <span class="pre">32,</span> <span class="pre">font:</span> <span class="pre">20},</span> <span class="pre">Wrap&lt;130,</span> <span class="pre">Field&lt;Game.hand,</span> <span class="pre">List&lt;Mark&gt;&gt;&gt;&gt;</span></code></p></td>
 <td><p><img alt="Six squares on two lines" src="_images/w_wrap.png" /></p></td>
 <td><p>side by side, with a new line after that many pixels</p></td>
 </tr>
@@ -265,11 +269,11 @@ picture.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Layers&lt;Filled&lt;Rectangle{width:</span> <span class="pre">274,</span> <span class="pre">height:</span> <span class="pre">134,</span> <span class="pre">color:</span> <span class="pre">yellow}&gt;,</span> <span class="pre">Field&lt;&quot;tokens&quot;,</span> <span class="pre">Scatter&lt;&quot;x&quot;,</span> <span class="pre">&quot;y&quot;,</span> <span class="pre">Field&lt;&quot;owner&quot;,</span> <span class="pre">Mark&gt;&gt;&gt;&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Layers&lt;Filled&lt;Rectangle{width:</span> <span class="pre">274,</span> <span class="pre">height:</span> <span class="pre">134,</span> <span class="pre">color:</span> <span class="pre">yellow}&gt;,</span> <span class="pre">Field&lt;Game.tokens,</span> <span class="pre">Scatter&lt;Token.x,</span> <span class="pre">Token.y,</span> <span class="pre">Field&lt;Token.owner,</span> <span class="pre">Mark&gt;&gt;&gt;&gt;</span></code></p></td>
 <td><p><img alt="Two pieces on squares" src="_images/w_scatter.png" /></p></td>
 <td><p>each element on the square given by two of its fields</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Layers&lt;Filled&lt;Rectangle{width:</span> <span class="pre">130,</span> <span class="pre">height:</span> <span class="pre">50,</span> <span class="pre">color:</span> <span class="pre">yellow}&gt;,</span> <span class="pre">Field&lt;&quot;tokens&quot;,</span> <span class="pre">PlacedAt&lt;token_at,</span> <span class="pre">Ring&lt;Circle{radius:</span> <span class="pre">12,</span> <span class="pre">color:</span> <span class="pre">red}&gt;&gt;&gt;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Layers&lt;Filled&lt;Rectangle{width:</span> <span class="pre">130,</span> <span class="pre">height:</span> <span class="pre">50,</span> <span class="pre">color:</span> <span class="pre">yellow}&gt;,</span> <span class="pre">Field&lt;Game.tokens,</span> <span class="pre">PlacedAt&lt;token_at,</span> <span class="pre">Ring&lt;Circle{radius:</span> <span class="pre">12,</span> <span class="pre">color:</span> <span class="pre">red}&gt;&gt;&gt;&gt;</span></code></p></td>
 <td><p><img alt="Two red discs" src="_images/w_placed.png" /></p></td>
 <td><p>each element at the pixel that a function returns. <code class="docutils literal notranslate"><span class="pre">Placed</span></code> takes two functions, for x and y</p></td>
 </tr>
@@ -294,7 +298,7 @@ picture.</p>
 <td><p><img alt="A ship" src="_images/w_picture.png" /></p></td>
 <td><p>a file, at that width and height</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;mark&quot;,</span> <span class="pre">PictureOf&lt;&quot;ship_{}.png&quot;,</span> <span class="pre">40,</span> <span class="pre">40&gt;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Field&lt;Game.mark,</span> <span class="pre">PictureOf&lt;&quot;ship_{}.png&quot;,</span> <span class="pre">40,</span> <span class="pre">40&gt;&gt;</span></code></p></td>
 <td><p><img alt="Another ship" src="_images/w_picture_of.png" /></p></td>
 <td><p>the file whose name has the value in place of <code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
 </tr>
@@ -302,7 +306,7 @@ picture.</p>
 <td><p><img alt="An orange circle" src="_images/w_ring.png" /></p></td>
 <td><p>a circle. Without <code class="docutils literal notranslate"><span class="pre">width</span></code> it is filled</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Disc&lt;radius,</span> <span class="pre">Circle{color:</span> <span class="pre">yellow},</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Disc&lt;radius,</span> <span class="pre">Circle{color:</span> <span class="pre">yellow},</span> <span class="pre">Field&lt;Game.number&gt;&gt;</span></code></p></td>
 <td><p><img alt="7 on a yellow disc" src="_images/w_disc.png" /></p></td>
 <td><p>a circle around something. A function gives its radius</p></td>
 </tr>
@@ -327,35 +331,35 @@ picture.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Titled&lt;&quot;Coins:</span> <span class="pre">&quot;,</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Titled&lt;&quot;Coins:</span> <span class="pre">&quot;,</span> <span class="pre">Field&lt;Game.number&gt;&gt;</span></code></p></td>
 <td><p><img alt="Coins: 7" src="_images/w_titled.png" /></p></td>
 <td><p>a text before something</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Boxed&lt;Area{padding:</span> <span class="pre">10,</span> <span class="pre">radius:</span> <span class="pre">8,</span> <span class="pre">color:</span> <span class="pre">yellow},</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Boxed&lt;Area{padding:</span> <span class="pre">10,</span> <span class="pre">radius:</span> <span class="pre">8,</span> <span class="pre">color:</span> <span class="pre">yellow},</span> <span class="pre">Field&lt;Game.number&gt;&gt;</span></code></p></td>
 <td><p><img alt="7 in a yellow box" src="_images/w_boxed.png" /></p></td>
 <td><p>a box around something. <code class="docutils literal notranslate"><span class="pre">Area</span></code> also has <code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code>, <code class="docutils literal notranslate"><span class="pre">border</span></code> and <code class="docutils literal notranslate"><span class="pre">centered</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Boxed&lt;Area{padding:</span> <span class="pre">14,</span> <span class="pre">radius:</span> <span class="pre">14,</span> <span class="pre">color:</span> <span class="pre">orange,</span> <span class="pre">fade:</span> <span class="pre">red,</span> <span class="pre">shadow:</span> <span class="pre">4},</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Boxed&lt;Area{padding:</span> <span class="pre">14,</span> <span class="pre">radius:</span> <span class="pre">14,</span> <span class="pre">color:</span> <span class="pre">orange,</span> <span class="pre">fade:</span> <span class="pre">red,</span> <span class="pre">shadow:</span> <span class="pre">4},</span> <span class="pre">Field&lt;Game.number&gt;&gt;</span></code></p></td>
 <td><p><img alt="7 in a box that goes from orange to red, with a shadow" src="_images/w_depth.png" /></p></td>
 <td><p>a second color at the bottom, and a shadow. <code class="docutils literal notranslate"><span class="pre">Rectangle</span></code> has them too</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Centered&lt;Row&lt;Ring&lt;Circle{radius:</span> <span class="pre">24,</span> <span class="pre">color:</span> <span class="pre">orange}&gt;,</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Centered&lt;Row&lt;Ring&lt;Circle{radius:</span> <span class="pre">24,</span> <span class="pre">color:</span> <span class="pre">orange}&gt;,</span> <span class="pre">Field&lt;Game.number&gt;&gt;&gt;</span></code></p></td>
 <td><p><img alt="A large disc, and a 7 at the middle of its height" src="_images/w_centered.png" /></p></td>
 <td><p>the widgets of a <code class="docutils literal notranslate"><span class="pre">Row</span></code> at the middle of its height, or those of a <code class="docutils literal notranslate"><span class="pre">Column</span></code> at the middle of its width</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WithSizes&lt;Sizes{font:</span> <span class="pre">44,</span> <span class="pre">weight:</span> <span class="pre">bold},</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WithSizes&lt;Sizes{font:</span> <span class="pre">44,</span> <span class="pre">weight:</span> <span class="pre">bold},</span> <span class="pre">Field&lt;Game.number&gt;&gt;</span></code></p></td>
 <td><p><img alt="A large 7" src="_images/w_style.png" /></p></td>
 <td><p>other sizes, font or color</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Tinted&lt;warm,</span> <span class="pre">Row&lt;Ring&lt;Circle{radius:</span> <span class="pre">12,</span> <span class="pre">color:</span> <span class="pre">tint}&gt;,</span> <span class="pre">WithSizes&lt;Sizes{color:</span> <span class="pre">tint},</span> <span class="pre">Field&lt;&quot;number&quot;&gt;&gt;&gt;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Tinted&lt;warm,</span> <span class="pre">Row&lt;Ring&lt;Circle{radius:</span> <span class="pre">12,</span> <span class="pre">color:</span> <span class="pre">tint}&gt;,</span> <span class="pre">WithSizes&lt;Sizes{color:</span> <span class="pre">tint},</span> <span class="pre">Field&lt;Game.number&gt;&gt;&gt;&gt;</span></code></p></td>
 <td><p><img alt="A 7 beside a disc, both red" src="_images/w_tinted.png" /></p></td>
 <td><p>gives the color <code class="docutils literal notranslate"><span class="pre">tint</span></code> inside. A function returns it, as an <code class="docutils literal notranslate"><span class="pre">Rgb</span></code> or a <code class="docutils literal notranslate"><span class="pre">Palette</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Framed&lt;Field&lt;&quot;number&quot;&gt;&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Framed&lt;Field&lt;Game.number&gt;&gt;</span></code></p></td>
 <td><p><img alt="7 on a button" src="_images/w_framed.png" /></p></td>
 <td><p>the background of a button</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WithButtons&lt;Buttons{color:</span> <span class="pre">orange,</span> <span class="pre">fade:</span> <span class="pre">yellow,</span> <span class="pre">radius:</span> <span class="pre">14,</span> <span class="pre">shadow:</span> <span class="pre">4,</span> <span class="pre">padding:</span> <span class="pre">12},</span> <span class="pre">Framed&lt;Field&lt;&quot;number&quot;&gt;&gt;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WithButtons&lt;Buttons{color:</span> <span class="pre">orange,</span> <span class="pre">fade:</span> <span class="pre">yellow,</span> <span class="pre">radius:</span> <span class="pre">14,</span> <span class="pre">shadow:</span> <span class="pre">4,</span> <span class="pre">padding:</span> <span class="pre">12},</span> <span class="pre">Framed&lt;Field&lt;Game.number&gt;&gt;&gt;</span></code></p></td>
 <td><p><img alt="7 on a round button with a shadow" src="_images/w_buttons.png" /></p></td>
 <td><p>changes how the buttons inside look</p></td>
 </tr>
@@ -438,7 +442,10 @@ picture.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">InputBlocking&lt;widget&gt;</span></code></p></td>
 <td><p>keeps clicks, tooltips and the wheel from what is behind it. See <a class="reference internal" href="game-interfaces.html#open-a-panel-over-the-board"><span class="std std-ref">the recipe</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Unseen</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CurrentValue</span></code></p></td>
+<td><p>what a variable of several types, such as <code class="docutils literal notranslate"><span class="pre">Unit</span> <span class="pre">|</span> <span class="pre">Door</span></code>, holds now, with the rule of that type. It shows nothing for <code class="docutils literal notranslate"><span class="pre">Nothing</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Unseen</span></code></p></td>
 <td><p>nothing at all</p></td>
 </tr>
 </tbody>
@@ -461,13 +468,13 @@ picture.</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Delayed&lt;400,</span> <span class="pre">widget&gt;</span></code></p></td>
 <td><p>starts 400 milliseconds later</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Travels&lt;&quot;start&quot;,</span> <span class="pre">&quot;end&quot;,</span> <span class="pre">widget&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Travels&lt;Shot.start,</span> <span class="pre">Shot.end,</span> <span class="pre">widget&gt;</span></code></p></td>
 <td><p>goes in a straight line</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Rises&lt;&quot;at&quot;,</span> <span class="pre">30,</span> <span class="pre">widget&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Rises&lt;Points.at,</span> <span class="pre">30,</span> <span class="pre">widget&gt;</span></code></p></td>
 <td><p>goes up by 30 pixels, like a number of points</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Expands&lt;&quot;at&quot;,</span> <span class="pre">Circle{radius:</span> <span class="pre">20,</span> <span class="pre">color:</span> <span class="pre">red}&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Expands&lt;Points.at,</span> <span class="pre">Circle{radius:</span> <span class="pre">20,</span> <span class="pre">color:</span> <span class="pre">red}&gt;</span></code></p></td>
 <td><p>a circle that grows</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Follows&lt;function,</span> <span class="pre">widget&gt;</span></code></p></td>

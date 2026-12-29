@@ -48,8 +48,8 @@ while True:
 
 | Your rule | The piece |
 | --- | --- |
-| `Game -> Field<"board">` | `draw_board(game.board)` |
-| `Game.board -> Column<Turn, Field<"slots">>` | `draw_board`: first the text, then the slots |
+| `Game -> Field<Game.board>` | `draw_board(game.board)` |
+| `Game.board -> Column<Turn, Field<Board.slots>>` | `draw_board`: first the text, then the slots |
 | `Turn`, a `Label` | `draw_text("Player " + ...)` |
 | `Game.board.slots -> Grid2D` | the two `for` loops |
 | `Game.board.slots[Int][Int] -> Mark` | `draw_square`, with its texts and colors |
@@ -92,7 +92,7 @@ And this is `draw_board`:
 ```python
 class BoardColumn(Column):
     children = [
-        ("label", BoardLabel, ""),            # give it the board
+        ("computed", BoardComputed, ""),            # give it the board
         ("slots", BoardSlotsGrid2D, "slots"), # give it board.slots
     ]
 ```
@@ -105,7 +105,7 @@ These are all the classes, and what each one draws:
 | --- | --- |
 | the last loop | `Scene` |
 | `draw_board` | `BoardColumn` |
-| `draw_text(...)` | `BoardLabel` |
+| `draw_text(...)` | `BoardComputed` and `IntLabel` |
 | `for row` | `BoardSlotsGrid2D` |
 | `for column` | `BoardSlotsGrid` |
 | `draw_square` | `BoardSlotsSwitch` |
@@ -297,7 +297,7 @@ With these rules, where `Mark` and `Turn` are those of [the guide](game-interfac
 map to_scene:
     BInt<0, 3> -> Mark
     BInt<0, 3>[3][3] -> Grid2D
-    Board -> Column<Turn, Field<"slots">>
+    Board -> Column<Turn, Field<Board.slots>>
 ```
 
 it prints:
@@ -306,8 +306,8 @@ it prints:
 Fields<
     Label<Text{}>,
     Column<
-        Label<Text{prefix: "player ", method: "current_player"}>,
-        Field<"slots">
+        Computed<Board::current_player, Label<Text{prefix: "player "}>>,
+        Field<Path<Board, "slots">>
     >,
     Label<Text{}>
 >
@@ -318,7 +318,7 @@ second is `board`, and the third is `score`.
 
 Two things are missing from this tree:
 
-* **What is inside a field or a grid.** `Field<"slots">` does not say how `slots` is
+* **What is inside a field or a grid.** `Field<Board.slots>` does not say how `slots` is
   drawn.
 * **Rules for one place in the game**, such as `Game.board -> ...`. The tree shows the
   rule for the type instead. `ui.py` uses the right one.
@@ -337,27 +337,27 @@ For the tic-tac-toe of this page, this prints:
 
 | Place | Tree |
 | --- | --- |
-| `Game.board` | `Column<Label<Text{prefix: "player ", method: "current_player"}>, Field<"slots">>` |
+| `Game.board` | `Column<Computed<Board::current_player, Label<Text{prefix: "player "}>>, Field<Path<Board, "slots">>>` |
 | `Game.board.slots` | `Grid2D` |
 | `Game.board.slots[Int][Int]` | `Switch<Square<Style{}>, Square<Style{text: "X", color: red}>, Square<Style{text: "O", color: orange}>>` |
 
 ## See your own ui.py
 
 ```bash
-rlc tic_tac_toe_ui.rl $STDLIB/ui/pygame_entry.rl --interpret=emit_ui -o ui.py
+rlc tic_tac_toe_ui.rl --interpret=pygame -o ui.py
 ```
 
-`$STDLIB` is the folder `lib/rlc/stdlib` of your installation. Use `canvas_entry.rl`
-and `-o ui.mjs` to get JavaScript for the browser. The classes are the same.
+Use `--interpret=canvas` and `-o ui.mjs` to get JavaScript for the browser. The classes
+are the same.
 
 ## How RLC writes it
 
-The program that writes `ui.py` is a function in Rulebook, `emit_ui`. The compiler
+The program that writes `ui.py` is a function in Rulebook, `pygame`. The compiler
 runs it. In short, it does this, starting from `Game`:
 
 ```python
 def write_class(part):
-    rule = find_rule(part)          # Game.board -> Column<Turn, Field<"slots">>
+    rule = find_rule(part)          # Game.board -> Column<Turn, Field<Board.slots>>
     for inner in rule.inner_parts:  # Turn, then Game.board.slots
         write_class(inner)
     print("class", name(part, rule), ...)
@@ -377,7 +377,7 @@ To change it, these are the files:
 | [`ui.emitter`](stdlib/ui/emitter.md) | the functions that write a class or a value in Python or in JavaScript |
 | [`ui.clicks`](stdlib/ui/clicks.md) | checks the clicks and writes them |
 | [`ui.interface`](stdlib/ui/interface.md) | puts the classes together in a file |
-| [`ui.pygame_entry`](stdlib/ui/pygame_entry.md), [`ui.canvas_entry`](stdlib/ui/canvas_entry.md) | `emit_ui` for each language |
+| [`entry.pygame`](stdlib/entry/pygame.md), [`entry.canvas`](stdlib/entry/canvas.md) | the function that the compiler runs, for each language |
 | `python/rlc/pygame_ui/base.py`, `stdlib/ui/canvas/base.mjs` | the base classes |
 
 To add a widget for one game, see [Your own widget](interface-details.md#your-own-widget).

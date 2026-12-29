@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="bounded_arg" href="bounded_arg.html" />
-    <link rel="prev" title="ui.canvas_entry" href="ui/canvas_entry.html" /> 
+    <link rel="prev" title="ui.targets" href="ui/targets.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -76,6 +76,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Standard library</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="algorithms/index.html">algorithms</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entry/index.html">What starts a game</a></li>
 <li class="toctree-l2"><a class="reference internal" href="math/index.html">math</a></li>
 <li class="toctree-l2"><a class="reference internal" href="serialization/index.html">serialization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui/index.html">User interfaces</a></li>
@@ -94,8 +95,8 @@
 <li class="toctree-l2"><a class="reference internal" href="diagnostics.html">diagnostics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="enum_utils.html">enum_utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export.html">export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hidden.html">hidden</a></li>
-<li class="toctree-l2"><a class="reference internal" href="learn.html">learn</a></li>
 <li class="toctree-l2"><a class="reference internal" href="machine_learning.html">machine_learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="observation.html">observation</a></li>
@@ -258,6 +259,13 @@ them.</p>
 that byte divided by the number of kinds, so that every byte is valid.</p>
 </div>
 <div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">parse_choice</span><span class="p">(</span><span class="nc">Int</span> <span class="n">count</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">read_bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span> <span class="p">{</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">}</span>
+</pre></div>
+</div>
+<p>Reads a number from 0 to <code class="docutils literal notranslate"><span class="pre">count</span> <span class="pre">-</span> <span class="pre">1</span></code>, to choose one of <code class="docutils literal notranslate"><span class="pre">count</span></code> things. It takes
+as few bytes as that number needs, and at least one. A missing byte counts as 0.</p>
+</div>
+<div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">AllActionsVariant</span><span class="o">&gt;</span> <span class="n">parse_actions</span><span class="p">(</span>
     <span class="nc">AllActionsVariant</span> <span class="n">variant</span><span class="p">,</span>
     <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span>
@@ -338,6 +346,13 @@ converted to the variant type of out.</p>
 <p>Appends to out the candidate actions of the group at position target
 of a Resumption*Action alternative.</p>
 </div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="o">&gt;</span> <span class="n">resume_index_of</span><span class="p">(</span><span class="nc">G</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>Returns the <code class="docutils literal notranslate"><span class="pre">resume_index</span></code> of a game, to give to <code class="docutils literal notranslate"><span class="pre">ActionGroupCache</span></code>. A template
+cannot read the field itself, since it does not know the type of the game.</p>
+</div>
 </section>
 </section>
 
@@ -345,7 +360,7 @@ of a Resumption*Action alternative.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="ui/canvas_entry.html" class="btn btn-neutral float-left" title="ui.canvas_entry" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ui/targets.html" class="btn btn-neutral float-left" title="ui.targets" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="bounded_arg.html" class="btn btn-neutral float-right" title="bounded_arg" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

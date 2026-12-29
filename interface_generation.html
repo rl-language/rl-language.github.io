@@ -159,10 +159,10 @@ game. You don’t need this page to make an interface: the
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Game</span> <span class="pre">-&gt;</span> <span class="pre">Field&lt;&quot;board&quot;&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Game</span> <span class="pre">-&gt;</span> <span class="pre">Field&lt;Game.board&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">draw_board(game.board)</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Game.board</span> <span class="pre">-&gt;</span> <span class="pre">Column&lt;Turn,</span> <span class="pre">Field&lt;&quot;slots&quot;&gt;&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Game.board</span> <span class="pre">-&gt;</span> <span class="pre">Column&lt;Turn,</span> <span class="pre">Field&lt;Board.slots&gt;&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">draw_board</span></code>: first the text, then the slots</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Turn</span></code>, a <code class="docutils literal notranslate"><span class="pre">Label</span></code></p></td>
@@ -210,7 +210,7 @@ code that chooses the square is in <code class="docutils literal notranslate"><s
 <p>And this is <code class="docutils literal notranslate"><span class="pre">draw_board</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">BoardColumn</span><span class="p">(</span><span class="n">Column</span><span class="p">):</span>
     <span class="n">children</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="p">(</span><span class="s2">"label"</span><span class="p">,</span> <span class="n">BoardLabel</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>            <span class="c1"># give it the board</span>
+        <span class="p">(</span><span class="s2">"computed"</span><span class="p">,</span> <span class="n">BoardComputed</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>            <span class="c1"># give it the board</span>
         <span class="p">(</span><span class="s2">"slots"</span><span class="p">,</span> <span class="n">BoardSlotsGrid2D</span><span class="p">,</span> <span class="s2">"slots"</span><span class="p">),</span> <span class="c1"># give it board.slots</span>
     <span class="p">]</span>
 </pre></div>
@@ -231,7 +231,7 @@ code that chooses the square is in <code class="docutils literal notranslate"><s
 <td><p><code class="docutils literal notranslate"><span class="pre">BoardColumn</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">draw_text(...)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">BoardLabel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BoardComputed</span></code> and <code class="docutils literal notranslate"><span class="pre">IntLabel</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">row</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">BoardSlotsGrid2D</span></code></p></td>
@@ -494,15 +494,15 @@ this to your interface file:</p>
 <div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
     <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">&gt;</span> <span class="o">-&gt;</span> <span class="nc">Mark</span>
     <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">&gt;</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">3</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">Grid2D</span>
-    <span class="nc">Board</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span><span class="nc">Turn</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"slots"</span><span class="o">&gt;&gt;</span>
+    <span class="nc">Board</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span><span class="nc">Turn</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Board</span><span class="p">.</span><span class="n">slots</span><span class="o">&gt;&gt;</span>
 </pre></div>
 </div>
 <p>it prints:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Fields&lt;
     Label&lt;Text{}&gt;,
     Column&lt;
-        Label&lt;Text{prefix: "player ", method: "current_player"}&gt;,
-        Field&lt;"slots"&gt;
+        Computed&lt;Board::current_player, Label&lt;Text{prefix: "player "}&gt;&gt;,
+        Field&lt;Path&lt;Board, "slots"&gt;&gt;
     &gt;,
     Label&lt;Text{}&gt;
 &gt;
@@ -512,7 +512,7 @@ this to your interface file:</p>
 second is <code class="docutils literal notranslate"><span class="pre">board</span></code>, and the third is <code class="docutils literal notranslate"><span class="pre">score</span></code>.</p>
 <p>Two things are missing from this tree:</p>
 <ul class="simple">
-<li><p><strong>What is inside a field or a grid.</strong> <code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;slots&quot;&gt;</span></code> does not say how <code class="docutils literal notranslate"><span class="pre">slots</span></code> is
+<li><p><strong>What is inside a field or a grid.</strong> <code class="docutils literal notranslate"><span class="pre">Field&lt;Board.slots&gt;</span></code> does not say how <code class="docutils literal notranslate"><span class="pre">slots</span></code> is
 drawn.</p></li>
 <li><p><strong>Rules for one place in the game</strong>, such as <code class="docutils literal notranslate"><span class="pre">Game.board</span> <span class="pre">-&gt;</span> <span class="pre">...</span></code>. The tree shows the
 rule for the type instead. <code class="docutils literal notranslate"><span class="pre">ui.py</span></code> uses the right one.</p></li>
@@ -534,7 +534,7 @@ rule for the type instead. <code class="docutils literal notranslate"><span clas
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Game.board</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Column&lt;Label&lt;Text{prefix:</span> <span class="pre">&quot;player</span> <span class="pre">&quot;,</span> <span class="pre">method:</span> <span class="pre">&quot;current_player&quot;}&gt;,</span> <span class="pre">Field&lt;&quot;slots&quot;&gt;&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Column&lt;Computed&lt;Board::current_player,</span> <span class="pre">Label&lt;Text{prefix:</span> <span class="pre">&quot;player</span> <span class="pre">&quot;}&gt;&gt;,</span> <span class="pre">Field&lt;Path&lt;Board,</span> <span class="pre">&quot;slots&quot;&gt;&gt;&gt;</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Game.board.slots</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Grid2D</span></code></p></td>
@@ -547,18 +547,18 @@ rule for the type instead. <code class="docutils literal notranslate"><span clas
 </section>
 <section id="see-your-own-ui-py">
 <h2>See your own ui.py<a class="headerlink" href="#see-your-own-ui-py" title="Link to this heading"></a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>tic_tac_toe_ui.rl<span class="w"> </span><span class="nv">$STDLIB</span>/ui/pygame_entry.rl<span class="w"> </span>--interpret<span class="o">=</span>emit_ui<span class="w"> </span>-o<span class="w"> </span>ui.py
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>tic_tac_toe_ui.rl<span class="w"> </span>--interpret<span class="o">=</span>pygame<span class="w"> </span>-o<span class="w"> </span>ui.py
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">$STDLIB</span></code> is the folder <code class="docutils literal notranslate"><span class="pre">lib/rlc/stdlib</span></code> of your installation. Use <code class="docutils literal notranslate"><span class="pre">canvas_entry.rl</span></code>
-and <code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">ui.mjs</span></code> to get JavaScript for the browser. The classes are the same.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--interpret=canvas</span></code> and <code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">ui.mjs</span></code> to get JavaScript for the browser. The classes
+are the same.</p>
 </section>
 <section id="how-rlc-writes-it">
 <h2>How RLC writes it<a class="headerlink" href="#how-rlc-writes-it" title="Link to this heading"></a></h2>
-<p>The program that writes <code class="docutils literal notranslate"><span class="pre">ui.py</span></code> is a function in Rulebook, <code class="docutils literal notranslate"><span class="pre">emit_ui</span></code>. The compiler
+<p>The program that writes <code class="docutils literal notranslate"><span class="pre">ui.py</span></code> is a function in Rulebook, <code class="docutils literal notranslate"><span class="pre">pygame</span></code>. The compiler
 runs it. In short, it does this, starting from <code class="docutils literal notranslate"><span class="pre">Game</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">write_class</span><span class="p">(</span><span class="n">part</span><span class="p">):</span>
-    <span class="n">rule</span> <span class="o">=</span> <span class="n">find_rule</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>          <span class="c1"># Game.board -&gt; Column&lt;Turn, Field&lt;"slots"&gt;&gt;</span>
+    <span class="n">rule</span> <span class="o">=</span> <span class="n">find_rule</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>          <span class="c1"># Game.board -&gt; Column&lt;Turn, Field&lt;Board.slots&gt;&gt;</span>
     <span class="k">for</span> <span class="n">inner</span> <span class="ow">in</span> <span class="n">rule</span><span class="o">.</span><span class="n">inner_parts</span><span class="p">:</span>  <span class="c1"># Turn, then Game.board.slots</span>
         <span class="n">write_class</span><span class="p">(</span><span class="n">inner</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"class"</span><span class="p">,</span> <span class="n">name</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">rule</span><span class="p">),</span> <span class="o">...</span><span class="p">)</span>
@@ -595,8 +595,8 @@ a number.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="stdlib/ui/interface.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.interface</span></code></span></a></p></td>
 <td><p>puts the classes together in a file</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="stdlib/ui/pygame_entry.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.pygame_entry</span></code></span></a>, <a class="reference internal" href="stdlib/ui/canvas_entry.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.canvas_entry</span></code></span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">emit_ui</span></code> for each language</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="stdlib/entry/pygame.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.pygame</span></code></span></a>, <a class="reference internal" href="stdlib/entry/canvas.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.canvas</span></code></span></a></p></td>
+<td><p>the function that the compiler runs, for each language</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python/rlc/pygame_ui/base.py</span></code>, <code class="docutils literal notranslate"><span class="pre">stdlib/ui/canvas/base.mjs</span></code></p></td>
 <td><p>the base classes</p></td>

@@ -74,7 +74,10 @@
 <li class="toctree-l3"><a class="reference internal" href="#miscellaneous">Miscellaneous</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#choosing-what-is-exported">Choosing what is exported</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#interpreting-programs">Interpreting programs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#driving-an-action">Driving an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generating-and-compiling-at-once">Generating and compiling at once</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#programs-that-are-not-trusted">Programs that are not trusted</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#errors-found-by-the-interpreter">Errors found by the interpreter</a></li>
 </ul>
@@ -249,14 +252,31 @@ Both default to <code class="docutils literal notranslate"><span class="pre">--t
 <li><p><code class="docutils literal notranslate"><span class="pre">--interpret</span></code> – run the <code class="docutils literal notranslate"><span class="pre">main</span></code> function of the program with the interpreter
 instead of compiling it. <code class="docutils literal notranslate"><span class="pre">--interpret=name</span></code> runs the function <code class="docutils literal notranslate"><span class="pre">name</span></code>
 instead. See <a class="reference internal" href="#interpreting-programs">Interpreting programs</a>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--safe</span></code> – with <code class="docutils literal notranslate"><span class="pre">--interpret</span></code>, do not let the program use files. See
+<li><p><code class="docutils literal notranslate"><span class="pre">--interact=name</span></code> – start a parameterless action and choose its next
+call from standard input. See <a class="reference internal" href="#driving-an-action">Driving an action</a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--action=NAME</span></code> – the action that the options below start, <code class="docutils literal notranslate"><span class="pre">play</span></code> by default. It
+must have no arguments and <code class="docutils literal notranslate"><span class="pre">&#64;classes</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--interpret=show</span></code>, <code class="docutils literal notranslate"><span class="pre">play_ui</span></code>, <code class="docutils literal notranslate"><span class="pre">pygame</span></code> or <code class="docutils literal notranslate"><span class="pre">canvas</span></code> – print the interface of the
+game as text, play it from the keyboard, or write it for pygame or for a web page.
+See <a class="reference internal" href="game-interfaces.html"><span class="std std-doc">Game interfaces</span></a>. A program that has a function with that
+name runs its own.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--entry=NAME,...</span></code> – add these functions of the standard library, which are in the
+folder <code class="docutils literal notranslate"><span class="pre">entry</span></code>, for the action. <code class="docutils literal notranslate"><span class="pre">--entry=learn</span></code> adds what <code class="docutils literal notranslate"><span class="pre">rlc-learn</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rlc-pygame</span></code> need from a compiled game.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--safe</span></code> – with <code class="docutils literal notranslate"><span class="pre">--interpret</span></code> or <code class="docutils literal notranslate"><span class="pre">--interact</span></code>, do not let the program use files. See
 <a class="reference internal" href="#programs-that-are-not-trusted">Programs that are not trusted</a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--interpret-output</span> <span class="pre">&lt;file&gt;</span></code> – with <code class="docutils literal notranslate"><span class="pre">--interpret=name</span></code>, write the output of
+the function to <code class="docutils literal notranslate"><span class="pre">file</span></code>, then compile the program. See
+<a class="reference internal" href="#generating-and-compiling-at-once">Generating and compiling at once</a>.</p></li>
 </ul>
 </section>
 <section id="compilation-flags">
 <h3>Compilation flags<a class="headerlink" href="#compilation-flags" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">-O2</span></code> – enable optimizations and disable runtime checks.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--export-only</span> <span class="pre">&lt;names&gt;</span></code> – make only these functions callable from outside of
+the compiled program. See
+<a class="reference internal" href="#choosing-what-is-exported">Choosing what is exported</a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-g</span></code> – generate debug information.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--emit-precondition-checks</span></code> – insert checks for function preconditions
 (enabled by default, disabled by <code class="docutils literal notranslate"><span class="pre">-O2</span></code>).</p></li>
@@ -264,6 +284,13 @@ instead. See <a class="reference internal" href="#interpreting-programs">Interpr
 disabled by <code class="docutils literal notranslate"><span class="pre">-O2</span></code>).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--sanitize</span></code> – enable runtime sanitizer instrumentation.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--fuzzer</span></code> – build the program as a fuzzer; implies <code class="docutils literal notranslate"><span class="pre">--sanitize</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--fuzz-mode=MODE</span></code> – what <code class="docutils literal notranslate"><span class="pre">--fuzzer</span></code> does: <code class="docutils literal notranslate"><span class="pre">legal</span></code> plays legal
+actions, <code class="docutils literal notranslate"><span class="pre">bytes</span></code> reads the actions from bytes and <code class="docutils literal notranslate"><span class="pre">ui</span></code> clicks on the interface.
+Without it, it calls the function <code class="docutils literal notranslate"><span class="pre">fuzz</span></code> of the program, or does <code class="docutils literal notranslate"><span class="pre">legal</span></code> if there
+is none. Any other name uses <code class="docutils literal notranslate"><span class="pre">entry/fuzz_MODE.rl</span></code> from the folders given with <code class="docutils literal notranslate"><span class="pre">-i</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--fuzz-print=actions|clicks|tree|nothing</span></code> – what <code class="docutils literal notranslate"><span class="pre">--fuzzer</span></code> prints of each step. The
+default is <code class="docutils literal notranslate"><span class="pre">nothing</span></code>. <code class="docutils literal notranslate"><span class="pre">clicks</span></code> and <code class="docutils literal notranslate"><span class="pre">tree</span></code> need <code class="docutils literal notranslate"><span class="pre">--fuzz-mode=ui</span></code>: <code class="docutils literal notranslate"><span class="pre">clicks</span></code> prints what
+it clicks, and <code class="docutils literal notranslate"><span class="pre">tree</span></code> also each screen as text.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--fuzzer-lib</span> <span class="pre">&lt;path&gt;</span></code> – path to the library implementing the fuzzer runtime.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--pylib</span></code> – link against the Python interpreter.  When enabled assertions use
 the symbol <code class="docutils literal notranslate"><span class="pre">rl_py_abort</span></code>.</p></li>
@@ -291,6 +318,25 @@ for imported files.</p></li>
 </ul>
 </section>
 </section>
+<section id="choosing-what-is-exported">
+<h2>Choosing what is exported<a class="headerlink" href="#choosing-what-is-exported" title="Link to this heading"></a></h2>
+<p>Every function whose name does not start with an underscore can be called from
+outside, such as from Python or JavaScript. That includes each instance of the
+templates of the standard library, so the compiler has to optimize and keep many
+functions that nobody calls. When you know which ones you need, name them:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>file.rl<span class="w"> </span>-O2<span class="w"> </span>--shared<span class="w"> </span>--export-only<span class="o">=</span>play,score,bot_*<span class="w"> </span>-o<span class="w"> </span>library.so
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">*</span></code> stands for any text. All the functions with a matching name stay, including
+their preconditions and what creates, copies and destroys the values they take
+and return. The others can only be called by the program itself, and those that
+it does not call are gone. A name that no function has is an error.</p>
+<p>A wrapper that is generated for the program still has all functions. Calling
+one that is not exported is an error.</p>
+<p>A generator that runs with <code class="docutils literal notranslate"><span class="pre">--interpret-output</span></code> can export the functions that
+the code it writes calls, with <code class="docutils literal notranslate"><span class="pre">export_always</span></code> of
+<a class="reference internal" href="stdlib/export.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">export</span></code></span></a>. The one that writes interfaces does.</p>
+</section>
 <section id="interpreting-programs">
 <h2>Interpreting programs<a class="headerlink" href="#interpreting-programs" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">--interpret</span> <span class="pre">file.rl</span></code> runs <code class="docutils literal notranslate"><span class="pre">main</span></code> without compiling the program. What the
@@ -307,6 +353,43 @@ the compiled program, while <code class="docutils literal notranslate"><span cla
 takes no arguments, instead of <code class="docutils literal notranslate"><span class="pre">main</span></code>. When it returns a <code class="docutils literal notranslate"><span class="pre">String</span></code> the string
 is written to the output after what the function printed, which is how a
 generator writes a file (see <code class="docutils literal notranslate"><span class="pre">docs/format_strings_design.md</span></code>).</p>
+<section id="driving-an-action">
+<h3>Driving an action<a class="headerlink" href="#driving-an-action" title="Link to this heading"></a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">--interact=play</span> <span class="pre">game.rl</span></code> to run a parameterless action. For example,
+save the following as <code class="docutils literal notranslate"><span class="pre">game.rl</span></code>:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">serialization</span><span class="p">.</span><span class="n">print</span>
+
+<span class="kn">act</span> <span class="n">play</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Game</span><span class="p">:</span>
+  <span class="kn">act</span> <span class="n">click</span><span class="p">(</span><span class="nc">Int</span> <span class="n">id</span><span class="p">)</span> <span class="p">{</span> <span class="n">id</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">id</span> <span class="o">&lt;</span> <span class="mi">9</span> <span class="p">}</span>
+  <span class="n">print</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+  <span class="kn">act</span> <span class="n">finish</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>At each suspension the interpreter lists the choices and flushes the
+<code class="docutils literal notranslate"><span class="pre">&gt;</span> </code> prompt. Enter <code class="docutils literal notranslate"><span class="pre">click</span> <span class="pre">4</span></code> or <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">4</span></code>, then <code class="docutils literal notranslate"><span class="pre">finish</span></code> or <code class="docutils literal notranslate"><span class="pre">0</span></code>. Numbers refer
+to the current menu and start at zero. A test can replay the same session:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">printf</span><span class="w"> </span><span class="s1">'click 4\nfinish\n'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>rlc<span class="w"> </span>--interact<span class="o">=</span>play<span class="w"> </span>game.rl
+</pre></div>
+</div>
+<p>For up to 256 combinations of booleans, enum members and bounded integers
+per action, the menu lists each call that passes its precondition. A menu
+number supplies all the arguments of such a call. For larger sets, or for
+<code class="docutils literal notranslate"><span class="pre">Int</span></code> and <code class="docutils literal notranslate"><span class="pre">Float</span></code>, the menu shows the signature. Supply the arguments in
+order, separated by spaces. Use <code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code> for booleans and the
+member name for an enum. Other argument types are unsupported.</p>
+<p>Invalid input and failed preconditions leave the action waiting for another
+line. The session ends on completion, <code class="docutils literal notranslate"><span class="pre">:quit</span></code> or end of input. An empty
+menu reports a dead end and exits with status 1. The host reads input only
+in this mode. The action needs no input functions or <code class="docutils literal notranslate"><span class="pre">&#64;classes</span></code> annotation.</p>
+</section>
+<section id="generating-and-compiling-at-once">
+<h3>Generating and compiling at once<a class="headerlink" href="#generating-and-compiling-at-once" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">--interpret=name</span> <span class="pre">--interpret-output</span> <span class="pre">out.txt</span> <span class="pre">file.rl</span> <span class="pre">-o</span> <span class="pre">program</span></code> writes the
+output of <code class="docutils literal notranslate"><span class="pre">name</span></code> to <code class="docutils literal notranslate"><span class="pre">out.txt</span></code> and then compiles the program, without the function
+<code class="docutils literal notranslate"><span class="pre">name</span></code>. A generator can use what only the interpreter runs, so it is not part of
+the compiled program. If the function fails, or returns an integer other than 0,
+nothing is compiled.</p>
+</section>
 <section id="programs-that-are-not-trusted">
 <h3>Programs that are not trusted<a class="headerlink" href="#programs-that-are-not-trusted" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">--interpret</span> <span class="pre">--safe</span> <span class="pre">file.rl</span></code> lets the program use only memory and its

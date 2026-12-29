@@ -179,10 +179,9 @@
 <p><code class="docutils literal notranslate"><span class="pre">compile</span></code> builds the Python wrapper and native library in a temporary directory. <code class="docutils literal notranslate"><span class="pre">program.dump()</span></code> lists the available action names.</p>
 <section id="reuse-a-compiled-game">
 <h3>Reuse a compiled game<a class="headerlink" href="#reuse-a-compiled-game" title="Link to this heading"></a></h3>
-<p>To build once on Linux, include <code class="docutils literal notranslate"><span class="pre">learn.rl</span></code> just as the Python helper does. Run these commands in the directory containing the game.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">learn</span><span class="o">=</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from rlc import stdlib_file; print(stdlib_file("learn.rl"))'</span><span class="k">)</span>
-rlc<span class="w"> </span>rockpaperscissor.rl<span class="w"> </span><span class="s2">"</span><span class="nv">$learn</span><span class="s2">"</span><span class="w"> </span>--python<span class="w"> </span>-o<span class="w"> </span>wrapper.py
-rlc<span class="w"> </span>rockpaperscissor.rl<span class="w"> </span><span class="s2">"</span><span class="nv">$learn</span><span class="s2">"</span><span class="w"> </span>--shared<span class="w"> </span>--pylib<span class="w"> </span>-o<span class="w"> </span>lib.so
+<p>To build once on Linux, pass <code class="docutils literal notranslate"><span class="pre">--entry=learn</span></code> just as the Python helper does. It adds the functions that the trainer calls. Run these commands in the directory containing the game.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>rockpaperscissor.rl<span class="w"> </span>--entry<span class="o">=</span>learn<span class="w"> </span>--python<span class="w"> </span>-o<span class="w"> </span>wrapper.py
+rlc<span class="w"> </span>rockpaperscissor.rl<span class="w"> </span>--entry<span class="o">=</span>learn<span class="w"> </span>--shared<span class="w"> </span>--pylib<span class="w"> </span>-o<span class="w"> </span>lib.so
 </pre></div>
 </div>
 <p>Keep both outputs together and load the wrapper from Python on a compatible system.</p>

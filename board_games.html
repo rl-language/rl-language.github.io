@@ -288,7 +288,7 @@ true
 <span class="kr">using</span> <span class="nc">Hits</span> <span class="o">=</span> <span class="nc">Label</span><span class="o">&lt;</span><span class="nc">Text</span><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"Hits (need 2): "</span><span class="p">}</span><span class="o">&gt;</span>
 
 <span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
-    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"shots"</span><span class="p">,</span> <span class="nc">Shots</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"hits"</span><span class="p">,</span> <span class="nc">Hits</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;&gt;</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">shots</span><span class="p">,</span> <span class="nc">Shots</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">hits</span><span class="p">,</span> <span class="nc">Hits</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="o">&gt;&gt;</span>
     <span class="nc">Game</span><span class="p">.</span><span class="n">board</span> <span class="o">-&gt;</span> <span class="nc">Grid2D</span>
     <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">[</span><span class="nc">Int</span><span class="p">][</span><span class="nc">Int</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">Tile</span>
 
@@ -296,7 +296,7 @@ true
     <span class="kr">for</span><span class="o">&lt;</span><span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">[</span><span class="nc">Y</span><span class="p">][</span><span class="nc">X</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">OnClick</span><span class="o">&lt;</span><span class="nc">GameFire</span><span class="p">,</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">Field</span></code> selects a field from the game. For example, <code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;shots&quot;,</span> <span class="pre">Shots&gt;</span></code> passes the bounded integer to <code class="docutils literal notranslate"><span class="pre">Shots</span></code>, which displays its number after the prefix.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Field</span></code> selects a field from the game. For example, <code class="docutils literal notranslate"><span class="pre">Field&lt;Game.shots,</span> <span class="pre">Shots&gt;</span></code> passes the bounded integer to <code class="docutils literal notranslate"><span class="pre">Shots</span></code>, which displays its number after the prefix.</p>
 <p>The first map, <code class="docutils literal notranslate"><span class="pre">to_scene</span></code>, stacks two counters and a grid in a column. Each square of the board is drawn with <code class="docutils literal notranslate"><span class="pre">Tile</span></code>, a <code class="docutils literal notranslate"><span class="pre">Switch</span></code>, which chooses one of its three widgets by the number in that square. A question mark means unexplored, a blue dot means water and a red X means a hit.</p>
 <p>The second map, <code class="docutils literal notranslate"><span class="pre">simulation_events</span></code>, connects each square to <code class="docutils literal notranslate"><span class="pre">fire</span></code>. Notice the order. The board stores <code class="docutils literal notranslate"><span class="pre">[Y][X]</span></code>, but the action expects column first, so the click sends <code class="docutils literal notranslate"><span class="pre">X,</span> <span class="pre">Y</span></code>. All nine squares share this one rule.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc-pygame<span class="w"> </span>board.rl<span class="w"> </span>--actions<span class="w"> </span>--no-chance<span class="w"> </span>--move-every<span class="w"> </span><span class="m">0</span>
@@ -320,19 +320,16 @@ true
 <h2>4. Let the fuzzer look for bugs<a class="headerlink" href="#let-the-fuzzer-look-for-bugs" title="Link to this heading"></a></h2>
 <p>You’ve checked one round. What if a change breaks a sequence of moves you never thought to try? A <strong>fuzzer</strong> generates inputs and changes them to explore different paths through the rules. Give it a statement that should always hold. Here, a single shot can score at most one hit.</p>
 <p>Append this function to <strong>battleship.rl</strong>, below <code class="docutils literal notranslate"><span class="pre">play</span></code> and starting at the left margin.</p>
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">fuzz</span><span class="p">(</span><span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">):</span>
-    <span class="kr">let</span> <span class="n">game</span> <span class="o">=</span> <span class="n">play</span><span class="p">()</span>
-    <span class="kr">let</span> <span class="n">move</span> <span class="p">:</span> <span class="nc">AnyGameAction</span>
-    <span class="n">parse_and_execute</span><span class="p">(</span><span class="n">game</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="n">input</span><span class="p">)</span>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">check</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">):</span>
     <span class="n">assert</span><span class="p">(</span><span class="n">game</span><span class="p">.</span><span class="n">hits</span><span class="p">.</span><span class="n">value</span> <span class="o">&lt;=</span> <span class="n">game</span><span class="p">.</span><span class="n">shots</span><span class="p">.</span><span class="n">value</span><span class="p">,</span> <span class="s2">"More hits than shots"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">AnyGameAction</span></code> can hold either a placement or a shot. <code class="docutils literal notranslate"><span class="pre">parse_and_execute</span></code> reads moves from the input and applies legal ones. <code class="docutils literal notranslate"><span class="pre">assert</span></code> stops the test if the resulting game has more hits than shots.</p>
+<p>The fuzzer plays legal moves and calls <code class="docutils literal notranslate"><span class="pre">check</span></code> after each one. <code class="docutils literal notranslate"><span class="pre">assert</span></code> stops it if the game has more hits than shots.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>battleship.rl<span class="w"> </span>--fuzzer<span class="w"> </span>-o<span class="w"> </span>check-game
 ./check-game<span class="w"> </span>-runs<span class="o">=</span><span class="m">100000</span><span class="w"> </span>-seed<span class="o">=</span><span class="m">42</span>
 </pre></div>
 </div>
-<p>Look for <code class="docutils literal notranslate"><span class="pre">Done</span> <span class="pre">100000</span> <span class="pre">runs</span></code>. Each run tries an input, which may contain only part of a game. A clean run means the fuzzer found no failure in those inputs.</p>
+<p>Look for <code class="docutils literal notranslate"><span class="pre">Done</span> <span class="pre">100000</span> <span class="pre">runs</span></code>. Each run plays one game, or the start of one. A clean run means the fuzzer found no failure in those inputs.</p>
 <section id="catch-a-bug-on-purpose">
 <h3>Catch a bug on purpose<a class="headerlink" href="#catch-a-bug-on-purpose" title="Link to this heading"></a></h3>
 <p>In <code class="docutils literal notranslate"><span class="pre">play</span></code>, temporarily change <code class="docutils literal notranslate"><span class="pre">hits.value</span> <span class="pre">=</span> <span class="pre">hits.value</span> <span class="pre">+</span> <span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">hits.value</span> <span class="pre">=</span> <span class="pre">hits.value</span> <span class="pre">+</span> <span class="pre">2</span></code>. Rebuild and rerun the two commands above. A first-shot hit now gives two hits for one shot. When the fuzzer finds that case, it stops and writes the input to a file named <code class="docutils literal notranslate"><span class="pre">crash-</span></code> followed by letters and numbers.</p>
@@ -341,6 +338,7 @@ true
 ./check-game<span class="w"> </span>crash-FILENAME
 </pre></div>
 </div>
+<p>To see the moves of that game, build it with <code class="docutils literal notranslate"><span class="pre">--fuzzer</span> <span class="pre">--fuzz-print=actions</span></code>.</p>
 <p>The saved input should now finish without a crash. Keep it around to check future changes. If your run didn’t find the bug, restore <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">1</span></code> before continuing and rerun the original test.</p>
 </section>
 </section>
@@ -397,7 +395,7 @@ fire {column: 2, line: 2}
 </section>
 <section id="finished-files">
 <h2>Finished files<a class="headerlink" href="#finished-files" title="Link to this heading"></a></h2>
-<p>Save the two game files in the same directory. The complete rules include the fuzzer and training functions.</p>
+<p>Save the two game files in the same directory. The complete rules include the <code class="docutils literal notranslate"><span class="pre">check</span></code> and training functions.</p>
 <ul class="simple">
 <li><p><a class="reference download internal" download="" href="_downloads/6dcee230cc028f97d84c5a68b65c88eb/first.rl"><code class="xref download docutils literal notranslate"><span class="pre">first.rl</span></code></a> — the scripted prototype</p></li>
 <li><p><a class="reference download internal" download="" href="_downloads/79c55c35143d0cd197b09cd8e3017d29/battleship.rl"><code class="xref download docutils literal notranslate"><span class="pre">battleship.rl</span></code></a> — the complete game</p></li>

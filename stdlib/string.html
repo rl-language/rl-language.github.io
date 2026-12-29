@@ -75,6 +75,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Standard library</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="algorithms/index.html">algorithms</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entry/index.html">What starts a game</a></li>
 <li class="toctree-l2"><a class="reference internal" href="math/index.html">math</a></li>
 <li class="toctree-l2"><a class="reference internal" href="serialization/index.html">serialization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui/index.html">User interfaces</a></li>
@@ -83,8 +84,8 @@
 <li class="toctree-l2"><a class="reference internal" href="diagnostics.html">diagnostics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="enum_utils.html">enum_utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export.html">export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hidden.html">hidden</a></li>
-<li class="toctree-l2"><a class="reference internal" href="learn.html">learn</a></li>
 <li class="toctree-l2"><a class="reference internal" href="machine_learning.html">machine_learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="observation.html">observation</a></li>
@@ -262,6 +263,13 @@ parentheses are open. What is between double quotes does not change.</p>
 </div>
 <p>Reads the file at the path <code class="docutils literal notranslate"><span class="pre">file_name</span></code> into <code class="docutils literal notranslate"><span class="pre">out</span></code>, in place of what it had.
 Returns false, without changing <code class="docutils literal notranslate"><span class="pre">out</span></code>, if the file cannot be opened.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">ext</span> <span class="kn">fun</span> <span class="n">read_line</span><span class="p">(</span><a href="#id1"><span class="nc">String</span></a> <span class="n">out</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Replaces <code class="docutils literal notranslate"><span class="pre">out</span></code> with the next line that the user writes, without its end.
+Returns false when there are no more, and leaves <code class="docutils literal notranslate"><span class="pre">out</span></code> empty.</p>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">append_to_string</span><span class="p">(</span><a href="#id1"><span class="nc">String</span></a> <span class="n">x</span><span class="p">,</span> <a href="#id1"><span class="nc">String</span></a> <span class="n">output</span><span class="p">)</span>

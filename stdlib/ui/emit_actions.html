@@ -76,6 +76,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../entry/index.html">What starts a game</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">serialization</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">User interfaces</a><ul class="current">
@@ -100,9 +101,12 @@
 <li class="toctree-l3"><a class="reference internal" href="clicks.html">ui.clicks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="signatures.html">ui.signatures</a></li>
 <li class="toctree-l3"><a class="reference internal" href="values.html">ui.values</a></li>
-<li class="toctree-l3"><a class="reference internal" href="inspect.html">ui.inspect</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pygame_entry.html">ui.pygame_entry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="canvas_entry.html">ui.canvas_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="call_now.html">ui.call_now</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="play.html">ui.play</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen.html">ui.screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="show.html">ui.show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../action.html">action</a></li>
@@ -110,8 +114,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export.html">export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../learn.html">learn</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
@@ -175,16 +179,6 @@ ActionSpots.</p>
 </pre></div>
 </div>
 <p>Starts the class of a button with a title.</p>
-</div>
-<div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">action_title</span><span class="p">(</span>
-    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
-    <span class="nc">StringLiteral</span> <span class="n">action</span><span class="p">,</span>
-    <span class="nc">StringLiteral</span> <span class="n">game</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
-</pre></div>
-</div>
-<p>“Begin move” for GameBeginMove, an action of Game.</p>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>

@@ -76,6 +76,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../entry/index.html">What starts a game</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">serialization</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">User interfaces</a><ul class="current">
@@ -107,9 +108,12 @@
 <li class="toctree-l3"><a class="reference internal" href="clicks.html">ui.clicks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="signatures.html">ui.signatures</a></li>
 <li class="toctree-l3"><a class="reference internal" href="values.html">ui.values</a></li>
-<li class="toctree-l3"><a class="reference internal" href="inspect.html">ui.inspect</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pygame_entry.html">ui.pygame_entry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="canvas_entry.html">ui.canvas_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="call_now.html">ui.call_now</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="play.html">ui.play</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen.html">ui.screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="show.html">ui.show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../action.html">action</a></li>
@@ -117,8 +121,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export.html">export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../learn.html">learn</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
@@ -163,18 +167,20 @@ imports this.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">event</span>
 </pre></div>
 </div>
-<p>It also imports <a class="reference internal" href="ui_value.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.ui_value</span></code></span></a>, <a class="reference internal" href="clicks.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.clicks</span></code></span></a>.</p>
+<p>It also imports <a class="reference internal" href="ui_value.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.ui_value</span></code></span></a>, <a class="reference internal" href="clicks.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.clicks</span></code></span></a>, <a class="reference internal" href="targets.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.targets</span></code></span></a>.</p>
 <p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/ui/event.rl">Source</a></p>
 <section class="rl-type rl-trait" id="event">
 <h2>Event<a class="headerlink" href="#event" title="Link to this heading"></a></h2>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Event</span><span class="p">:</span>
     <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">add_clicks</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">T</span> <span class="n">event</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="emitter.html#resolvedclick"><span class="nc">ResolvedClick</span></a><span class="o">&gt;</span> <span class="n">clicks</span><span class="p">)</span>
+    <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">add_targets</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">T</span> <span class="n">event</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>What happens on a click or under the mouse, such as <code class="docutils literal notranslate"><span class="pre">OnClick</span></code>. Write one in a rule
 of <code class="docutils literal notranslate"><span class="pre">simulation_events</span></code>, in a <code class="docutils literal notranslate"><span class="pre">Button</span></code> or in a <code class="docutils literal notranslate"><span class="pre">WithEvents</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">add_clicks</span></code> adds the clicks to a list, from which the interface is generated.
-You never call it.</p>
+<code class="docutils literal notranslate"><span class="pre">add_targets</span></code> adds what they do now to the current widget, for <code class="docutils literal notranslate"><span class="pre">ui.show</span></code>. You never
+call them.</p>
 <p><strong>Satisfied by:</strong> <a class="reference internal" href="#events"><code class="docutils literal notranslate"><span class="pre">Events</span></code></a>, <a class="reference internal" href="#firstlegal"><code class="docutils literal notranslate"><span class="pre">FirstLegal</span></code></a>, <a class="reference internal" href="#onclick"><code class="docutils literal notranslate"><span class="pre">OnClick</span></code></a>, <a class="reference internal" href="#onhover"><code class="docutils literal notranslate"><span class="pre">OnHover</span></code></a>, <a class="reference internal" href="#onrightclick"><code class="docutils literal notranslate"><span class="pre">OnRightClick</span></code></a>.</p>
 </section>
 <section class="rl-type rl-cls" id="onclick">
@@ -277,7 +283,8 @@ interface makes it.</p>
 <section id="functions-on-actionfrom">
 <h3>Functions on ActionFrom<a class="headerlink" href="#functions-on-actionfrom" title="Link to this heading"></a></h3>
 <div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Function</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">action_function</span><span class="p">(</span><a href="#actionfrom"><span class="nc">ActionFrom</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="o">&gt;</span> <span class="n">action</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">StringLiteral</span>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Function</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">action_is_member</span><span class="p">(</span><a href="#actionfrom"><span class="nc">ActionFrom</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="o">&gt;</span> <span class="n">action</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Function</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">action_function</span><span class="p">(</span><a href="#actionfrom"><span class="nc">ActionFrom</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="o">&gt;</span> <span class="n">action</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">StringLiteral</span>
 </pre></div>
 </div>
 </div>
@@ -352,26 +359,55 @@ legal, the click heals it.</p>
     <a href="#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">Action</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">event</span><span class="p">,</span>
     <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ResolvedClick</span><span class="o">&gt;</span> <span class="n">clicks</span>
 <span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Action</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">add_targets</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">Action</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">event</span>
+<span class="p">)</span>
 <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">Action</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">add_clicks</span><span class="p">(</span>
     <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
     <a href="#onrightclick"><span class="nc">OnRightClick</span></a><span class="o">&lt;</span><span class="nc">Action</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">event</span><span class="p">,</span>
     <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ResolvedClick</span><span class="o">&gt;</span> <span class="n">clicks</span>
+<span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Action</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">add_targets</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="#onrightclick"><span class="nc">OnRightClick</span></a><span class="o">&lt;</span><span class="nc">Action</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">event</span>
 <span class="p">)</span>
 <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">S</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">add_clicks</span><span class="p">(</span>
     <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
     <a href="#onhover"><span class="nc">OnHover</span></a><span class="o">&lt;</span><span class="nc">S</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">event</span><span class="p">,</span>
     <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ResolvedClick</span><span class="o">&gt;</span> <span class="n">clicks</span>
 <span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">S</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">add_targets</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <a href="#onhover"><span class="nc">OnHover</span></a><span class="o">&lt;</span><span class="nc">S</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">event</span><span class="p">)</span>
 <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">check_action_function</span><span class="p">(</span>
     <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
     <a href="#actionfrom"><span class="nc">ActionFrom</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="o">&gt;</span> <span class="n">action</span><span class="p">,</span>
     <span class="nc">Int</span> <span class="n">count</span>
 <span class="p">)</span>
-<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">Handlers</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">add_clicks</span><span class="p">(</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">returned_action</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="#actionfrom"><span class="nc">ActionFrom</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="o">&gt;</span> <span class="n">action</span><span class="p">,</span>
+    <a href="screen.html#actionnumbers"><span class="nc">ActionNumbers</span></a> <span class="n">numbers</span><span class="p">,</span>
+    <a href="screen.html#clicktarget"><span class="nc">ClickTarget</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">target</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">effect</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Makes a click play the action that the function returns.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">Handlers</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">add_clicks</span><span class="p">(</span>
     <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
     <a href="#events"><span class="nc">Events</span></a><span class="o">&lt;</span><span class="nc">Handlers</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">event</span><span class="p">,</span>
     <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ResolvedClick</span><span class="o">&gt;</span> <span class="n">clicks</span>
 <span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Handlers</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">add_targets</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <a href="#events"><span class="nc">Events</span></a><span class="o">&lt;</span><span class="nc">Handlers</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">event</span><span class="p">)</span>
 <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">Handlers</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">add_clicks</span><span class="p">(</span>
     <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
     <a href="#firstlegal"><span class="nc">FirstLegal</span></a><span class="o">&lt;</span><span class="nc">Handlers</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">event</span><span class="p">,</span>
@@ -379,6 +415,23 @@ legal, the click heals it.</p>
 <span class="p">)</span>
 </pre></div>
 </div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Handlers</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">add_targets</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="#firstlegal"><span class="nc">FirstLegal</span></a><span class="o">&lt;</span><span class="nc">Handlers</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">event</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Keeps one target for each button: the first that is legal, or the last one.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">keep_first_legal</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">start</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">added</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Keeps one of the targets after <code class="docutils literal notranslate"><span class="pre">start</span></code> for each button: the first one that is legal,
+or the first one when none is. Those from <code class="docutils literal notranslate"><span class="pre">added</span></code> are new.</p>
 </div>
 </section>
 </section>

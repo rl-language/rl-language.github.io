@@ -76,6 +76,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Standard library</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="algorithms/index.html">algorithms</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entry/index.html">What starts a game</a></li>
 <li class="toctree-l2"><a class="reference internal" href="math/index.html">math</a></li>
 <li class="toctree-l2"><a class="reference internal" href="serialization/index.html">serialization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui/index.html">User interfaces</a></li>
@@ -96,8 +97,8 @@
 <li class="toctree-l2"><a class="reference internal" href="diagnostics.html">diagnostics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="enum_utils.html">enum_utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export.html">export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hidden.html">hidden</a></li>
-<li class="toctree-l2"><a class="reference internal" href="learn.html">learn</a></li>
 <li class="toctree-l2"><a class="reference internal" href="machine_learning.html">machine_learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="observation.html">observation</a></li>
@@ -157,7 +158,7 @@ the observation of machine learning.</p>
 <p>An integer from <code class="docutils literal notranslate"><span class="pre">min</span></code> (inclusive) to <code class="docutils literal notranslate"><span class="pre">max</span></code> (exclusive). For example,
 <code class="docutils literal notranslate"><span class="pre">BInt&lt;0,</span> <span class="pre">3&gt;</span></code> enumerates 0, 1 and 2. The default observation encodes these
 choices as a one-hot vector.</p>
-<p><strong>Satisfies:</strong> <a class="reference internal" href="serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>, <a class="reference internal" href="observation.html#tensorable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Tensorable</span></code></span></a>.</p>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="ui/values.html#knowsbounds"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">KnowsBounds</span></code></span></a>, <a class="reference internal" href="string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>, <a class="reference internal" href="observation.html#tensorable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Tensorable</span></code></span></a>.</p>
 <section id="methods-of-bint">
 <h3>Methods of BInt<a class="headerlink" href="#methods-of-bint" title="Link to this heading"></a></h3>
 <div class="rl-entry docutils container">

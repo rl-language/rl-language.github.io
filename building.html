@@ -70,7 +70,10 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Build and test RLC from source</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#prepare-the-workspace">Prepare the workspace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#build-the-compiler">Build the compiler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#rebuild-and-run-tests">Rebuild and run tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rebuild-and-run-tests">Rebuild and run tests</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#test-the-language-server">Test the language server</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#run-the-compiler">Run the compiler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#package-for-python">Package for Python</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#running-benchmarks">Running benchmarks</a></li>
@@ -154,6 +157,35 @@ lit<span class="w"> </span>-sv<span class="w"> </span>rlc-release/tool/rlc/test<
 lit<span class="w"> </span>-sv<span class="w"> </span>-Dinterpret<span class="o">=</span><span class="m">1</span><span class="w"> </span>rlc-release/tool/rlc/test
 </pre></div>
 </div>
+<section id="test-the-language-server">
+<h3>Test the language server<a class="headerlink" href="#test-the-language-server" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">rlc-lsp</span> <span class="pre">--annotated</span></code> opens a program and answers the requests written in its
+comments. A caret points at the line above, and the word after it is the name of
+a request of the protocol, without <code class="docutils literal notranslate"><span class="pre">textDocument/</span></code>.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Circle</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">radius</span>
+
+<span class="kn">fun</span> <span class="n">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">c</span> <span class="p">:</span> <span class="nc">Circle</span>
+    <span class="c1">#       ^ definition</span>
+    <span class="c1"># CHECK: `cls Circle:`</span>
+    <span class="c1">#   ^ hover</span>
+    <span class="c1"># CHECK: c: Circle</span>
+    <span class="kr">return</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>It prints the errors of the program, then each request and its answer:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>diagnostics
+5:13 definition
+  1:1 `cls Circle:`
+5:9 hover
+  c: Circle
+</pre></div>
+</div>
+<p>Write <code class="docutils literal notranslate"><span class="pre">name=value</span></code> after a request for the parameters it needs besides the
+position, as in <code class="docutils literal notranslate"><span class="pre">^</span> <span class="pre">rename</span> <span class="pre">newName=Disk</span></code>. The comments that follow a request are
+not part of the program. The tests are in <code class="docutils literal notranslate"><span class="pre">tool/rlc/test/lsp</span></code>.</p>
+</section>
 </section>
 <section id="run-the-compiler">
 <h2>Run the compiler<a class="headerlink" href="#run-the-compiler" title="Link to this heading"></a></h2>
@@ -207,7 +239,7 @@ python<span class="w"> </span>-m<span class="w"> </span>sphinx<span class="w"> <
 <li><p>Functions whose first parameter is a type of the module are shown with that type.</p></li>
 <li><p>The first sentence about a module is its description in the list of the modules.</p></li>
 </ul>
-<p>The pages of a library, which <code class="docutils literal notranslate"><span class="pre">--library</span></code> writes, link the names of types and modules. The lists of the types that satisfy each trait come from the type checker. A module that uses declarations of the program it is compiled with, as <code class="docutils literal notranslate"><span class="pre">learn</span></code> does, cannot be type checked and must be given to <code class="docutils literal notranslate"><span class="pre">--entry-module</span></code> in <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>.</p>
+<p>The pages of a library, which <code class="docutils literal notranslate"><span class="pre">--library</span></code> writes, link the names of types and modules. The lists of the types that satisfy each trait come from the type checker. A module that uses declarations of the program it is compiled with cannot be type checked and must be given to <code class="docutils literal notranslate"><span class="pre">--entry-module</span></code> in <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>.</p>
 <p>The pages are plain Markdown. <code class="docutils literal notranslate"><span class="pre">_ext/stdlib_pages.py</span></code> and <code class="docutils literal notranslate"><span class="pre">_static/custom.css</span></code> choose how the site shows them.</p>
 <p>List the public declarations of a module that have no comment with <code class="docutils literal notranslate"><span class="pre">--undocumented</span></code>. The tool also works on your own programs.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc-release/tool/rlc-doc/rlc-doc<span class="w"> </span>--undocumented<span class="w"> </span>rlc/stdlib/rng.rl

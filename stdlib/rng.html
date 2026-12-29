@@ -76,6 +76,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Standard library</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="algorithms/index.html">algorithms</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entry/index.html">What starts a game</a></li>
 <li class="toctree-l2"><a class="reference internal" href="math/index.html">math</a></li>
 <li class="toctree-l2"><a class="reference internal" href="serialization/index.html">serialization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui/index.html">User interfaces</a></li>
@@ -84,8 +85,8 @@
 <li class="toctree-l2"><a class="reference internal" href="diagnostics.html">diagnostics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="enum_utils.html">enum_utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export.html">export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hidden.html">hidden</a></li>
-<li class="toctree-l2"><a class="reference internal" href="learn.html">learn</a></li>
 <li class="toctree-l2"><a class="reference internal" href="machine_learning.html">machine_learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="observation.html">observation</a></li>
@@ -203,7 +204,7 @@ same probability.</p>
 <p>Chooses the seed of a generator with 64 actions, one for each bit, so that
 chance is a part of the actions of the game. <code class="docutils literal notranslate"><span class="pre">rng</span></code> is the generator once it
 is done.</p>
-<p><strong>Satisfies:</strong> <a class="reference internal" href="observation.html#tensorable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Tensorable</span></code></span></a>.</p>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="entry/fuzzing.html#playable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Playable</span></code></span></a>, <a class="reference internal" href="observation.html#tensorable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Tensorable</span></code></span></a>.</p>
 <section id="functions-on-configurerng">
 <h3>Functions on ConfigureRNG<a class="headerlink" href="#functions-on-configurerng" title="Link to this heading"></a></h3>
 <div class="rl-entry docutils container">

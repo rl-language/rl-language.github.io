@@ -1,0 +1,1562 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ui.show &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ui.targets" href="targets.html" />
+    <link rel="prev" title="ui.screen" href="screen.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../entry/index.html">What starts a game</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">serialization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">User interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="scene.html">ui.scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="drawable.html">ui.drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="event.html">ui.event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ui_value.html">ui.ui_value</a></li>
+<li class="toctree-l3"><a class="reference internal" href="theme.html">ui.theme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emittable.html">ui.emittable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emitter.html">ui.emitter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interface.html">ui.interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_shown.html">ui.emit_shown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_parts.html">ui.emit_parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_actions.html">ui.emit_actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_animations.html">ui.emit_animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clicks.html">ui.clicks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signatures.html">ui.signatures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="values.html">ui.values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="call_now.html">ui.call_now</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="play.html">ui.play</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen.html">ui.screen</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ui.show</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#showable">Showable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#texts">Texts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#numbers-in-the-values">Numbers in the values</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-can-be-clicked">What can be clicked</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#traversal">Traversal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#texts-shapes-and-pictures">Texts, shapes and pictures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#layout">Layout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#animations-which-take-no-room">Animations, which take no room</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-a-function-returns-and-what-one-player-sees">What a function returns, and what one player sees</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fields">Fields</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#collections">Collections</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#elements-at-the-pixels-that-functions-of-the-game-give">Elements at the pixels that functions of the game give</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buttons-and-spots-of-the-actions">Buttons and spots of the actions</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../action.html">action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bounded_arg.html">bounded_arg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export.html">export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Standard library</a></li>
+          <li class="breadcrumb-item"><a href="index.html">User interfaces</a></li>
+      <li class="breadcrumb-item active">ui.show</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/stdlib/ui/show.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ui-show">
+<h1>ui.show<a class="headerlink" href="#ui-show" title="Link to this heading"></a></h1>
+<p>Shows a game on a <code class="docutils literal notranslate"><span class="pre">Screen</span></code>: what is there, where it is, and what can be clicked.</p>
+<p>It follows the rules of <code class="docutils literal notranslate"><span class="pre">to_scene</span></code> and <code class="docutils literal notranslate"><span class="pre">simulation_events</span></code> for the state that the
+game is in. There is a <code class="docutils literal notranslate"><span class="pre">show</span></code> for each widget. Everything that a widget draws is in its
+box, whose size <code class="docutils literal notranslate"><span class="pre">show</span></code> gives. The box of a widget is inside of the box of the one that
+contains it:</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="n">walk</span> <span class="mi">1</span><span class="p">:</span> <span class="n">show</span> <span class="n">the</span> <span class="n">widgets</span> <span class="n">inside</span><span class="p">,</span> <span class="n">then</span> <span class="n">choose</span> <span class="n">the</span> <span class="n">size</span> <span class="kr">of</span> <span class="n">this</span> <span class="n">one</span>
+<span class="n">walk</span> <span class="mi">2</span><span class="p">:</span> <span class="n">give</span> <span class="n">a</span> <span class="n">place</span> <span class="kr">in</span> <span class="n">the</span> <span class="n">window</span> <span class="n">to</span> <span class="n">each</span> <span class="n">box</span><span class="p">,</span> <span class="n">from</span> <span class="n">the</span> <span class="n">outermost</span>
+</pre></div>
+</div>
+<p>The text of a <code class="docutils literal notranslate"><span class="pre">Screen</span></code> has a line for each widget, with its place, its size, and
+what a click does:</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="n">slots</span><span class="p">:</span> <a href="drawable.html#grid2d"><span class="nc">Grid2D</span></a>  <span class="mi">8</span><span class="p">,</span><span class="mi">34</span> <span class="n">204x204</span>    <span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="n">rl</span><span class="p">:</span><span class="mi">17</span><span class="p">:</span><span class="mi">5</span><span class="p">)</span>
+  <span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <a href="drawable.html#grid"><span class="nc">Grid</span></a><span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;</span>  <span class="mi">8</span><span class="p">,</span><span class="mi">34</span> <span class="n">204x64</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <a href="drawable.html#switch"><span class="nc">Switch</span></a> <span class="o">&gt;</span> <a href="drawable.html#square"><span class="nc">Square</span></a> <span class="s2">"X"</span> <span class="n">red</span>  <span class="mi">8</span><span class="p">,</span><span class="mi">34</span> <span class="n">64x64</span>  <span class="n">target</span> <span class="mi">0</span><span class="p">:</span> <span class="nc">GameMark</span> <span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span> <span class="p">(</span><span class="n">not</span> <span class="n">legal</span><span class="p">)</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <a href="drawable.html#switch"><span class="nc">Switch</span></a> <span class="o">&gt;</span> <a href="drawable.html#square"><span class="nc">Square</span></a>  <span class="mi">78</span><span class="p">,</span><span class="mi">34</span> <span class="n">64x64</span>  <span class="n">target</span> <span class="mi">1</span><span class="p">:</span> <span class="nc">GameMark</span> <span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+</pre></div>
+</div>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">show</span>
+</pre></div>
+</div>
+<p>It also imports <a class="reference internal" href="../action.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">action</span></code></span></a>, <a class="reference internal" href="../string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>, <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="scene.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.scene</span></code></span></a>, <a class="reference internal" href="pending_events.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.pending_events</span></code></span></a>, <a class="reference internal" href="targets.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.targets</span></code></span></a>.</p>
+<p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/ui/show.rl">Source</a></p>
+<section class="rl-type rl-trait" id="showable">
+<h2>Showable<a class="headerlink" href="#showable" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">V</span><span class="p">,</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Showable</span><span class="p">:</span>
+    <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">T</span> <span class="n">widget</span><span class="p">,</span> <span class="nc">V</span> <span class="n">value</span><span class="p">,</span> <span class="nc">C</span> <span class="n">path</span><span class="p">,</span> <span class="nc">P</span> <span class="n">pending</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>A widget T that can be shown for a V. <code class="docutils literal notranslate"><span class="pre">show</span></code> gives a size to its box, and returns false
+when there is nothing to see now. The box is then forgotten, with what is inside.</p>
+<p>Write one for a widget of your own, beside its <code class="docutils literal notranslate"><span class="pre">emit</span></code>. Here a <code class="docutils literal notranslate"><span class="pre">Bar</span></code> shows a number
+as a bar. <code class="docutils literal notranslate"><span class="pre">describe</span></code> says what one sees, for the text of the screen. Without it, that
+is the name of the widget.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Max</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Width</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Bar</span><span class="o">&lt;</span><span class="nc">Max</span><span class="p">,</span> <span class="nc">Width</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span> <span class="nc">V</span> <span class="n">value</span><span class="p">,</span> <span class="nc">C</span> <span class="n">path</span><span class="p">,</span> <span class="nc">P</span> <span class="n">pending</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span><span class="p">:</span>
+    <span class="n">screen</span><span class="p">.</span><span class="n">size</span><span class="p">(</span><span class="nc">Width</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+    <span class="n">screen</span><span class="p">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"Bar "</span><span class="n">s</span> <span class="o">+</span> <span class="n">value_text</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" of "</span><span class="n">s</span> <span class="o">+</span> <span class="n">to_string</span><span class="p">(</span><span class="nc">Max</span><span class="p">))</span>
+    <span class="kr">return</span> <span class="l">true</span>
+</pre></div>
+</div>
+</section>
+<section id="texts">
+<h2>Texts<a class="headerlink" href="#texts" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">widget_name</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">full</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The name of a widget with what it takes, but not the widgets inside of it:
+<code class="docutils literal notranslate"><span class="pre">Boxed&lt;Area{padding:</span> <span class="pre">8}&gt;</span></code> for <code class="docutils literal notranslate"><span class="pre">Boxed&lt;Area{padding:</span> <span class="pre">8},</span> <span class="pre">Column&lt;...&gt;&gt;</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget_text</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">K</span> <span class="n">widget</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">is_plain_argument</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">part</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether an argument of a widget is a value or a function, and not a type. The
+names of types start with a capital letter.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">V</span><span class="o">&gt;</span> <span class="n">value_text</span><span class="p">(</span><span class="nc">V</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The text of a value, as a <code class="docutils literal notranslate"><span class="pre">Label</span></code> writes it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">quoted_text</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">rule_text</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">location</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The file, line and column of a rule, without the directory. It is empty for the
+rules of the library.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">short_location</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">full</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">place_text</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">P</span> <span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Game.board.slots[2][0]</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">last_step</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">place</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The last step of a place: slots, or [2]</p>
+</div>
+</section>
+<section id="numbers-in-the-values">
+<h2>Numbers in the values<a class="headerlink" href="#numbers-in-the-values" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">any_number</span><span class="p">(</span><span class="nc">T</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The number that a value is, as an <code class="docutils literal notranslate"><span class="pre">Int</span></code> or a <code class="docutils literal notranslate"><span class="pre">BInt</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Q</span><span class="o">&gt;</span> <span class="n">number_at</span><span class="p">(</span><span class="nc">T</span> <span class="n">value</span><span class="p">,</span> <span class="nc">Q</span> <span class="n">selector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The number in the field that a path names.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Paths</span><span class="p">,</span> <span class="nc">Q</span><span class="o">&gt;</span> <span class="n">number_of_field</span><span class="p">(</span><span class="nc">T</span> <span class="n">value</span><span class="p">,</span> <span class="nc">Paths</span> <span class="n">paths</span><span class="p">,</span> <span class="nc">Q</span> <span class="n">selector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="n">add_element_numbers</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">T</span> <span class="n">element</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">depth</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Keeps the numbers in the fields of an element, for <code class="docutils literal notranslate"><span class="pre">Get</span></code>. <code class="docutils literal notranslate"><span class="pre">depth</span></code> says which of the
+lists around the widget has it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">Paths</span><span class="o">&gt;</span> <span class="n">append_element_numbers</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">element</span><span class="p">,</span>
+    <span class="nc">Paths</span> <span class="n">paths</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">depth</span>
+<span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">P</span><span class="o">&gt;</span> <span class="n">path_key</span><span class="p">(</span><span class="nc">P</span> <span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">StringLiteral</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="what-can-be-clicked">
+<h2>What can be clicked<a class="headerlink" href="#what-can-be-clicked" title="Link to this heading"></a></h2>
+<section class="rl-type rl-trait" id="showsevents">
+<h3>ShowsEvents<a class="headerlink" href="#showsevents" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">ShowsEvents</span><span class="p">:</span>
+    <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">show_own_events</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">T</span> <span class="n">widget</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A widget that has its own events, as <code class="docutils literal notranslate"><span class="pre">Button</span></code> and <code class="docutils literal notranslate"><span class="pre">WithEvents</span></code>.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="drawable.html#button"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Button</span></code></span></a>, <a class="reference internal" href="drawable.html#withevents"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">WithEvents</span></code></span></a>.</p>
+</section>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">E</span><span class="o">&gt;</span> <span class="n">add_event</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">E</span> <span class="n">event</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">rule</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Adds what a click on the current widget does for an event. <code class="docutils literal notranslate"><span class="pre">rule</span></code> says where it is
+written.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Title</span><span class="p">,</span> <span class="nc">H</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show_own_events</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#button"><span class="nc">Button</span></a><span class="o">&lt;</span><span class="nc">Title</span><span class="p">,</span> <span class="nc">H</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span>
+<span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">H</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show_own_events</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <a href="drawable.html#withevents"><span class="nc">WithEvents</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">H</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">E</span><span class="o">&gt;</span> <span class="n">add_own_event</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">E</span> <span class="n">event</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The rule of the widget is on its line already.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">add_widget_targets</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span> <span class="nc">P</span> <span class="n">pending</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Adds what a click on a widget does: its own events, and those of the values
+around it, which wait for a widget that is <code class="docutils literal notranslate"><span class="pre">Clickable</span></code>.</p>
+</div>
+</section>
+</section>
+<section id="traversal">
+<h2>Traversal<a class="headerlink" href="#traversal" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">show_game</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Shows the whole game to the viewer of the screen, and finds where everything is.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_value</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Shows a value with the widget that <code class="docutils literal notranslate"><span class="pre">to_scene</span></code> gives it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_part</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Shows a part of the game with some widget. The events of its rules wait for a
+widget that takes them.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_widget</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Shows a widget in a box of its own, with what a click on it does.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_inside</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Shows a widget in the box that is open, without its own clicks.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_children</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Shows the widgets inside of a widget, for the same value. Returns false when none of
+them shows anything.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_over</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Shows them on top of each other, which also makes a widget with a single one inside as
+large as that one.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_child</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">wanted</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Shows only the one of them at a position.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">given_size</span><span class="p">(</span><a href="theme.html#size"><span class="nc">Size</span></a> <span class="n">given</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">usual</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The size that a rule gives, or the usual one.</p>
+</div>
+</section>
+<section id="texts-shapes-and-pictures">
+<h2>Texts, shapes and pictures<a class="headerlink" href="#texts-shapes-and-pictures" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <a href="drawable.html#text"><span class="nc">Text</span></a> <span class="nc">T</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#label"><span class="nc">Label</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">show_text</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">widget</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Gives to the box the size of a text, which is on one line.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Width</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#paragraph"><span class="nc">Paragraph</span></a><span class="o">&lt;</span><span class="nc">Width</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">text_lines</span><span class="p">(</span><a href="screen_layout.html#widgetsizes"><span class="nc">WidgetSizes</span></a> <span class="n">look</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">width</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="../string.html#id1"><span class="nc">String</span></a><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>The lines of a text that continues on the next one after <code class="docutils literal notranslate"><span class="pre">width</span></code> pixels. It is only
+cut between two words.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#enumlabel"><span class="nc">EnumLabel</span></a> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <a href="drawable.html#style"><span class="nc">Style</span></a> <span class="nc">S</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#square"><span class="nc">Square</span></a><span class="o">&lt;</span><span class="nc">S</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">color_text</span><span class="p">(</span><a href="theme.html#color"><span class="nc">Color</span></a> <span class="n">color</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>red, rgb(10, 20, 30), or nothing for the color of the theme.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">any_color_text</span><span class="p">(</span><span class="nc">T</span> <span class="n">color</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The text of a Palette, a Rgb or a Color.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Title</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#caption"><span class="nc">Caption</span></a><span class="o">&lt;</span><span class="nc">Title</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#unseen"><span class="nc">Unseen</span></a> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Pattern</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Width</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Height</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#pictureof"><span class="nc">PictureOf</span></a><span class="o">&lt;</span><span class="nc">Pattern</span><span class="p">,</span> <span class="nc">Width</span><span class="p">,</span> <span class="nc">Height</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">picture_name</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">pattern</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The name of the file of a <code class="docutils literal notranslate"><span class="pre">PictureOf</span></code>: the pattern with the value in place of {}.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">File</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Width</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Height</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#picture"><span class="nc">Picture</span></a><span class="o">&lt;</span><span class="nc">File</span><span class="p">,</span> <span class="nc">Width</span><span class="p">,</span> <span class="nc">Height</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <a href="drawable.html#circle"><span class="nc">Circle</span></a> <span class="nc">Drawn</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#ring"><span class="nc">Ring</span></a><span class="o">&lt;</span><span class="nc">Drawn</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <a href="drawable.html#rectangle"><span class="nc">Rectangle</span></a> <span class="nc">R</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#filled"><span class="nc">Filled</span></a><span class="o">&lt;</span><span class="nc">R</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Title</span><span class="p">,</span> <span class="nc">H</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#button"><span class="nc">Button</span></a><span class="o">&lt;</span><span class="nc">Title</span><span class="p">,</span> <span class="nc">H</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="layout">
+<h2>Layout<a class="headerlink" href="#layout" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#column"><span class="nc">Column</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#row"><span class="nc">Row</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Width</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#wrap"><span class="nc">Wrap</span></a><span class="o">&lt;</span><span class="nc">Width</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#layers"><span class="nc">Layers</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#unmarked"><span class="nc">Unmarked</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#inputblocking"><span class="nc">InputBlocking</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#framed"><span class="nc">Framed</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <a href="drawable.html#area"><span class="nc">Area</span></a> <span class="nc">Drawn</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#boxed"><span class="nc">Boxed</span></a><span class="o">&lt;</span><span class="nc">Drawn</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <a href="theme.html#id1"><span class="nc">Sizes</span></a> <span class="nc">S</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#withsizes"><span class="nc">WithSizes</span></a><span class="o">&lt;</span><span class="nc">S</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <a href="theme.html#buttons"><span class="nc">Buttons</span></a> <span class="nc">B</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#withbuttons"><span class="nc">WithButtons</span></a><span class="o">&lt;</span><span class="nc">B</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Percent</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#scaled"><span class="nc">Scaled</span></a><span class="o">&lt;</span><span class="nc">Percent</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <a href="drawable.html#view"><span class="nc">View</span></a> <span class="nc">Window</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#viewport"><span class="nc">Viewport</span></a><span class="o">&lt;</span><span class="nc">Window</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>The place of what is inside of a <code class="docutils literal notranslate"><span class="pre">Scaled</span></code> or a <code class="docutils literal notranslate"><span class="pre">Viewport</span></code> is counted in its own
+pixels, from its corner.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Title</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#titled"><span class="nc">Titled</span></a><span class="o">&lt;</span><span class="nc">Title</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>The title is there also when nothing is after it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">add_title</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">title</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Opens and closes the box of the text before a widget.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">Tip</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#withtooltip"><span class="nc">WithTooltip</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">Tip</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>What is beside the mouse when it rests on the first widget comes after it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Name</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#tooltip"><span class="nc">Tooltip</span></a><span class="o">&lt;</span><span class="nc">Name</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">H</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#withevents"><span class="nc">WithEvents</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">H</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#stacked"><span class="nc">Stacked</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#centered"><span class="nc">Centered</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Milliseconds</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#glides"><span class="nc">Glides</span></a><span class="o">&lt;</span><span class="nc">Milliseconds</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#everyindex"><span class="nc">EveryIndex</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>It is there while the mouse is over something that selects a value under the
+same name, and takes no room.</p>
+</div>
+</section>
+<section id="animations-which-take-no-room">
+<h2>Animations, which take no room<a class="headerlink" href="#animations-which-take-no-room" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Action</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#animation"><span class="nc">Animation</span></a><span class="o">&lt;</span><span class="nc">Action</span><span class="p">,</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Milliseconds</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#lasts"><span class="nc">Lasts</span></a><span class="o">&lt;</span><span class="nc">Milliseconds</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Milliseconds</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#delayed"><span class="nc">Delayed</span></a><span class="o">&lt;</span><span class="nc">Milliseconds</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Start</span><span class="p">,</span> <span class="nc">End</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#travels"><span class="nc">Travels</span></a><span class="o">&lt;</span><span class="nc">Start</span><span class="p">,</span> <span class="nc">End</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">At</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Pixels</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#rises"><span class="nc">Rises</span></a><span class="o">&lt;</span><span class="nc">At</span><span class="p">,</span> <span class="nc">Pixels</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#follows"><span class="nc">Follows</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">At</span><span class="p">,</span> <a href="drawable.html#circle"><span class="nc">Circle</span></a> <span class="nc">Drawn</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#expands"><span class="nc">Expands</span></a><span class="o">&lt;</span><span class="nc">At</span><span class="p">,</span> <span class="nc">Drawn</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Nothing plays until the action is made.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_moving</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="what-a-function-returns-and-what-one-player-sees">
+<h2>What a function returns, and what one player sees<a class="headerlink" href="#what-a-function-returns-and-what-one-player-sees" title="Link to this heading"></a></h2>
+<section class="rl-type rl-trait" id="unclickable">
+<h3>Unclickable<a class="headerlink" href="#unclickable" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Unclickable</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">is_unclickable</span><span class="p">(</span><span class="nc">T</span> <span class="n">widget</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A widget where nothing can be clicked, whatever the rules say.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="drawable.html#enumlabel"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EnumLabel</span></code></span></a>, <a class="reference internal" href="drawable.html#label"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Label</span></code></span></a>, <a class="reference internal" href="drawable.html#paragraph"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Paragraph</span></code></span></a>.</p>
+</section>
+<section id="id1">
+<h3>Functions<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">Rest</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#when"><span class="nc">When</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">Rest</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span> <span class="n">yes_or_no</span><span class="p">(</span><span class="nc">Bool</span> <span class="n">holds</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#switch"><span class="nc">Switch</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#currentvalue"><span class="nc">CurrentValue</span></a> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_held</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">option</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Shows the value if it is a T, which is the type of <code class="docutils literal notranslate"><span class="pre">option</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">Rest</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#owneronly"><span class="nc">OwnerOnly</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">Rest</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#computed"><span class="nc">Computed</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#computedfor"><span class="nc">ComputedFor</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">Args</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">can_have_targets</span><span class="p">(</span><span class="n">type</span> <span class="nc">K</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether there may be something to click in a widget. Those that only show a text or a
+picture have nothing.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <a href="drawable.html#circle"><span class="nc">Circle</span></a> <span class="nc">Drawn</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#disc"><span class="nc">Disc</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">Drawn</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#tinted"><span class="nc">Tinted</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>The circle is there also when nothing is inside of it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <a href="drawable.html#stroke"><span class="nc">Stroke</span></a> <span class="nc">S</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#polygon"><span class="nc">Polygon</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">S</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>The corners are written after the name. The shape takes no room.</p>
+</div>
+</section>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="#fields" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Q</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="nc">Q</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_element</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">element</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Shows a part of a value, with the widget given in <code class="docutils literal notranslate"><span class="pre">widget</span></code> if there is one,
+otherwise with that of its type.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_named</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">name</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">field</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Shows a field after its name, in a box of its own.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#fields"><span class="nc">Fields</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#unnamed"><span class="nc">Unnamed</span></a> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Paths</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#namedfields"><span class="nc">NamedFields</span></a><span class="o">&lt;</span><span class="nc">Paths</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Q</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_selected</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">Q</span> <span class="n">selector</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="collections">
+<h2>Collections<a class="headerlink" href="#collections" title="Link to this heading"></a></h2>
+<section class="rl-type rl-trait" id="listed">
+<h3>Listed<a class="headerlink" href="#listed" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Listed</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">element_count</span><span class="p">(</span><span class="nc">T</span> <span class="n">collection</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+    <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_at</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span> <span class="nc">T</span> <span class="n">collection</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span> <span class="nc">C</span> <span class="n">path</span><span class="p">,</span> <span class="nc">P</span> <span class="n">pending</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+    <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Q</span><span class="o">&gt;</span> <span class="n">number_of_element</span><span class="p">(</span><span class="nc">T</span> <span class="n">collection</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span> <span class="nc">Q</span> <span class="n">selector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+    <span class="kn">fun</span> <span class="n">pixel_of_element</span><span class="p">(</span><span class="nc">T</span> <span class="n">collection</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>An array or a list, which <code class="docutils literal notranslate"><span class="pre">show</span></code> goes through in the same way: it shows the
+element at a position, and reads the numbers in its fields.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="../collections/vector.html#boundedvector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BoundedVector</span></code></span></a>, <a class="reference internal" href="../collections/vector.html#vector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Vector</span></code></span></a>.</p>
+</section>
+<section id="id2">
+<h3>Functions<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_item</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">element</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Shows the element at a position of a collection.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <a href="#listed"><span class="nc">Listed</span></a> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_items</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">count</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Shows the elements of a collection. It shows nothing when all of them do, but an
+empty one is there.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="n">element_count</span><span class="p">(</span><span class="nc">T</span><span class="p">[</span><span class="nc">N</span><span class="p">]</span> <span class="n">collection</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_at</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">T</span><span class="p">[</span><span class="nc">N</span><span class="p">]</span> <span class="n">collection</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="p">,</span> <span class="nc">Q</span><span class="o">&gt;</span> <span class="n">number_of_element</span><span class="p">(</span><span class="nc">T</span><span class="p">[</span><span class="nc">N</span><span class="p">]</span> <span class="n">collection</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span> <span class="nc">Q</span> <span class="n">selector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="n">pixel_of_element</span><span class="p">(</span><span class="nc">T</span><span class="p">[</span><span class="nc">N</span><span class="p">]</span> <span class="n">collection</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">y</span><span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">element_count</span><span class="p">(</span><a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">collection</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_at</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">collection</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Q</span><span class="o">&gt;</span> <span class="n">number_of_element</span><span class="p">(</span><a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">collection</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span> <span class="nc">Q</span> <span class="n">selector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">pixel_of_element</span><span class="p">(</span><a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">collection</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">y</span><span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="n">element_count</span><span class="p">(</span><a href="../collections/vector.html#boundedvector"><span class="nc">BoundedVector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="n">collection</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_at</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <a href="../collections/vector.html#boundedvector"><span class="nc">BoundedVector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="n">collection</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="p">,</span> <span class="nc">Q</span><span class="o">&gt;</span> <span class="n">number_of_element</span><span class="p">(</span>
+    <a href="../collections/vector.html#boundedvector"><span class="nc">BoundedVector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="n">collection</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span>
+    <span class="nc">Q</span> <span class="n">selector</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="n">pixel_of_element</span><span class="p">(</span>
+    <a href="../collections/vector.html#boundedvector"><span class="nc">BoundedVector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">N</span><span class="o">&gt;</span> <span class="n">collection</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">read_pixel</span><span class="p">(</span><span class="nc">T</span> <span class="n">pixel</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Reads the pixel in a value with the fields x and y.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">N</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Columns</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#grid"><span class="nc">Grid</span></a><span class="o">&lt;</span><span class="nc">Columns</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">T</span><span class="p">[</span><span class="nc">N</span><span class="p">]</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Columns</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Rows</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#grid2d"><span class="nc">Grid2D</span></a> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">T</span><span class="p">[</span><span class="nc">Columns</span><span class="p">][</span><span class="nc">Rows</span><span class="p">]</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <a href="#listed"><span class="nc">Listed</span></a> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#list"><span class="nc">List</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <a href="#listed"><span class="nc">Listed</span></a> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#scatter"><span class="nc">Scatter</span></a><span class="o">&lt;</span><span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>The elements are over the squares of a board, and take no room.</p>
+</div>
+</section>
+</section>
+<section id="elements-at-the-pixels-that-functions-of-the-game-give">
+<h2>Elements at the pixels that functions of the game give<a class="headerlink" href="#elements-at-the-pixels-that-functions-of-the-game-give" title="Link to this heading"></a></h2>
+<section class="rl-type rl-trait" id="givespixels">
+<h3>GivesPixels<a class="headerlink" href="#givespixels" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">GivesPixels</span><span class="p">:</span>
+    <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="o">&gt;</span> <span class="n">pixel_now</span><span class="p">(</span><span class="nc">T</span> <span class="n">widget</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <a href="screen.html#actionnumbers"><span class="nc">ActionNumbers</span></a> <span class="n">numbers</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">viewer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">y</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>A widget that puts things at pixels. <code class="docutils literal notranslate"><span class="pre">pixel_now</span></code> writes the pixel for some numbers in
+<code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>. It returns false when there is none.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="drawable.html#actionspots"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ActionSpots</span></code></span></a>, <a class="reference internal" href="drawable.html#actionspotsat"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ActionSpotsAt</span></code></span></a>, <a class="reference internal" href="drawable.html#placed"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Placed</span></code></span></a>, <a class="reference internal" href="drawable.html#placedat"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PlacedAt</span></code></span></a>.</p>
+</section>
+<section id="id3">
+<h3>Functions<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">Y</span><span class="o">&gt;</span> <span class="n">pixel_of_two</span><span class="p">(</span>
+    <a href="call_now.html#signature"><span class="nc">Signature</span></a><span class="o">&lt;</span><span class="nc">X</span><span class="o">&gt;</span> <span class="n">across</span><span class="p">,</span>
+    <a href="call_now.html#signature"><span class="nc">Signature</span></a><span class="o">&lt;</span><span class="nc">Y</span><span class="o">&gt;</span> <span class="n">down</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="screen.html#actionnumbers"><span class="nc">ActionNumbers</span></a> <span class="n">numbers</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">viewer</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="o">&gt;</span> <span class="n">pixel_of_one</span><span class="p">(</span>
+    <a href="call_now.html#signature"><span class="nc">Signature</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="o">&gt;</span> <span class="n">where</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="screen.html#actionnumbers"><span class="nc">ActionNumbers</span></a> <span class="n">numbers</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">viewer</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">pixel_now</span><span class="p">(</span>
+    <a href="drawable.html#placed"><span class="nc">Placed</span></a><span class="o">&lt;</span><span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="screen.html#actionnumbers"><span class="nc">ActionNumbers</span></a> <span class="n">numbers</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">viewer</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">pixel_now</span><span class="p">(</span>
+    <a href="drawable.html#placedat"><span class="nc">PlacedAt</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="screen.html#actionnumbers"><span class="nc">ActionNumbers</span></a> <span class="n">numbers</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">viewer</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">Action</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">pixel_now</span><span class="p">(</span>
+    <a href="drawable.html#actionspots"><span class="nc">ActionSpots</span></a><span class="o">&lt;</span><span class="nc">Action</span><span class="p">,</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="screen.html#actionnumbers"><span class="nc">ActionNumbers</span></a> <span class="n">numbers</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">viewer</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">Action</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">pixel_now</span><span class="p">(</span>
+    <a href="drawable.html#actionspotsat"><span class="nc">ActionSpotsAt</span></a><span class="o">&lt;</span><span class="nc">Action</span><span class="p">,</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="screen.html#actionnumbers"><span class="nc">ActionNumbers</span></a> <span class="n">numbers</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">viewer</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">x</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <a href="#givespixels"><span class="nc">GivesPixels</span></a> <span class="nc">K</span><span class="p">,</span> <a href="#listed"><span class="nc">Listed</span></a> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show_placed</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>An element is not there while it has no pixel.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <a href="#listed"><span class="nc">Listed</span></a> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#placed"><span class="nc">Placed</span></a><span class="o">&lt;</span><span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <a href="#listed"><span class="nc">Listed</span></a> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#placedat"><span class="nc">PlacedAt</span></a><span class="o">&lt;</span><span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="buttons-and-spots-of-the-actions">
+<h2>Buttons and spots of the actions<a class="headerlink" href="#buttons-and-spots-of-the-actions" title="Link to this heading"></a></h2>
+<section class="rl-type rl-cls" id="actionargument">
+<h3>ActionArgument<a class="headerlink" href="#actionargument" title="Link to this heading"></a></h3>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ActionArgument</span><span class="p">:</span>
+    <a href="screen.html#givennumber"><span class="nc">GivenNumber</span></a> <span class="n">given</span>
+    <span class="c1"># for what is selected, its name</span>
+    <span class="nc">Bool</span> <span class="n">is_selected</span>
+    <span class="nc">StringLiteral</span> <span class="n">selection</span>
+    <span class="c1"># whether something selected changes it in another way</span>
+    <span class="nc">Bool</span> <span class="n">depends</span>
+    <span class="nc">Int</span> <span class="n">low</span>
+    <span class="nc">Int</span> <span class="n">high</span>
+</pre></div>
+</div>
+<p>A number of an action, as the rules of <code class="docutils literal notranslate"><span class="pre">argument</span></code> give it. When it is its own,
+it goes from <code class="docutils literal notranslate"><span class="pre">low</span></code> to <code class="docutils literal notranslate"><span class="pre">high</span></code>, excluded.</p>
+</section>
+<section id="id4">
+<h3>Functions<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">C</span><span class="o">&gt;</span> <span class="n">append_arguments</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">argument</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ActionArgument</span><span class="o">&gt;</span> <span class="n">arguments</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends the numbers inside an argument of an action. A rule for the argument
+gives its only number. Without one, each field has its own rule.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">Paths</span><span class="o">&gt;</span> <span class="n">append_all_arguments</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">fields</span><span class="p">,</span>
+    <span class="nc">Paths</span> <span class="n">paths</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ActionArgument</span><span class="o">&gt;</span> <span class="n">arguments</span>
+<span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">Paths</span><span class="o">&gt;</span> <span class="n">append_each_argument</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">fields</span><span class="p">,</span>
+    <span class="nc">Paths</span> <span class="n">paths</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ActionArgument</span><span class="o">&gt;</span> <span class="n">arguments</span>
+<span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">M</span><span class="o">&gt;</span> <span class="n">arguments_of</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">M</span> <span class="n">action</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ActionArgument</span><span class="o">&gt;</span>
+<span class="kn">fun</span> <span class="n">given_numbers</span><span class="p">(</span><a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ActionArgument</span><span class="o">&gt;</span> <span class="n">arguments</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="targets.html#givennumbers"><span class="nc">GivenNumbers</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">first_choice</span><span class="p">(</span><a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="#actionargument"><span class="nc">ActionArgument</span></a><span class="o">&gt;</span> <span class="n">arguments</span><span class="p">,</span> <a href="targets.html#givennumbers"><span class="nc">GivenNumbers</span></a> <span class="n">given</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Gives to the arguments that have their own value the smallest one. Returns
+false when there is none.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">next_choice</span><span class="p">(</span><a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="#actionargument"><span class="nc">ActionArgument</span></a><span class="o">&gt;</span> <span class="n">arguments</span><span class="p">,</span> <a href="targets.html#givennumbers"><span class="nc">GivenNumbers</span></a> <span class="n">given</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Goes to the next choice of the arguments that have their own value, changing the
+last ones first. Returns false after the last choice.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">M</span><span class="o">&gt;</span> <span class="n">show_buttons</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">M</span> <span class="n">action</span><span class="p">,</span> <span class="nc">Bool</span> <span class="n">only_legal</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A button for an action, or one for each value of the argument that has its own.
+With <code class="docutils literal notranslate"><span class="pre">only_legal</span></code>, the others are not there.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">M</span><span class="o">&gt;</span> <span class="n">add_legal_click</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">M</span> <span class="n">action</span><span class="p">,</span>
+    <a href="targets.html#givennumbers"><span class="nc">GivenNumbers</span></a> <span class="n">given</span><span class="p">,</span>
+    <a href="screen.html#screenmark"><span class="nc">ScreenMark</span></a> <span class="n">before</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Adds a click on the current widget, and returns whether it is legal. Beside the mouse
+nothing can be clicked, so there it only returns.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Paths</span><span class="o">&gt;</span> <span class="n">add_names</span><span class="p">(</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">title</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">fields</span><span class="p">,</span>
+    <span class="nc">Paths</span> <span class="n">paths</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ActionArgument</span><span class="o">&gt;</span> <span class="n">arguments</span><span class="p">,</span>
+    <a href="screen.html#actionnumbers"><span class="nc">ActionNumbers</span></a> <span class="n">numbers</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">position</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Adds to the title of a button the names of the arguments that have their own values.
+<code class="docutils literal notranslate"><span class="pre">position</span></code> is that of the next one in <code class="docutils literal notranslate"><span class="pre">arguments</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Paths</span><span class="o">&gt;</span> <span class="n">add_each_name</span><span class="p">(</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">title</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">fields</span><span class="p">,</span>
+    <span class="nc">Paths</span> <span class="n">paths</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ActionArgument</span><span class="o">&gt;</span> <span class="n">arguments</span><span class="p">,</span>
+    <a href="screen.html#actionnumbers"><span class="nc">ActionNumbers</span></a> <span class="n">numbers</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">position</span>
+<span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">C</span><span class="o">&gt;</span> <span class="n">add_name</span><span class="p">(</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">title</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">argument</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ActionArgument</span><span class="o">&gt;</span> <span class="n">arguments</span><span class="p">,</span>
+    <a href="screen.html#actionnumbers"><span class="nc">ActionNumbers</span></a> <span class="n">numbers</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">position</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">C</span><span class="o">&gt;</span> <span class="n">name_of_value</span><span class="p">(</span><span class="nc">T</span> <span class="n">argument</span><span class="p">,</span> <span class="nc">C</span> <span class="n">path</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">number</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The name of a value of an argument: that of <code class="docutils literal notranslate"><span class="pre">value_titles</span></code>, or its own.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">M</span><span class="o">&gt;</span> <span class="n">show_button</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">M</span> <span class="n">action</span><span class="p">,</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ActionArgument</span><span class="o">&gt;</span> <span class="n">arguments</span><span class="p">,</span>
+    <a href="screen.html#actionnumbers"><span class="nc">ActionNumbers</span></a> <span class="n">numbers</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>What a button shows: its title, or what <code class="docutils literal notranslate"><span class="pre">button_content</span></code> gives to the action.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#actiontitle"><span class="nc">ActionTitle</span></a> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Actions</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#actionbuttons"><span class="nc">ActionButtons</span></a><span class="o">&lt;</span><span class="nc">Actions</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Actions</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#legalbuttons"><span class="nc">LegalButtons</span></a><span class="o">&lt;</span><span class="nc">Actions</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show_row_of_buttons</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span>
+    <span class="nc">Bool</span> <span class="n">only_legal</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <a href="#givespixels"><span class="nc">GivesPixels</span></a> <span class="nc">K</span><span class="p">,</span> <span class="nc">M</span><span class="p">,</span> <span class="nc">D</span><span class="o">&gt;</span> <span class="n">show_spots</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">K</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">M</span> <span class="n">action</span><span class="p">,</span>
+    <span class="nc">D</span> <span class="n">content</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>A spot for each legal choice of the arguments that have their own value.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">M</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#actionspots"><span class="nc">ActionSpots</span></a><span class="o">&lt;</span><span class="nc">M</span><span class="p">,</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">M</span><span class="p">,</span> <span class="nc">Function</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="drawable.html#actionspotsat"><span class="nc">ActionSpotsAt</span></a><span class="o">&lt;</span><span class="nc">M</span><span class="p">,</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <span class="nc">C</span> <span class="n">path</span><span class="p">,</span>
+    <span class="nc">P</span> <span class="n">pending</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="screen.html" class="btn btn-neutral float-left" title="ui.screen" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="targets.html" class="btn btn-neutral float-right" title="ui.targets" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

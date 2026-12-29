@@ -1,0 +1,721 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ui.screen &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ui.show" href="show.html" />
+    <link rel="prev" title="ui.play" href="play.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../entry/index.html">What starts a game</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">serialization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">User interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="scene.html">ui.scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="drawable.html">ui.drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="event.html">ui.event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ui_value.html">ui.ui_value</a></li>
+<li class="toctree-l3"><a class="reference internal" href="theme.html">ui.theme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emittable.html">ui.emittable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emitter.html">ui.emitter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interface.html">ui.interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_shown.html">ui.emit_shown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_parts.html">ui.emit_parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_actions.html">ui.emit_actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="emit_animations.html">ui.emit_animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clicks.html">ui.clicks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signatures.html">ui.signatures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="values.html">ui.values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="call_now.html">ui.call_now</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="play.html">ui.play</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ui.screen</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#constants">Constants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#clicktarget">ClickTarget</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#selection">Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#elementnumber">ElementNumber</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#givennumber">GivenNumber</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#actionnumbers">ActionNumbers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#clickafterselecting">ClickAfterSelecting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#screenmark">ScreenMark</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#boxtext">BoxText</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#shortname">ShortName</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#screen">Screen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#screenline">ScreenLine</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#screenwriter">ScreenWriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#equallines">EqualLines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="show.html">ui.show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../action.html">action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bounded_arg.html">bounded_arg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export.html">export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Standard library</a></li>
+          <li class="breadcrumb-item"><a href="index.html">User interfaces</a></li>
+      <li class="breadcrumb-item active">ui.screen</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/stdlib/ui/screen.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ui-screen">
+<h1>ui.screen<a class="headerlink" href="#ui-screen" title="Link to this heading"></a></h1>
+<p>What one player sees of a game, and what they can click.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ui.show</span></code> fills a <code class="docutils literal notranslate"><span class="pre">Screen</span></code> from the rules of <code class="docutils literal notranslate"><span class="pre">to_scene</span></code>, without a window. <code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">--interpret=show</span></code> prints the first screen of a game, and <code class="docutils literal notranslate"><span class="pre">--interpret=play_ui</span></code> plays
+it from the keyboard. The fuzz mode <code class="docutils literal notranslate"><span class="pre">ui</span></code> clicks on it.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">screen</span>
+</pre></div>
+</div>
+<p>It also imports <a class="reference internal" href="../string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>, <a class="reference internal" href="../serialization/print.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.print</span></code></span></a>, <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="screen_layout.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.screen_layout</span></code></span></a>.</p>
+<p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/ui/screen.rl">Source</a></p>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">const</span> <span class="n">MAX_NUMBERS</span> <span class="o">=</span> <span class="mi">16</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section class="rl-type rl-cls" id="clicktarget">
+<h2>ClickTarget<a class="headerlink" href="#clicktarget" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="nc">ClickTarget</span><span class="p">:</span>
+    <span class="c1"># the widget, by its position in the `boxes` of the screen</span>
+    <span class="nc">Int</span> <span class="n">box</span>
+    <span class="c1"># 1 for the left button, 3 for the right one, and 0 for the mouse over it</span>
+    <span class="nc">Int</span> <span class="n">button</span>
+    <span class="nc">Bool</span> <span class="n">legal</span>
+    <span class="c1"># the name of the type of the action, or `Select&lt;"unit"&gt;`</span>
+    <span class="nc">StringLiteral</span> <span class="n">makes</span>
+    <span class="nc">A</span> <span class="n">action</span>
+    <span class="c1"># Whether it is a `Select`, with its name and the value that it selects. Such a</span>
+    <span class="c1"># click has no action.</span>
+    <span class="nc">Bool</span> <span class="n">is_select</span>
+    <span class="nc">StringLiteral</span> <span class="n">selects</span>
+    <span class="nc">Int</span> <span class="n">value</span>
+</pre></div>
+</div>
+<p>One thing on the screen that can be clicked. A widget that takes both buttons
+of the mouse has two. <code class="docutils literal notranslate"><span class="pre">A</span></code> is a type that holds any action of the game, as
+<code class="docutils literal notranslate"><span class="pre">AnyGameAction</span></code>.</p>
+<p>In tic-tac-toe, the second square of the board has the <code class="docutils literal notranslate"><span class="pre">action</span></code> <code class="docutils literal notranslate"><span class="pre">GameMark</span> <span class="pre">{x:</span> <span class="pre">1,</span> <span class="pre">y:</span> <span class="pre">0}</span></code>. When it has a mark already, <code class="docutils literal notranslate"><span class="pre">legal</span></code> is false.</p>
+<section id="methods-of-clicktarget">
+<h3>Methods of ClickTarget<a class="headerlink" href="#methods-of-clicktarget" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">plays</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether a click plays an action, and does not only select.</p>
+</div>
+</section>
+</section>
+<section class="rl-type rl-cls" id="selection">
+<h2>Selection<a class="headerlink" href="#selection" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Selection</span><span class="p">:</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">name</span>
+    <span class="nc">Int</span> <span class="n">value</span>
+</pre></div>
+</div>
+<p>What is selected under a name, with a <code class="docutils literal notranslate"><span class="pre">Select</span></code>.</p>
+</section>
+<section class="rl-type rl-cls" id="elementnumber">
+<h2>ElementNumber<a class="headerlink" href="#elementnumber" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ElementNumber</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">depth</span>
+    <span class="nc">StringLiteral</span> <span class="n">field</span>
+    <span class="nc">Int</span> <span class="n">number</span>
+</pre></div>
+</div>
+<p>A field of an element of a list, for <code class="docutils literal notranslate"><span class="pre">Get</span></code>. <code class="docutils literal notranslate"><span class="pre">depth</span></code> says which of the lists around
+the widget has the element, from the outermost.</p>
+</section>
+<section class="rl-type rl-cls" id="givennumber">
+<h2>GivenNumber<a class="headerlink" href="#givennumber" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">GivenNumber</span><span class="p">:</span>
+    <span class="nc">Bool</span> <span class="n">known</span>
+    <span class="nc">Bool</span> <span class="n">own</span>
+    <span class="nc">Int</span> <span class="n">number</span>
+</pre></div>
+</div>
+<p>A number that a rule gives now. It is not <code class="docutils literal notranslate"><span class="pre">known</span></code> when nothing is selected, for
+example. It is <code class="docutils literal notranslate"><span class="pre">own</span></code> for <code class="docutils literal notranslate"><span class="pre">OwnValue</span></code>, which stands for each value of an argument.</p>
+</section>
+<section class="rl-type rl-cls" id="actionnumbers">
+<h2>ActionNumbers<a class="headerlink" href="#actionnumbers" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ActionNumbers</span><span class="p">:</span>
+    <span class="nc">Int</span><span class="p">[</span><span class="n">MAX_NUMBERS</span><span class="p">]</span> <span class="n">values</span>
+    <span class="nc">Int</span> <span class="n">count</span>
+</pre></div>
+</div>
+<p>The numbers in an action, or those given to a function. They are at most
+<code class="docutils literal notranslate"><span class="pre">MAX_NUMBERS</span></code>.</p>
+<section id="methods-of-actionnumbers">
+<h3>Methods of ActionNumbers<a class="headerlink" href="#methods-of-actionnumbers" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">append</span><span class="p">(</span><span class="nc">Int</span> <span class="n">number</span><span class="p">)</span>
+<span class="kn">fun</span> <span class="n">size</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+<span class="kn">fun</span> <span class="n">get</span><span class="p">(</span><span class="nc">Int</span> <span class="n">position</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section class="rl-type rl-cls" id="clickafterselecting">
+<h2>ClickAfterSelecting<a class="headerlink" href="#clickafterselecting" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ClickAfterSelecting</span><span class="p">:</span>
+    <span class="c1"># the widget, or -1 for those that are there only when it is legal</span>
+    <span class="nc">Int</span> <span class="n">box</span>
+    <span class="nc">Int</span> <span class="n">button</span>
+    <span class="nc">StringLiteral</span> <span class="n">makes</span>
+    <a href="#actionnumbers"><span class="nc">ActionNumbers</span></a> <span class="n">numbers</span>
+    <span class="c1"># the numbers that are what is selected under `selection`, and those that can be any</span>
+    <span class="nc">Bool</span><span class="p">[</span><span class="n">MAX_NUMBERS</span><span class="p">]</span> <span class="n">are_selected</span>
+    <span class="nc">Bool</span><span class="p">[</span><span class="n">MAX_NUMBERS</span><span class="p">]</span> <span class="n">can_be_any</span>
+    <span class="nc">StringLiteral</span> <span class="n">selection</span>
+</pre></div>
+</div>
+<p>A click that plays an action with what is selected. With a unit selected it plays one
+action, and with another unit another. It is kept so that nothing has to be selected
+to know them.</p>
+</section>
+<section class="rl-type rl-cls" id="screenmark">
+<h2>ScreenMark<a class="headerlink" href="#screenmark" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ScreenMark</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">targets</span>
+    <span class="nc">Int</span> <span class="n">after_selecting</span>
+</pre></div>
+</div>
+<p>Where the lists of a <code class="docutils literal notranslate"><span class="pre">Screen</span></code> ended, to forget what comes after.</p>
+</section>
+<section class="rl-type rl-cls" id="boxtext">
+<h2>BoxText<a class="headerlink" href="#boxtext" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">BoxText</span><span class="p">:</span>
+    <span class="c1"># the widget, or nothing for one that has no line of its own</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">title</span>
+    <span class="c1"># the part of the game that it shows, after the one around it</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">label</span>
+    <span class="c1"># the file, line and column of the rule that says how, if this is its first box</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">rule</span>
+    <span class="c1"># whether those inside have lines of their own, even when there is only one</span>
+    <span class="nc">Bool</span> <span class="n">lists</span>
+</pre></div>
+</div>
+<p>A line of the text of the screen, which belongs to the box at the same position.</p>
+</section>
+<section class="rl-type rl-cls" id="shortname">
+<h2>ShortName<a class="headerlink" href="#shortname" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ShortName</span><span class="p">:</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">full</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">short</span>
+</pre></div>
+</div>
+<p>A text that takes long to write, kept by the name that it was written from.</p>
+</section>
+<section class="rl-type rl-cls" id="screen">
+<h2>Screen<a class="headerlink" href="#screen" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="nc">Screen</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">viewer</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Selection</span><span class="o">&gt;</span> <span class="n">selections</span>
+    <span class="c1"># the widgets, and what can be clicked</span>
+    <a href="screen_layout.html#screenlayout"><span class="nc">ScreenLayout</span></a> <span class="n">boxes</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="#clicktarget"><span class="nc">ClickTarget</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;&gt;</span> <span class="n">targets</span>
+    <span class="c1"># What to find. Whoever only plays the game needs neither the texts nor what is</span>
+    <span class="c1"># not legal, and it is much faster without them.</span>
+    <span class="nc">Bool</span> <span class="n">described</span>
+    <span class="nc">Bool</span> <span class="n">only_legal</span>
+    <span class="c1"># Which types of action the game waits for, by their positions in `A`, or nothing when</span>
+    <span class="c1"># that is not known. With `only_legal`, the clicks for the others are not looked at.</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Bool</span><span class="o">&gt;</span> <span class="n">waited</span>
+    <span class="c1"># whether to keep what could be played after selecting something else</span>
+    <span class="nc">Bool</span> <span class="n">finds_after_selecting</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ClickAfterSelecting</span><span class="o">&gt;</span> <span class="n">after_selecting</span>
+    <span class="c1"># Whether something else changes with the selection, so that only showing the game</span>
+    <span class="c1"># again tells what.</span>
+    <span class="nc">Bool</span> <span class="n">depends_on_selection</span>
+    <span class="c1"># whether a value asked what is selected</span>
+    <span class="nc">Bool</span> <span class="n">reads_selection</span>
+    <span class="c1"># the texts, when `described`</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">BoxText</span><span class="o">&gt;</span> <span class="n">words</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">effects</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">target_rules</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ShortName</span><span class="o">&gt;</span> <span class="n">names</span>
+    <span class="c1"># The rest is where `show` is now: the elements around the widget, with</span>
+    <span class="c1"># their positions and their fields, the outermost first.</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Int</span><span class="o">&gt;</span> <span class="n">indices</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ElementNumber</span><span class="o">&gt;</span> <span class="n">elements</span>
+    <span class="c1"># what the next box starts with</span>
+    <span class="nc">BoxText</span> <span class="n">next</span>
+    <span class="c1"># the rule for the part of the game that is being shown</span>
+    <span class="nc">String</span> <span class="n">rule</span>
+    <span class="c1"># the rules of simulation_events that wait for a widget</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">event_rules</span>
+    <span class="c1"># whether it is beside the mouse, where nothing can be clicked</span>
+    <span class="nc">Bool</span> <span class="n">beside</span>
+    <span class="c1"># what an `EveryIndex` and a `Stacked` tell to the widget inside</span>
+    <span class="nc">Bool</span> <span class="n">every_index</span>
+    <span class="nc">Bool</span> <span class="n">stacked</span>
+    <span class="nc">Bool</span> <span class="n">is_over</span>
+</pre></div>
+</div>
+<p>The interface as the player <code class="docutils literal notranslate"><span class="pre">viewer</span></code> sees it. -1 is somebody who only sees what
+everyone knows, and -2 sees everything.</p>
+<section id="methods-of-screen">
+<h3>Methods of Screen<a class="headerlink" href="#methods-of-screen" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">init</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">wait_for</span><span class="p">(</span><a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">moves</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Says that the game waits for the types of some actions, and for no other.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">M</span><span class="o">&gt;</span> <span class="n">can_skip</span><span class="p">(</span><span class="nc">M</span> <span class="n">action</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether a click that plays an action can be skipped, since the game waits for others.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">clear</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Forgets what is shown, and keeps the viewer and what is selected.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">start_words</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">open_box</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>Opens the box of a widget, and returns its position. <code class="docutils literal notranslate"><span class="pre">next</span></code> says which part of the
+game it is about.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">close_box</span><span class="p">(</span><span class="nc">Int</span> <span class="n">position</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">around</span><span class="p">,</span> <span class="nc">Bool</span> <span class="n">shown</span><span class="p">,</span> <a href="#screenmark"><span class="nc">ScreenMark</span></a> <span class="n">before</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Closes a box, or forgets it with all that is inside of it when it is not shown.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">forget_targets</span><span class="p">(</span><span class="nc">Int</span> <span class="n">count</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Keeps only the first targets.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">mark</span><span class="p">()</span> <span class="o">-&gt;</span> <a href="#screenmark"><span class="nc">ScreenMark</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">describe</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">title</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Says what the current widget is, in the text of the screen.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">list_children</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Gives the current widget lines below it, one for each of those inside of it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">size</span><span class="p">(</span><span class="nc">Int</span> <span class="n">width</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">height</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Gives a size to the current widget, in pixels.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">find_name</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">full</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The position in <code class="docutils literal notranslate"><span class="pre">names</span></code> of a text, or -1.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">keep_name</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">full</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">short</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Keeps a short text for a long one.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">find_selection</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The position in <code class="docutils literal notranslate"><span class="pre">selections</span></code> of a name, or -1.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">selected</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#givennumber"><span class="nc">GivenNumber</span></a>
+</pre></div>
+</div>
+<p>What is selected under a name. It is not known when nothing is.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">select</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">value</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Selects a value.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">click_selection</span><span class="p">(</span><a href="#clicktarget"><span class="nc">ClickTarget</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">target</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Does what a target that selects does. A click on what is selected already
+forgets it. The mouse over a widget does not.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">can_be_clicked</span><span class="p">(</span><span class="nc">Int</span> <span class="n">position</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether a player can click a target: it is legal, some of it is in the window, and
+nothing takes its clicks. The topmost legal target under the mouse takes the
+click, so that a unit does not hide its square.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">is_reachable</span><span class="p">(</span><span class="nc">Int</span> <span class="n">box</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">button</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">next</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>As above, for a click with a button on some box. <code class="docutils literal notranslate"><span class="pre">next</span></code> is the first target that
+is over it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">text</span><span class="p">()</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The whole screen as text. It is empty unless the screen is <code class="docutils literal notranslate"><span class="pre">described</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">write_boxes</span><span class="p">(</span><a href="#screenwriter"><span class="nc">ScreenWriter</span></a> <span class="n">writer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">depth</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes a box, and those inside of it below. A box with a single one inside has it
+on the same line.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">write_inside</span><span class="p">(</span><a href="#screenwriter"><span class="nc">ScreenWriter</span></a> <span class="n">writer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">position</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">depth</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">is_silent</span><span class="p">(</span><span class="nc">Int</span> <span class="n">position</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether a box has nothing to say, as the text before a <code class="docutils literal notranslate"><span class="pre">Titled</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">has_lines</span><span class="p">(</span><span class="nc">Int</span> <span class="n">position</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">only_child</span><span class="p">(</span><span class="nc">Int</span> <span class="n">position</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>Returns the only box inside of one, or -1 when they are more or have their own lines.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">first_target_of</span><span class="p">(</span><span class="nc">Int</span> <span class="n">box</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The position of the first target of a box, or of those after it. The targets are
+in the order of their boxes.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">fill_line</span><span class="p">(</span><a href="#screenwriter"><span class="nc">ScreenWriter</span></a> <span class="n">writer</span><span class="p">,</span> <a href="#screenline"><span class="nc">ScreenLine</span></a> <span class="n">line</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">position</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>Fills the line that starts with a box, and returns the last box in it.</p>
+</div>
+</section>
+</section>
+<section class="rl-type rl-cls" id="screenline">
+<h2>ScreenLine<a class="headerlink" href="#screenline" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ScreenLine</span><span class="p">:</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">label</span>
+    <span class="c1"># the widgets, also with where their boxes are</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">widgets</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">content</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">targets</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">rule</span>
+    <span class="c1"># the first and the last target</span>
+    <span class="nc">Int</span> <span class="n">first_target</span>
+    <span class="nc">Int</span> <span class="n">last_target</span>
+    <span class="nc">Bool</span> <span class="n">has_legal</span>
+    <span class="nc">Int</span> <span class="n">number</span>
+    <span class="c1"># the box that is not written yet</span>
+    <span class="nc">Int</span> <span class="n">x</span>
+    <span class="nc">Int</span> <span class="n">y</span>
+    <span class="nc">Int</span> <span class="n">width</span>
+    <span class="nc">Int</span> <span class="n">height</span>
+    <span class="c1"># where the box of the whole line is</span>
+    <a href="screen_layout.html#screenbox"><span class="nc">ScreenBox</span></a> <span class="n">box</span>
+</pre></div>
+</div>
+<p>A line of the text of a screen, which can be about several boxes.</p>
+<section id="methods-of-screenline">
+<h3>Methods of ScreenLine<a class="headerlink" href="#methods-of-screenline" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">start</span><span class="p">(</span><a href="screen_layout.html#screenbox"><span class="nc">ScreenBox</span></a> <span class="n">box</span><span class="p">)</span>
+<span class="kn">fun</span> <span class="n">add</span><span class="p">(</span><a href="#boxtext"><span class="nc">BoxText</span></a> <span class="n">words</span><span class="p">,</span> <a href="screen_layout.html#screenbox"><span class="nc">ScreenBox</span></a> <span class="n">box</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">place</span><span class="p">()</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>8,40.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">box_size</span><span class="p">()</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>64x64.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">add_target</span><span class="p">(</span><span class="nc">Int</span> <span class="n">number</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">button</span><span class="p">,</span> <span class="nc">Bool</span> <span class="n">legal</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">effect</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">rule</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section class="rl-type rl-cls" id="screenwriter">
+<h2>ScreenWriter<a class="headerlink" href="#screenwriter" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ScreenWriter</span><span class="p">:</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">last_rule</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">last_target_rule</span>
+</pre></div>
+</div>
+<p>Writes the lines of a screen. A rule is not written again when it is that of the line
+before.</p>
+<section id="methods-of-screenwriter">
+<h3>Methods of ScreenWriter<a class="headerlink" href="#methods-of-screenwriter" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">new_rule</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">rule</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Returns the rule of a click, or nothing when it is that of the click before.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">write</span><span class="p">(</span><a href="#screenline"><span class="nc">ScreenLine</span></a> <span class="n">line</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">depth</span><span class="p">)</span>
+<span class="kn">fun</span> <span class="n">write_line</span><span class="p">(</span>
+    <span class="nc">Int</span> <span class="n">depth</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">label</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">content</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">place</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">targets</span><span class="p">,</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">rule</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section class="rl-type rl-cls" id="equallines">
+<h2>EqualLines<a class="headerlink" href="#equallines" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">EqualLines</span><span class="p">:</span>
+    <a href="#screenline"><span class="nc">ScreenLine</span></a> <span class="n">first</span>
+    <a href="#screenline"><span class="nc">ScreenLine</span></a> <span class="n">last</span>
+    <span class="nc">Int</span> <span class="n">count</span>
+</pre></div>
+</div>
+<p>Elements of a list that are one after the other and look the same, where nothing
+is legal. They take a single line:</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">0</span><span class="p">..</span><span class="mi">12</span><span class="p">]:</span> <a href="drawable.html#switch"><span class="nc">Switch</span></a> <span class="o">&gt;</span> <a href="drawable.html#square"><span class="nc">Square</span></a> <span class="n">gray</span>  <span class="mi">8</span><span class="p">,</span><span class="mi">8</span> <span class="n">to</span> <span class="mi">844</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span> <span class="n">each</span> <span class="n">64x64</span>    <span class="n">targets</span> <span class="mi">0</span><span class="p">..</span><span class="mi">12</span> <span class="p">(</span><span class="n">not</span> <span class="n">legal</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="methods-of-equallines">
+<h3>Methods of EqualLines<a class="headerlink" href="#methods-of-equallines" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">can_add</span><span class="p">(</span><a href="#screenline"><span class="nc">ScreenLine</span></a> <span class="n">line</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether a line comes after the others and says the same.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">add</span><span class="p">(</span><a href="#screenline"><span class="nc">ScreenLine</span></a> <span class="n">line</span><span class="p">)</span>
+<span class="kn">fun</span> <span class="n">write</span><span class="p">(</span><a href="#screenwriter"><span class="nc">ScreenWriter</span></a> <span class="n">writer</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">depth</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">known_number</span><span class="p">(</span><span class="nc">Int</span> <span class="n">number</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#givennumber"><span class="nc">GivenNumber</span></a>
+</pre></div>
+</div>
+<p>Returns a number that is known.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">same_text</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">a</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">b</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether two texts are the same.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">count_types</span><span class="p">(</span><span class="nc">A</span> <span class="n">any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>How many types a value can hold, as <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">|</span> <span class="pre">B</span></code> holds two.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">M</span><span class="o">&gt;</span> <span class="n">position_in</span><span class="p">(</span><span class="nc">A</span> <span class="n">any</span><span class="p">,</span> <span class="nc">M</span> <span class="n">action</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The position of the type of <code class="docutils literal notranslate"><span class="pre">action</span></code> among those that <code class="docutils literal notranslate"><span class="pre">any</span></code> can hold, or -1.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">held_position</span><span class="p">(</span><span class="nc">A</span> <span class="n">any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The position of the type that a value holds now.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="play.html" class="btn btn-neutral float-left" title="ui.play" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="show.html" class="btn btn-neutral float-right" title="ui.show" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

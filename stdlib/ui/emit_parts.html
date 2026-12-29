@@ -76,6 +76,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../entry/index.html">What starts a game</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">serialization</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">User interfaces</a><ul class="current">
@@ -101,9 +102,12 @@
 <li class="toctree-l3"><a class="reference internal" href="clicks.html">ui.clicks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="signatures.html">ui.signatures</a></li>
 <li class="toctree-l3"><a class="reference internal" href="values.html">ui.values</a></li>
-<li class="toctree-l3"><a class="reference internal" href="inspect.html">ui.inspect</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pygame_entry.html">ui.pygame_entry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="canvas_entry.html">ui.canvas_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="call_now.html">ui.call_now</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="play.html">ui.play</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen.html">ui.screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="show.html">ui.show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../action.html">action</a></li>
@@ -111,8 +115,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export.html">export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../learn.html">learn</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
@@ -331,6 +335,27 @@ collections, and those that show something part of the time.</p>
     <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
     <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#currentvalue"><span class="nc">CurrentValue</span></a> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+<p>One widget for each type, in order. Each gets the value that is held, and is
+found by its type, since the place is that of the whole variable.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">T</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">emit_held</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <span class="nc">T</span> <span class="n">option</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
 <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">K</span><span class="p">,</span> <span class="nc">Otherwise</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
     <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
     <a href="drawable.html#owneronly"><span class="nc">OwnerOnly</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">Otherwise</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
@@ -390,9 +415,9 @@ collections, and those that show something part of the time.</p>
 <section id="fields">
 <h2>Fields<a class="headerlink" href="#fields" title="Link to this heading"></a></h2>
 <div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Name</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Q</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
     <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
-    <a href="drawable.html#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="nc">Name</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <a href="drawable.html#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="nc">Q</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
     <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
     <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
@@ -413,15 +438,32 @@ the field.</p>
 <p>Each field but the frame’s resume index after its name, in a column.</p>
 </div>
 <div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">Count</span><span class="p">,</span> <span class="nc">StringLiteral</span><span class="p">[</span><span class="nc">Count</span><span class="p">]</span> <span class="nc">Names</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
     <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
-    <a href="drawable.html#namedfields"><span class="nc">NamedFields</span></a><span class="o">&lt;</span><span class="nc">Count</span><span class="p">,</span> <span class="nc">Names</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <a href="drawable.html#unnamed"><span class="nc">Unnamed</span></a> <span class="n">widget</span><span class="p">,</span>
     <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
     <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
 </pre></div>
 </div>
-<p>The fields Names, as Fields shows them.</p>
+<p>Each field in a column. A field that is alone needs no column: its parent
+passes the field to its widget, as for <code class="docutils literal notranslate"><span class="pre">Field</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">B</span><span class="o">&gt;</span> <span class="n">same_field</span><span class="p">(</span><span class="nc">A</span> <span class="n">relative</span><span class="p">,</span> <span class="nc">B</span> <span class="n">selector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">Paths</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+    <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
+    <a href="drawable.html#namedfields"><span class="nc">NamedFields</span></a><span class="o">&lt;</span><span class="nc">Paths</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
+    <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
+    <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
+</pre></div>
+</div>
+<p>The selected fields, in the order of the paths.</p>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">F</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">titled_field</span><span class="p">(</span>
@@ -491,7 +533,7 @@ with <code class="docutils literal notranslate"><span class="pre">code</span></c
     <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>
     <a href="emittable.html#cursor"><span class="nc">Cursor</span></a><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">cursor</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <a href="emitter.html#emitted"><span class="nc">Emitted</span></a>
-<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="p">,</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">emit</span><span class="p">(</span>
     <a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span>
     <a href="drawable.html#scatter"><span class="nc">Scatter</span></a><span class="o">&lt;</span><span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="p">,</span> <span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
     <span class="nc">V</span> <span class="n">value</span><span class="p">,</span>

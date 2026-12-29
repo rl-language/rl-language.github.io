@@ -76,6 +76,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../entry/index.html">What starts a game</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">serialization</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">User interfaces</a><ul class="current">
@@ -104,9 +105,12 @@
 <li class="toctree-l3"><a class="reference internal" href="clicks.html">ui.clicks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="signatures.html">ui.signatures</a></li>
 <li class="toctree-l3"><a class="reference internal" href="values.html">ui.values</a></li>
-<li class="toctree-l3"><a class="reference internal" href="inspect.html">ui.inspect</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pygame_entry.html">ui.pygame_entry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="canvas_entry.html">ui.canvas_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="call_now.html">ui.call_now</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="play.html">ui.play</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen.html">ui.screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="show.html">ui.show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../action.html">action</a></li>
@@ -114,8 +118,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export.html">export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../learn.html">learn</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
@@ -169,7 +173,7 @@ simulation_events rule captures is the index N.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">emittable</span>
 </pre></div>
 </div>
-<p>It also imports <a class="reference internal" href="../string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>, <a class="reference internal" href="../diagnostics.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">diagnostics</span></code></span></a>, <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="scene.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.scene</span></code></span></a>, <a class="reference internal" href="emitter.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emitter</span></code></span></a>, <a class="reference internal" href="clicks.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.clicks</span></code></span></a>.</p>
+<p>It also imports <a class="reference internal" href="../string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>, <a class="reference internal" href="../diagnostics.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">diagnostics</span></code></span></a>, <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="scene.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.scene</span></code></span></a>, <a class="reference internal" href="emitter.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emitter</span></code></span></a>, <a class="reference internal" href="clicks.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.clicks</span></code></span></a>, <a class="reference internal" href="pending_events.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.pending_events</span></code></span></a>.</p>
 <p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/ui/emittable.rl">Source</a></p>
 <section class="rl-type rl-trait" id="emittable">
 <h2>Emittable<a class="headerlink" href="#emittable" title="Link to this heading"></a></h2>
@@ -220,53 +224,6 @@ widgets pass it on unchanged.</p>
 </section>
 <section id="the-path-of-a-value">
 <h2>The path of a value<a class="headerlink" href="#the-path-of-a-value" title="Link to this heading"></a></h2>
-<section class="rl-type rl-cls" id="pathsteps">
-<h3>PathSteps<a class="headerlink" href="#pathsteps" title="Link to this heading"></a></h3>
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Steps</span><span class="p">...</span><span class="o">&gt;</span> <span class="nc">PathSteps</span><span class="p">:</span>
-    <span class="nc">Steps</span> <span class="n">steps</span><span class="p">...</span>
-</pre></div>
-</div>
-</section>
-<section class="rl-type rl-cls" id="fieldpaths">
-<h3>FieldPaths<a class="headerlink" href="#fieldpaths" title="Link to this heading"></a></h3>
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Paths</span><span class="p">...</span><span class="o">&gt;</span> <span class="nc">FieldPaths</span><span class="p">:</span>
-    <span class="nc">Paths</span> <span class="n">paths</span><span class="p">...</span>
-</pre></div>
-</div>
-</section>
-<section class="rl-type rl-cls" id="pathfield">
-<h3>PathField<a class="headerlink" href="#pathfield" title="Link to this heading"></a></h3>
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">Name</span><span class="o">&gt;</span> <span class="nc">PathField</span>
-</pre></div>
-</div>
-<p>A field step of a path, as path_steps gives it.</p>
-<p><strong>Satisfies:</strong> <a class="reference internal" href="#fieldstep"><code class="docutils literal notranslate"><span class="pre">FieldStep</span></code></a>.</p>
-<section id="functions-on-pathfield">
-<h4>Functions on PathField<a class="headerlink" href="#functions-on-pathfield" title="Link to this heading"></a></h4>
-<div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">Name</span><span class="o">&gt;</span> <span class="n">step_name</span><span class="p">(</span><a href="#pathfield"><span class="nc">PathField</span></a><span class="o">&lt;</span><span class="nc">Name</span><span class="o">&gt;</span> <span class="n">step</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">StringLiteral</span>
-</pre></div>
-</div>
-</div>
-</section>
-</section>
-<section class="rl-type rl-trait" id="fieldstep">
-<h3>FieldStep<a class="headerlink" href="#fieldstep" title="Link to this heading"></a></h3>
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">FieldStep</span><span class="p">:</span>
-    <span class="kn">fun</span> <span class="n">step_name</span><span class="p">(</span><span class="nc">T</span> <span class="n">step</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">StringLiteral</span>
-</pre></div>
-</div>
-<p>A step of a path that is a field.</p>
-<p><strong>Satisfied by:</strong> <a class="reference internal" href="#pathfield"><code class="docutils literal notranslate"><span class="pre">PathField</span></code></a>.</p>
-</section>
-<section id="id1">
-<h3>Functions<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
-<div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">steps_type</span><span class="p">(</span><span class="n">type</span> <span class="nc">P</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">type</span>
-<span class="kn">fun</span> <span class="n">paths_type</span><span class="p">(</span><span class="n">type</span> <span class="nc">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">type</span>
-</pre></div>
-</div>
-</div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">path_name</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">P</span> <span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
 </pre></div>
@@ -290,25 +247,10 @@ widgets pass it on unchanged.</p>
 </div>
 </div>
 </section>
-</section>
 <section id="the-events-of-the-values">
 <h2>The events of the values<a class="headerlink" href="#the-events-of-the-values" title="Link to this heading"></a></h2>
-<section class="rl-type rl-cls" id="pendingevents">
-<h3>PendingEvents<a class="headerlink" href="#pendingevents" title="Link to this heading"></a></h3>
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">E</span><span class="p">,</span> <span class="nc">Older</span><span class="p">...</span><span class="o">&gt;</span> <span class="nc">PendingEvents</span><span class="p">:</span>
-    <span class="nc">E</span> <span class="n">newest</span>
-    <span class="nc">Older</span> <span class="n">previous</span><span class="p">...</span>
-</pre></div>
-</div>
-<p>The first field is the newest rule of simulation_events. Older rules follow
-it in reverse order.</p>
-</section>
-<section id="id2">
-<h3>Functions<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">pending_events</span><span class="p">(</span><span class="n">type</span> <span class="nc">V</span><span class="p">,</span> <span class="n">type</span> <span class="nc">P</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">type</span>
-<span class="kn">fun</span> <span class="n">child_events</span><span class="p">(</span><span class="n">type</span> <span class="nc">K</span><span class="p">,</span> <span class="n">type</span> <span class="nc">P</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">type</span>
-<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="n">enter_simulation</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">V</span> <span class="n">path</span><span class="p">,</span> <span class="nc">T</span> <span class="n">value</span><span class="p">)</span>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="n">enter_simulation</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">V</span> <span class="n">path</span><span class="p">,</span> <span class="nc">T</span> <span class="n">value</span><span class="p">)</span>
 <span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <a href="emitter.html#language"><span class="nc">Language</span></a> <span class="nc">L</span><span class="p">,</span> <span class="nc">V</span><span class="o">&gt;</span> <span class="n">leave_simulation</span><span class="p">(</span><a href="emitter.html#emitter"><span class="nc">Emitter</span></a><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">L</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">,</span> <span class="nc">V</span> <span class="n">path</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -334,7 +276,6 @@ it in reverse order.</p>
 <p>Returns the clicks on a widget: those of its rules, its own, and those of the
 values that wait for a widget that is <code class="docutils literal notranslate"><span class="pre">Clickable</span></code>.</p>
 </div>
-</section>
 </section>
 <section id="traversal">
 <h2>Traversal<a class="headerlink" href="#traversal" title="Link to this heading"></a></h2>

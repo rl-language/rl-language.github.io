@@ -21,7 +21,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="ui.inspect" href="inspect.html" />
+    <link rel="next" title="ui.call_now" href="call_now.html" />
     <link rel="prev" title="ui.signatures" href="signatures.html" /> 
 </head>
 
@@ -76,6 +76,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../entry/index.html">What starts a game</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">serialization</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">User interfaces</a><ul class="current">
@@ -94,13 +95,20 @@
 <li class="toctree-l3"><a class="reference internal" href="clicks.html">ui.clicks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="signatures.html">ui.signatures</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">ui.values</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#fieldpaths">FieldPaths</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#valuerange">ValueRange</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#valuebounds">ValueBounds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#knowsbounds">KnowsBounds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#heldtypes">HeldTypes</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="inspect.html">ui.inspect</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pygame_entry.html">ui.pygame_entry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="canvas_entry.html">ui.canvas_entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="call_now.html">ui.call_now</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="play.html">ui.play</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen.html">ui.screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="show.html">ui.show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../action.html">action</a></li>
@@ -108,8 +116,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export.html">export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../learn.html">learn</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
@@ -156,6 +164,13 @@ gives them to actions.</p>
 </div>
 <p>It also imports <a class="reference internal" href="../string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>, <a class="reference internal" href="../bounded_arg.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">bounded_arg</span></code></span></a>, <a class="reference internal" href="../enumeration.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enumeration</span></code></span></a>, <a class="reference internal" href="../enum_utils.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enum_utils</span></code></span></a>, <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>.</p>
 <p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/ui/values.rl">Source</a></p>
+<section class="rl-type rl-cls" id="fieldpaths">
+<h2>FieldPaths<a class="headerlink" href="#fieldpaths" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Paths</span><span class="p">...</span><span class="o">&gt;</span> <span class="nc">FieldPaths</span><span class="p">:</span>
+    <span class="nc">Paths</span> <span class="n">paths</span><span class="p">...</span>
+</pre></div>
+</div>
+</section>
 <section class="rl-type rl-cls" id="valuerange">
 <h2>ValueRange<a class="headerlink" href="#valuerange" title="Link to this heading"></a></h2>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ValueRange</span><span class="p">:</span>
@@ -170,8 +185,41 @@ positions of the members of an enum, 0 and 1 for a <code class="docutils literal
 <code class="docutils literal notranslate"><span class="pre">low</span></code> to <code class="docutils literal notranslate"><span class="pre">high</span></code> excluded, and <code class="docutils literal notranslate"><span class="pre">names</span></code> has the names of the values, in order.
 A type that is not <code class="docutils literal notranslate"><span class="pre">bounded</span></code> has too many values, and no names.</p>
 </section>
+<section class="rl-type rl-cls" id="valuebounds">
+<h2>ValueBounds<a class="headerlink" href="#valuebounds" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">ValueBounds</span><span class="p">:</span>
+    <span class="nc">Bool</span> <span class="n">bounded</span>
+    <span class="nc">Int</span> <span class="n">low</span>
+    <span class="nc">Int</span> <span class="n">high</span>
+</pre></div>
+</div>
+<p>The first number that a value can be, and the one after the last. It is not
+<code class="docutils literal notranslate"><span class="pre">bounded</span></code> when it can be any number.</p>
+</section>
+<section class="rl-type rl-trait" id="knowsbounds">
+<h2>KnowsBounds<a class="headerlink" href="#knowsbounds" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">KnowsBounds</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">known_bounds</span><span class="p">(</span><span class="nc">T</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#valuebounds"><span class="nc">ValueBounds</span></a>
+</pre></div>
+</div>
+<p>A number that knows its bounds, as <code class="docutils literal notranslate"><span class="pre">BInt</span></code>.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="../bounded_arg.html#bint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BInt</span></code></span></a>.</p>
+</section>
+<section class="rl-type rl-cls" id="heldtypes">
+<h2>HeldTypes<a class="headerlink" href="#heldtypes" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Types</span><span class="p">...</span><span class="o">&gt;</span> <span class="nc">HeldTypes</span><span class="p">:</span>
+    <span class="nc">Types</span> <span class="n">types</span><span class="p">...</span>
+</pre></div>
+</div>
+<p>One field for each type that a variable such as <code class="docutils literal notranslate"><span class="pre">Unit</span> <span class="pre">|</span> <span class="pre">Door</span></code> can hold.</p>
+</section>
 <section id="functions">
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">paths_type</span><span class="p">(</span><span class="n">type</span> <span class="nc">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">type</span>
+</pre></div>
+</div>
+</div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">V</span><span class="o">&gt;</span> <span class="n">enum_names</span><span class="p">(</span><span class="nc">V</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="../string.html#id1"><span class="nc">String</span></a><span class="o">&gt;</span>
 </pre></div>
@@ -187,10 +235,28 @@ types.</p>
 <code class="docutils literal notranslate"><span class="pre">Enumerable</span></code> class with a single field, <code class="docutils literal notranslate"><span class="pre">Int</span> <span class="pre">value</span></code>.</p>
 </div>
 <div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Paths</span><span class="o">&gt;</span> <span class="n">only_has_value</span><span class="p">(</span><span class="nc">T</span> <span class="n">value</span><span class="p">,</span> <span class="nc">Paths</span> <span class="n">paths</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether <code class="docutils literal notranslate"><span class="pre">Int</span> <span class="pre">value</span></code> is the only field of a class.</p>
+</div>
+<div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">number_in</span><span class="p">(</span><span class="nc">T</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
 </pre></div>
 </div>
 <p>Returns the number in a value of a type that <code class="docutils literal notranslate"><span class="pre">is_bounded_number</span></code> accepts.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">Low</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">High</span><span class="o">&gt;</span> <span class="n">known_bounds</span><span class="p">(</span><a href="../bounded_arg.html#bint"><span class="nc">BInt</span></a><span class="o">&lt;</span><span class="nc">Low</span><span class="p">,</span> <span class="nc">High</span><span class="o">&gt;</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#valuebounds"><span class="nc">ValueBounds</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">value_bounds</span><span class="p">(</span><span class="nc">T</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#valuebounds"><span class="nc">ValueBounds</span></a>
+</pre></div>
+</div>
+<p>Returns the numbers that a value can be, without their names as in <code class="docutils literal notranslate"><span class="pre">value_range</span></code>,
+which takes a lot longer.</p>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">value_range</span><span class="p">(</span><span class="nc">T</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#valuerange"><span class="nc">ValueRange</span></a>
@@ -200,11 +266,21 @@ types.</p>
 range.</p>
 </div>
 <div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">P</span><span class="o">&gt;</span> <span class="n">field_key</span><span class="p">(</span><span class="nc">P</span> <span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">number_fields</span><span class="p">(</span><span class="nc">T</span> <span class="n">element</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="../string.html#id1"><span class="nc">String</span></a><span class="o">&gt;</span>
 </pre></div>
 </div>
-<p>Returns the names of the fields of <code class="docutils literal notranslate"><span class="pre">element</span></code> that are numbers, as <code class="docutils literal notranslate"><span class="pre">Int</span></code> and
-<code class="docutils literal notranslate"><span class="pre">BInt</span></code>.</p>
+<p>Store the complete reflected path of each numeric field for Get. The
+collection stack may hold elements of different types at every depth.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">held_types</span><span class="p">(</span><span class="n">type</span> <span class="nc">T</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">type</span>
+</pre></div>
+</div>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">is_pixel</span><span class="p">(</span><span class="nc">T</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
@@ -213,17 +289,10 @@ range.</p>
 <p>Whether <code class="docutils literal notranslate"><span class="pre">value</span></code> has the fields <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>, which are numbers.</p>
 </div>
 <div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">R</span><span class="o">&gt;</span> <span class="n">has_field</span><span class="p">(</span><span class="nc">R</span> <span class="n">value</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">wanted</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">R</span><span class="p">,</span> <span class="nc">Q</span><span class="o">&gt;</span> <span class="n">has_field</span><span class="p">(</span><span class="nc">R</span> <span class="n">value</span><span class="p">,</span> <span class="nc">Q</span> <span class="n">selector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
 </pre></div>
 </div>
-<p>Whether a value has a field with a name.</p>
-</div>
-<div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">is_internal</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
-</pre></div>
-</div>
-<p>Whether a field is the one where the frame of an action keeps where it
-resumes, which is not shown.</p>
+<p>Whether a selector is one of the fields of the given value.</p>
 </div>
 </section>
 </section>
@@ -233,7 +302,7 @@ resumes, which is not shown.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="signatures.html" class="btn btn-neutral float-left" title="ui.signatures" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="inspect.html" class="btn btn-neutral float-right" title="ui.inspect" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="call_now.html" class="btn btn-neutral float-right" title="ui.call_now" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

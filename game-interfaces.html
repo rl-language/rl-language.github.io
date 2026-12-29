@@ -81,6 +81,11 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#play">Play</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#check-it-without-a-window">Check it without a window</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#play-it-from-the-keyboard">Play it from the keyboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#look-for-mistakes">Look for mistakes</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#if-something-goes-wrong">If something goes wrong</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#next">Next</a></li>
 </ul>
@@ -221,20 +226,22 @@ out the score:</p>
     <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"X"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">red</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span>
     <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"O"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">orange</span><span class="p">}</span><span class="o">&gt;</span>
 <span class="o">&gt;</span>
-<span class="kr">using</span> <span class="nc">Turn</span> <span class="o">=</span> <span class="nc">Label</span><span class="o">&lt;</span><span class="nc">Text</span><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"Player "</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="s2">"current_player"</span><span class="p">}</span><span class="o">&gt;</span>
+<span class="kr">using</span> <span class="nc">Turn</span> <span class="o">=</span> <span class="nc">Computed</span><span class="o">&lt;</span><span class="nc">Board</span><span class="p">::</span><span class="n">current_player</span><span class="p">,</span> <span class="nc">Label</span><span class="o">&lt;</span><span class="nc">Text</span><span class="p">{</span><span class="n">prefix</span><span class="p">:</span> <span class="s2">"Player "</span><span class="p">}</span><span class="o">&gt;&gt;</span>
 
 <span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
-    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span>
-    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span><span class="nc">Turn</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"slots"</span><span class="o">&gt;&gt;</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="o">&gt;</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span><span class="nc">Turn</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Board</span><span class="p">.</span><span class="n">slots</span><span class="o">&gt;&gt;</span>
     <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">.</span><span class="n">slots</span> <span class="o">-&gt;</span> <span class="nc">Grid2D</span>
     <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">.</span><span class="n">slots</span><span class="p">[</span><span class="nc">Int</span><span class="p">][</span><span class="nc">Int</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">Mark</span>
 </pre></div>
 </div>
 <p><img alt="Only the turn and the board are left" src="_images/tic_turn.png" /></p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;board&quot;&gt;</span></code> shows one field and nothing else.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Field&lt;Game.board&gt;</span></code> shows one field and nothing else. To show all of them without
+their names, write <code class="docutils literal notranslate"><span class="pre">Unnamed</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Column</span></code> puts widgets one under the other.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Label</span></code> shows a text. This one calls the method <code class="docutils literal notranslate"><span class="pre">current_player</span></code> of the board.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Field&lt;Board.slots&gt;</span></code> selects the field on this board and keeps the events attached to its squares.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Computed</span></code> calls <code class="docutils literal notranslate"><span class="pre">Board::current_player</span></code> on the board. <code class="docutils literal notranslate"><span class="pre">Label</span></code> displays the result.</p></li>
 </ul>
 </section>
 <section id="make-it-clickable">
@@ -258,7 +265,9 @@ clicks get a green border, and the others do nothing.</p>
 <h2>How rules are chosen<a class="headerlink" href="#how-rules-are-chosen" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>A part of the game without a rule gets a widget that fits its type. A number
-becomes a text, an array a grid, a class the list of its fields.</p></li>
+becomes a text, an array a grid, a class the list of its fields. A class with a
+single field shows just that field. A variable of several types, such as
+<code class="docutils literal notranslate"><span class="pre">Unit</span> <span class="pre">|</span> <span class="pre">Door</span></code>, shows what it holds now.</p></li>
 <li><p>The left side can be a <strong>place</strong>, as <code class="docutils literal notranslate"><span class="pre">Game.board.slots</span></code>, or a <strong>type</strong>, as
 <code class="docutils literal notranslate"><span class="pre">Board</span></code>. A rule for a type works wherever that type appears.</p></li>
 <li><p>If more than one rule fits, the most precise one wins. A place beats a type.</p></li>
@@ -315,13 +324,13 @@ soldiers are on top. <code class="docutils literal notranslate"><span class="pre
     <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">color</span><span class="p">:</span> <span class="nc">Rgb</span><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">130</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">180</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">220</span><span class="p">}}</span><span class="o">&gt;</span>
 <span class="o">&gt;</span>
 <span class="kr">using</span> <span class="nc">Piece</span> <span class="o">=</span> <span class="nc">Switch</span><span class="o">&lt;</span><span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"A"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">red</span><span class="p">}</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Square</span><span class="o">&lt;</span><span class="nc">Style</span><span class="p">{</span><span class="n">text</span><span class="p">:</span> <span class="s2">"B"</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">yellow</span><span class="p">}</span><span class="o">&gt;&gt;</span>
-<span class="kr">using</span> <span class="nc">Battlefield</span> <span class="o">=</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"map"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"soldiers"</span><span class="o">&gt;&gt;</span>
+<span class="kr">using</span> <span class="nc">Battlefield</span> <span class="o">=</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="kn">map</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">soldiers</span><span class="o">&gt;&gt;</span>
 
 <span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
     <span class="nc">Ground</span><span class="p">[</span><span class="mi">6</span><span class="p">][</span><span class="mi">4</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">Grid2D</span>
     <span class="nc">Ground</span> <span class="o">-&gt;</span> <span class="nc">Tile</span>
-    <span class="nc">Game</span><span class="p">.</span><span class="n">soldiers</span> <span class="o">-&gt;</span> <span class="nc">Scatter</span><span class="o">&lt;</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="o">&gt;</span>
-    <span class="nc">Soldier</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="p">,</span> <span class="nc">Piece</span><span class="o">&gt;</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">soldiers</span> <span class="o">-&gt;</span> <span class="nc">Scatter</span><span class="o">&lt;</span><span class="nc">Soldier</span><span class="p">.</span><span class="n">x</span><span class="p">,</span> <span class="nc">Soldier</span><span class="p">.</span><span class="n">y</span><span class="o">&gt;</span>
+    <span class="nc">Soldier</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Soldier</span><span class="p">.</span><span class="n">player</span><span class="p">,</span> <span class="nc">Piece</span><span class="o">&gt;</span>
 </pre></div>
 </div>
 <!-- draw battle_pieces with battle_board -->
@@ -330,7 +339,7 @@ soldiers are on top. <code class="docutils literal notranslate"><span class="pre
 </pre></div>
 </div>
 <p><img alt="Four soldiers on a map with some water" src="_images/battle_pieces.png" /></p>
-<p><code class="docutils literal notranslate"><span class="pre">Field&lt;&quot;player&quot;,</span> <span class="pre">Piece&gt;</span></code> shows the field <code class="docutils literal notranslate"><span class="pre">player</span></code> with the widget <code class="docutils literal notranslate"><span class="pre">Piece</span></code>. The
+<p><code class="docutils literal notranslate"><span class="pre">Field&lt;Soldier.player,</span> <span class="pre">Piece&gt;</span></code> shows the field <code class="docutils literal notranslate"><span class="pre">player</span></code> with the widget <code class="docutils literal notranslate"><span class="pre">Piece</span></code>. The
 recipes that follow use the same <code class="docutils literal notranslate"><span class="pre">Battlefield</span></code>.</p>
 </section>
 <section id="arrange-things">
@@ -342,8 +351,8 @@ text before something:</p>
     <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Row</span><span class="o">&lt;</span>
         <span class="nc">Battlefield</span><span class="p">,</span>
         <span class="nc">Column</span><span class="o">&lt;</span>
-            <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Round "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"round"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
-            <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Player "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="o">&gt;&gt;</span>
+            <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Round "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">round</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+            <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Player "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">player</span><span class="o">&gt;&gt;</span>
         <span class="o">&gt;</span>
     <span class="o">&gt;</span>
 </pre></div>
@@ -435,7 +444,7 @@ true, and the second for false. Without a second one it shows nothing:</p>
 <span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
     <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Battlefield</span>
     <span class="nc">Game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">[</span><span class="nc">Int</span><span class="p">]</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span>
-        <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="p">,</span> <span class="nc">Piece</span><span class="o">&gt;</span><span class="p">,</span>
+        <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Soldier</span><span class="p">.</span><span class="n">player</span><span class="p">,</span> <span class="nc">Piece</span><span class="o">&gt;</span><span class="p">,</span>
         <span class="nc">When</span><span class="o">&lt;</span><span class="n">is_hurt</span><span class="p">,</span> <span class="nc">Ring</span><span class="o">&lt;</span><span class="nc">Circle</span><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">black</span><span class="p">}</span><span class="o">&gt;&gt;</span>
     <span class="o">&gt;</span>
 </pre></div>
@@ -448,8 +457,8 @@ true, and the second for false. Without a second one it shows nothing:</p>
 rule. <code class="docutils literal notranslate"><span class="pre">OwnerOnly</span></code> also shows something to everyone else:</p>
 <!-- draw battle_secret -->
 <div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
-    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"secrets"</span><span class="p">,</span> <span class="nc">List</span><span class="o">&lt;</span>
-        <span class="nc">OwnerOnly</span><span class="o">&lt;</span><span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Your number is "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"value"</span><span class="o">&gt;&gt;</span><span class="p">,</span> <span class="nc">Caption</span><span class="o">&lt;</span><span class="s2">"This one is secret"</span><span class="o">&gt;&gt;</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">secrets</span><span class="p">,</span> <span class="nc">List</span><span class="o">&lt;</span>
+        <span class="nc">OwnerOnly</span><span class="o">&lt;</span><span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Your number is "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">HiddenInformation</span><span class="o">&lt;</span><span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="o">&gt;&gt;</span><span class="p">.</span><span class="n">value</span><span class="o">&gt;&gt;</span><span class="p">,</span> <span class="nc">Caption</span><span class="o">&lt;</span><span class="s2">"This one is secret"</span><span class="o">&gt;&gt;</span>
     <span class="o">&gt;&gt;</span>
 </pre></div>
 </div>
@@ -484,14 +493,14 @@ a function that says where each one goes:</p>
 
 <span class="kr">using</span> <span class="nc">Sea</span> <span class="o">=</span> <span class="nc">Layers</span><span class="o">&lt;</span>
     <span class="nc">Picture</span><span class="o">&lt;</span><span class="s2">"map.png"</span><span class="p">,</span> <span class="mi">520</span><span class="p">,</span> <span class="mi">320</span><span class="o">&gt;</span><span class="p">,</span>
-    <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"soldiers"</span><span class="p">,</span> <span class="nc">PlacedAt</span><span class="o">&lt;</span><span class="n">soldier_at</span><span class="o">&gt;&gt;</span>
+    <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">,</span> <span class="nc">PlacedAt</span><span class="o">&lt;</span><span class="n">soldier_at</span><span class="o">&gt;&gt;</span>
 <span class="o">&gt;</span>
 </pre></div>
 </div>
 <!-- draw battle_pictures with battle_sea -->
 <div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
     <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Sea</span>
-    <span class="nc">Soldier</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="p">,</span> <span class="nc">PictureOf</span><span class="o">&lt;</span><span class="s2">"ship_{}.png"</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="o">&gt;&gt;</span>
+    <span class="nc">Soldier</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Soldier</span><span class="p">.</span><span class="n">player</span><span class="p">,</span> <span class="nc">PictureOf</span><span class="o">&lt;</span><span class="s2">"ship_{}.png"</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="o">&gt;&gt;</span>
 </pre></div>
 </div>
 <p><img alt="Ships on a painted sea" src="_images/battle_pictures.png" /></p>
@@ -507,7 +516,7 @@ card with two fields:</p>
 <!-- draw battle_tooltip with battle_board -->
 <div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Card</span> <span class="o">=</span> <span class="nc">Boxed</span><span class="o">&lt;</span>
     <span class="nc">Area</span><span class="p">{</span><span class="n">padding</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">white</span><span class="p">,</span> <span class="n">border</span><span class="p">:</span> <span class="n">black</span><span class="p">},</span>
-    <span class="nc">NamedFields</span><span class="o">&lt;</span><span class="p">[</span><span class="s2">"player"</span><span class="p">,</span> <span class="s2">"health"</span><span class="p">]</span><span class="o">&gt;</span>
+    <span class="nc">NamedFields</span><span class="o">&lt;</span><span class="nc">Soldier</span><span class="p">.</span><span class="n">player</span><span class="p">,</span> <span class="nc">Soldier</span><span class="p">.</span><span class="n">health</span><span class="o">&gt;</span>
 <span class="o">&gt;</span>
 
 <span class="kn">fun</span> <span class="n">soldier_card</span><span class="p">(</span><span class="nc">Game</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">soldier</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Soldier</span><span class="p">:</span>
@@ -537,12 +546,12 @@ arguments, and show nothing to anyone else:</p>
 takes what to show, and what to show beside the mouse. Here that is the ship again, four
 times as large, and its health:</p>
 <!-- draw battle_beside with battle_sea -->
-<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Ship</span> <span class="o">=</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="p">,</span> <span class="nc">PictureOf</span><span class="o">&lt;</span><span class="s2">"ship_{}.png"</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="o">&gt;&gt;</span>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Ship</span> <span class="o">=</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Soldier</span><span class="p">.</span><span class="n">player</span><span class="p">,</span> <span class="nc">PictureOf</span><span class="o">&lt;</span><span class="s2">"ship_{}.png"</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="o">&gt;&gt;</span>
 
 <span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
     <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Sea</span>
     <span class="nc">Soldier</span> <span class="o">-&gt;</span> <span class="nc">WithTooltip</span><span class="o">&lt;</span><span class="nc">Ship</span><span class="p">,</span> <span class="nc">Boxed</span><span class="o">&lt;</span><span class="nc">Area</span><span class="p">{</span><span class="n">padding</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">white</span><span class="p">},</span>
-        <span class="nc">Column</span><span class="o">&lt;</span><span class="nc">Scaled</span><span class="o">&lt;</span><span class="mi">400</span><span class="p">,</span> <span class="nc">Ship</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Health "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"health"</span><span class="o">&gt;&gt;&gt;</span>
+        <span class="nc">Column</span><span class="o">&lt;</span><span class="nc">Scaled</span><span class="o">&lt;</span><span class="mi">400</span><span class="p">,</span> <span class="nc">Ship</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Health "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Soldier</span><span class="p">.</span><span class="n">health</span><span class="o">&gt;&gt;&gt;</span>
     <span class="o">&gt;&gt;</span>
 </pre></div>
 </div>
@@ -559,8 +568,8 @@ times as large, and its health:</p>
 The player zooms smoothly with the wheel of the mouse or two fingers, and drags to move around:</p>
 <!-- draw battle_viewport with battle_sea -->
 <div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
-    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Row</span><span class="o">&lt;</span><span class="nc">Viewport</span><span class="o">&lt;</span><span class="nc">View</span><span class="p">{</span><span class="n">width</span><span class="p">:</span> <span class="mi">520</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="mi">320</span><span class="p">,</span> <span class="n">max_zoom</span><span class="p">:</span> <span class="mi">500</span><span class="p">},</span> <span class="nc">Sea</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Round "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"round"</span><span class="o">&gt;&gt;&gt;</span>
-    <span class="nc">Soldier</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="p">,</span> <span class="nc">PictureOf</span><span class="o">&lt;</span><span class="s2">"ship_{}.png"</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="o">&gt;&gt;</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Row</span><span class="o">&lt;</span><span class="nc">Viewport</span><span class="o">&lt;</span><span class="nc">View</span><span class="p">{</span><span class="n">width</span><span class="p">:</span> <span class="mi">520</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="mi">320</span><span class="p">,</span> <span class="n">max_zoom</span><span class="p">:</span> <span class="mi">500</span><span class="p">},</span> <span class="nc">Sea</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Round "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">round</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="nc">Soldier</span> <span class="o">-&gt;</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Soldier</span><span class="p">.</span><span class="n">player</span><span class="p">,</span> <span class="nc">PictureOf</span><span class="o">&lt;</span><span class="s2">"ship_{}.png"</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="o">&gt;&gt;</span>
 </pre></div>
 </div>
 <p><img alt="A part of the map, two and a half times as large" src="_images/battle_viewport.png" /></p>
@@ -577,10 +586,10 @@ The player zooms smoothly with the wheel of the mouse or two fingers, and drags 
 <p>A click goes to the topmost widget with a legal action, even if something is drawn
 over it, so that a unit does not hide the square it stands on. Put a panel in an
 <code class="docutils literal notranslate"><span class="pre">InputBlocking</span></code> to keep the mouse from what is behind it:</p>
-<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Menu</span> <span class="o">=</span> <span class="nc">Boxed</span><span class="o">&lt;</span><span class="nc">Area</span><span class="p">{</span><span class="n">width</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">white</span><span class="p">},</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"offers"</span><span class="o">&gt;&gt;</span>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kr">using</span> <span class="nc">Menu</span> <span class="o">=</span> <span class="nc">Boxed</span><span class="o">&lt;</span><span class="nc">Area</span><span class="p">{</span><span class="n">width</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">white</span><span class="p">},</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">offers</span><span class="o">&gt;&gt;</span>
 
 <span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
-    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"board"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">When</span><span class="o">&lt;</span><span class="n">is_trading</span><span class="p">,</span> <span class="nc">InputBlocking</span><span class="o">&lt;</span><span class="nc">Menu</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">When</span><span class="o">&lt;</span><span class="n">is_trading</span><span class="p">,</span> <span class="nc">InputBlocking</span><span class="o">&lt;</span><span class="nc">Menu</span><span class="o">&gt;&gt;&gt;</span>
 </pre></div>
 </div>
 <ul class="simple">
@@ -604,7 +613,7 @@ one part:</p>
 <span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
     <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Column</span><span class="o">&lt;</span>
         <span class="nc">WithSizes</span><span class="o">&lt;</span><span class="nc">Sizes</span><span class="p">{</span><span class="n">square</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span> <span class="n">gap</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span> <span class="nc">Battlefield</span><span class="o">&gt;</span><span class="p">,</span>
-        <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Round "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"round"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+        <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Round "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">round</span><span class="o">&gt;&gt;</span><span class="p">,</span>
         <span class="nc">Button</span><span class="o">&lt;</span><span class="s2">"End turn"</span><span class="p">,</span> <span class="nc">OnClick</span><span class="o">&lt;</span><span class="nc">GameEndTurn</span><span class="o">&gt;&gt;</span>
     <span class="o">&gt;</span>
 </pre></div>
@@ -624,7 +633,7 @@ is in a row at the middle of its height:</p>
         <span class="n">fade</span><span class="p">:</span> <span class="nc">Rgb</span><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">36</span><span class="p">,</span> <span class="n">transparency</span><span class="p">:</span> <span class="mi">15</span><span class="p">}</span>
     <span class="p">},</span>
     <span class="nc">WithSizes</span><span class="o">&lt;</span><span class="nc">Sizes</span><span class="p">{</span><span class="n">color</span><span class="p">:</span> <span class="n">white</span><span class="p">},</span> <span class="nc">Centered</span><span class="o">&lt;</span><span class="nc">Row</span><span class="o">&lt;</span>
-        <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Round "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"round"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+        <span class="nc">Titled</span><span class="o">&lt;</span><span class="s2">"Round "</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">round</span><span class="o">&gt;&gt;</span><span class="p">,</span>
         <span class="nc">WithButtons</span><span class="o">&lt;</span>
             <span class="nc">Buttons</span><span class="p">{</span><span class="n">color</span><span class="p">:</span> <span class="nc">Rgb</span><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">224</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">150</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">50</span><span class="p">},</span> <span class="n">fade</span><span class="p">:</span> <span class="nc">Rgb</span><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">176</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">84</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">30</span><span class="p">},</span> <span class="n">radius</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="n">shadow</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="n">padding</span><span class="p">:</span> <span class="mi">12</span><span class="p">},</span>
             <span class="nc">Button</span><span class="o">&lt;</span><span class="s2">"End turn"</span><span class="p">,</span> <span class="nc">OnClick</span><span class="o">&lt;</span><span class="nc">GameEndTurn</span><span class="o">&gt;&gt;</span>
@@ -654,7 +663,7 @@ widgets inside have it where you write <code class="docutils literal notranslate
 <span class="o">&gt;&gt;</span>
 
 <span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
-    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"map"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"soldiers"</span><span class="p">,</span> <span class="nc">Scatter</span><span class="o">&lt;</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="nc">Token</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="kn">map</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">,</span> <span class="nc">Scatter</span><span class="o">&lt;</span><span class="nc">Soldier</span><span class="p">.</span><span class="n">x</span><span class="p">,</span> <span class="nc">Soldier</span><span class="p">.</span><span class="n">y</span><span class="p">,</span> <span class="nc">Token</span><span class="o">&gt;&gt;&gt;</span>
 </pre></div>
 </div>
 <p><img alt="Two blue and two red soldiers" src="_images/battle_tinted.png" /></p>
@@ -667,7 +676,7 @@ widgets inside have it where you write <code class="docutils literal notranslate
 there. This takes 300 milliseconds:</p>
 <!-- draw battle_glides with battle_board -->
 <div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
-    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"map"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"soldiers"</span><span class="p">,</span> <span class="nc">Glides</span><span class="o">&lt;</span><span class="mi">300</span><span class="p">,</span> <span class="nc">Scatter</span><span class="o">&lt;</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="s2">"player"</span><span class="p">,</span> <span class="nc">Piece</span><span class="o">&gt;&gt;&gt;&gt;&gt;</span>
+    <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="kn">map</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">soldiers</span><span class="p">,</span> <span class="nc">Glides</span><span class="o">&lt;</span><span class="mi">300</span><span class="p">,</span> <span class="nc">Scatter</span><span class="o">&lt;</span><span class="nc">Soldier</span><span class="p">.</span><span class="n">x</span><span class="p">,</span> <span class="nc">Soldier</span><span class="p">.</span><span class="n">y</span><span class="p">,</span> <span class="nc">Field</span><span class="o">&lt;</span><span class="nc">Soldier</span><span class="p">.</span><span class="n">player</span><span class="p">,</span> <span class="nc">Piece</span><span class="o">&gt;&gt;&gt;&gt;&gt;</span>
 </pre></div>
 </div>
 <p><img alt="A soldier between two squares" src="_images/battle_glides.png" /></p>
@@ -703,7 +712,7 @@ action, and returns what to show:</p>
 
 <span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
     <span class="nc">Game</span> <span class="o">-&gt;</span> <span class="nc">Layers</span><span class="o">&lt;</span><span class="nc">Battlefield</span><span class="p">,</span> <span class="nc">Animation</span><span class="o">&lt;</span><span class="nc">GameShoot</span><span class="p">,</span> <span class="n">shot</span><span class="o">&gt;&gt;</span>
-    <span class="nc">Shot</span> <span class="o">-&gt;</span> <span class="nc">Lasts</span><span class="o">&lt;</span><span class="mi">400</span><span class="p">,</span> <span class="nc">Travels</span><span class="o">&lt;</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="nc">Ring</span><span class="o">&lt;</span><span class="nc">Circle</span><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">black</span><span class="p">}</span><span class="o">&gt;&gt;&gt;</span>
+    <span class="nc">Shot</span> <span class="o">-&gt;</span> <span class="nc">Lasts</span><span class="o">&lt;</span><span class="mi">400</span><span class="p">,</span> <span class="nc">Travels</span><span class="o">&lt;</span><span class="nc">Shot</span><span class="p">.</span><span class="n">start</span><span class="p">,</span> <span class="nc">Shot</span><span class="p">.</span><span class="n">end</span><span class="p">,</span> <span class="nc">Ring</span><span class="o">&lt;</span><span class="nc">Circle</span><span class="p">{</span><span class="n">radius</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">black</span><span class="p">}</span><span class="o">&gt;&gt;&gt;</span>
 </pre></div>
 </div>
 <p><img alt="A black ball flies from one soldier to another" src="_images/battle_animation.png" /></p>
@@ -739,6 +748,118 @@ all.</p>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="check-it-without-a-window">
+<h2>Check it without a window<a class="headerlink" href="#check-it-without-a-window" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">--interpret=show</span></code> prints the interface as text. It is quick, since nothing is
+compiled and no window opens.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>tic_tac_toe_ui.rl<span class="w"> </span>--interpret<span class="o">=</span>show
+</pre></div>
+</div>
+<p>This is the interface of the first section, after a click in the middle:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Game.board: Column    (tic_tac_toe_ui.rl:18:19)
+  Computed&lt;Board::current_player&gt; &gt; Label "player 2"
+  slots: Grid2D    (tic_tac_toe_ui.rl:19:25)
+    [0]: Grid&lt;3&gt;
+      [0]: Switch &gt; Square    target 0: GameMark {x: 0, y: 0}  (tic_tac_toe_ui.rl:20:35)
+      ...
+    [1]: Grid&lt;3&gt;
+      [0]: Switch &gt; Square    target 3: GameMark {x: 0, y: 1}  (tic_tac_toe_ui.rl:20:35)
+      [1]: Switch &gt; Square "X" red    target 4: GameMark {x: 1, y: 1} (not legal)  (tic_tac_toe_ui.rl:20:35)
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Each line is a widget, and what is inside of it is below. <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> puts both on one line.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">slots</span></code> and <code class="docutils literal notranslate"><span class="pre">[1]</span></code> are the part of the game that it shows.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">(tic_tac_toe_ui.rl:19:25)</span></code> is the rule that chose it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">8,34</span> <span class="pre">64x64</span></code> is a square of 64 pixels, 8 pixels from the left of the window and 34 from
+the top. Letters have the same width in all fonts here, so a window can differ a
+little.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span> <span class="pre">4</span></code> is something to click, with what the click does.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[0..2]</span></code> are widgets that look the same, on a single line.</p></li>
+</ul>
+<section id="play-it-from-the-keyboard">
+<h3>Play it from the keyboard<a class="headerlink" href="#play-it-from-the-keyboard" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>tic_tac_toe_ui.rl<span class="w"> </span>--interpret<span class="o">=</span>play_ui
+</pre></div>
+</div>
+<p>It prints the screen after each command:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">click</span> <span class="pre">4</span></code></p></td>
+<td><p>clicks target 4</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">move</span> <span class="pre">2</span></code></p></td>
+<td><p>plays an action that is listed below the screen</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">player</span> <span class="pre">1</span></code></p></td>
+<td><p>shows what player 1 sees. <code class="docutils literal notranslate"><span class="pre">player</span> <span class="pre">-1</span></code> shows what everyone sees</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quit</span></code></p></td>
+<td><p>stops</p></td>
+</tr>
+</tbody>
+</table>
+<p>Below the screen are the legal actions that nothing on the screen plays:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>legal, but nothing to click:
+  move 9: GamePass {}
+</pre></div>
+</div>
+<p>This means that a button is missing. The rolls of the dice are listed too, since
+chance makes them and not a player.</p>
+</section>
+<section id="look-for-mistakes">
+<h3>Look for mistakes<a class="headerlink" href="#look-for-mistakes" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>tic_tac_toe_ui.rl<span class="w"> </span>--fuzzer<span class="w"> </span>--fuzz-mode<span class="o">=</span>ui<span class="w"> </span>--fuzz-print<span class="o">=</span>clicks<span class="w"> </span>--emit-precondition-checks<span class="w"> </span>-o<span class="w"> </span>fuzz_game
+./fuzz_game
+</pre></div>
+</div>
+<p>This plays random games until it finds a mistake, and saves the game that led to it in a
+file <code class="docutils literal notranslate"><span class="pre">crash-...</span></code>. It stops when:</p>
+<ul class="simple">
+<li><p>a player has a legal action, but there is nothing to click for it</p></li>
+<li><p>a player has nothing to click at all</p></li>
+<li><p>a function of the interface changes the game</p></li>
+<li><p>a function of the interface stops the program, as when it reads a vector out of bounds</p></li>
+</ul>
+<p>There is nothing to click also when a button is outside of the window, or when another
+one is on top of it.</p>
+<p>The line that starts with <code class="docutils literal notranslate"><span class="pre">#</span></code> says what is wrong. Play that game again to see its
+clicks:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./fuzz_game<span class="w"> </span>crash-FILENAME
+</pre></div>
+</div>
+<p>The lines before the mistake are commands for <code class="docutils literal notranslate"><span class="pre">play_ui</span></code>. Give it those to see that
+screen. <code class="docutils literal notranslate"><span class="pre">--fuzz-print</span></code> chooses what is printed:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>What it prints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nothing</span></code></p></td>
+<td><p>only the mistake. This is the default, and the fastest</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actions</span></code></p></td>
+<td><p>the actions of the game</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clicks</span></code></p></td>
+<td><p>the clicks, as above</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tree</span></code></p></td>
+<td><p>each screen as text, and the clicks</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="language_tour.html#automatic-testing"><span class="std std-ref">Automatic testing</span></a> explains the other ways to
+fuzz a game.</p>
+</section>
 </section>
 <section id="if-something-goes-wrong">
 <h2>If something goes wrong<a class="headerlink" href="#if-something-goes-wrong" title="Link to this heading"></a></h2>
