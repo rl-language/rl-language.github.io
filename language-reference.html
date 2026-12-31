@@ -88,6 +88,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#function-types">Function Types</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#functions">Functions</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#visibility">Visibility</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#keeping-a-function-out-of-its-callers">Keeping a function out of its callers</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#template-functions">Template Functions</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#compile-time-functions">Compile Time Functions</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#static-print">Static Print</a></li>
@@ -190,70 +191,71 @@
 <li><p><a class="reference internal" href="#functions" id="id12">Functions</a></p>
 <ul>
 <li><p><a class="reference internal" href="#visibility" id="id13">Visibility</a></p></li>
-<li><p><a class="reference internal" href="#template-functions" id="id14">Template Functions</a></p>
+<li><p><a class="reference internal" href="#keeping-a-function-out-of-its-callers" id="id14">Keeping a function out of its callers</a></p></li>
+<li><p><a class="reference internal" href="#template-functions" id="id15">Template Functions</a></p>
 <ul>
-<li><p><a class="reference internal" href="#traits-with-parameters" id="id15">Traits with parameters</a></p></li>
-<li><p><a class="reference internal" href="#value-template-arguments" id="id16">Value template arguments</a></p></li>
-<li><p><a class="reference internal" href="#function-references" id="id17">Function references</a></p></li>
-<li><p><a class="reference internal" href="#variadic-types-and-pack-expansion" id="id18">Variadic types and pack expansion</a></p></li>
+<li><p><a class="reference internal" href="#traits-with-parameters" id="id16">Traits with parameters</a></p></li>
+<li><p><a class="reference internal" href="#value-template-arguments" id="id17">Value template arguments</a></p></li>
+<li><p><a class="reference internal" href="#function-references" id="id18">Function references</a></p></li>
+<li><p><a class="reference internal" href="#variadic-types-and-pack-expansion" id="id19">Variadic types and pack expansion</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#compile-time-functions" id="id19">Compile Time Functions</a></p>
+<li><p><a class="reference internal" href="#compile-time-functions" id="id20">Compile Time Functions</a></p>
 <ul>
-<li><p><a class="reference internal" href="#parameters-and-compile-time-classes" id="id20">Parameters and Compile Time Classes</a></p></li>
-<li><p><a class="reference internal" href="#reflection" id="id21">Reflection</a></p></li>
+<li><p><a class="reference internal" href="#parameters-and-compile-time-classes" id="id21">Parameters and Compile Time Classes</a></p></li>
+<li><p><a class="reference internal" href="#reflection" id="id22">Reflection</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#static-print" id="id22">Static Print</a></p></li>
+<li><p><a class="reference internal" href="#static-print" id="id23">Static Print</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#type-patterns-and-maps" id="id23">Type Patterns and Maps</a></p>
+<li><p><a class="reference internal" href="#type-patterns-and-maps" id="id24">Type Patterns and Maps</a></p>
 <ul>
-<li><p><a class="reference internal" href="#declaring-a-map" id="id24">Declaring a map</a></p></li>
-<li><p><a class="reference internal" href="#checking-what-a-map-gives" id="id25">Checking what a map gives</a></p></li>
-<li><p><a class="reference internal" href="#locating-the-selected-rule" id="id26">Locating the selected rule</a></p></li>
+<li><p><a class="reference internal" href="#declaring-a-map" id="id25">Declaring a map</a></p></li>
+<li><p><a class="reference internal" href="#checking-what-a-map-gives" id="id26">Checking what a map gives</a></p></li>
+<li><p><a class="reference internal" href="#locating-the-selected-rule" id="id27">Locating the selected rule</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#paths-and-index-bindings" id="id27">Paths and Index Bindings</a></p>
+<li><p><a class="reference internal" href="#paths-and-index-bindings" id="id28">Paths and Index Bindings</a></p>
 <ul>
-<li><p><a class="reference internal" href="#writing-paths" id="id28">Writing paths</a></p></li>
-<li><p><a class="reference internal" href="#constructing-and-capturing-indices" id="id29">Constructing and capturing indices</a></p></li>
-<li><p><a class="reference internal" href="#inspecting-a-path" id="id30">Inspecting a path</a></p></li>
+<li><p><a class="reference internal" href="#writing-paths" id="id29">Writing paths</a></p></li>
+<li><p><a class="reference internal" href="#constructing-and-capturing-indices" id="id30">Constructing and capturing indices</a></p></li>
+<li><p><a class="reference internal" href="#inspecting-a-path" id="id31">Inspecting a path</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#field-iteration" id="id31">Field Iteration</a></p></li>
-<li><p><a class="reference internal" href="#format-strings-and-generators" id="id32">Format Strings and Generators</a></p>
+<li><p><a class="reference internal" href="#field-iteration" id="id32">Field Iteration</a></p></li>
+<li><p><a class="reference internal" href="#format-strings-and-generators" id="id33">Format Strings and Generators</a></p>
 <ul>
-<li><p><a class="reference internal" href="#text-and-substitution" id="id33">Text and substitution</a></p></li>
-<li><p><a class="reference internal" href="#conditional-and-repeated-text" id="id34">Conditional and repeated text</a></p></li>
+<li><p><a class="reference internal" href="#text-and-substitution" id="id34">Text and substitution</a></p></li>
+<li><p><a class="reference internal" href="#conditional-and-repeated-text" id="id35">Conditional and repeated text</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#action-functions" id="id35">Action Functions</a></p></li>
-<li><p><a class="reference internal" href="#frm-and-ctx-qualifiers" id="id36">Frm and Ctx Qualifiers</a></p></li>
-<li><p><a class="reference internal" href="#action-statements" id="id37">Action Statements</a></p></li>
-<li><p><a class="reference internal" href="#actions-statements" id="id38">Actions Statements</a></p></li>
-<li><p><a class="reference internal" href="#subaction-statements" id="id39">Subaction Statements</a></p></li>
-<li><p><a class="reference internal" href="#forwarding-context" id="id40">Forwarding context</a></p>
+<li><p><a class="reference internal" href="#action-functions" id="id36">Action Functions</a></p></li>
+<li><p><a class="reference internal" href="#frm-and-ctx-qualifiers" id="id37">Frm and Ctx Qualifiers</a></p></li>
+<li><p><a class="reference internal" href="#action-statements" id="id38">Action Statements</a></p></li>
+<li><p><a class="reference internal" href="#actions-statements" id="id39">Actions Statements</a></p></li>
+<li><p><a class="reference internal" href="#subaction-statements" id="id40">Subaction Statements</a></p></li>
+<li><p><a class="reference internal" href="#forwarding-context" id="id41">Forwarding context</a></p>
 <ul>
-<li><p><a class="reference internal" href="#alternative-subaction-statement" id="id41">Alternative subaction statement</a></p></li>
-<li><p><a class="reference internal" href="#subaction-statements-on-multiple-values" id="id42">Subaction statements on multiple values</a></p></li>
+<li><p><a class="reference internal" href="#alternative-subaction-statement" id="id42">Alternative subaction statement</a></p></li>
+<li><p><a class="reference internal" href="#subaction-statements-on-multiple-values" id="id43">Subaction statements on multiple values</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#context-variables-in-subaction-statements" id="id43">Context Variables in Subaction Statements</a></p></li>
-<li><p><a class="reference internal" href="#return-statements" id="id44">Return Statements</a></p></li>
-<li><p><a class="reference internal" href="#if-statements" id="id45">If Statements</a></p></li>
-<li><p><a class="reference internal" href="#while-statements" id="id46">While Statements</a></p>
+<li><p><a class="reference internal" href="#context-variables-in-subaction-statements" id="id44">Context Variables in Subaction Statements</a></p></li>
+<li><p><a class="reference internal" href="#return-statements" id="id45">Return Statements</a></p></li>
+<li><p><a class="reference internal" href="#if-statements" id="id46">If Statements</a></p></li>
+<li><p><a class="reference internal" href="#while-statements" id="id47">While Statements</a></p>
 <ul>
-<li><p><a class="reference internal" href="#break-statements" id="id47">Break Statements</a></p></li>
-<li><p><a class="reference internal" href="#continue-statements" id="id48">Continue Statements</a></p></li>
+<li><p><a class="reference internal" href="#break-statements" id="id48">Break Statements</a></p></li>
+<li><p><a class="reference internal" href="#continue-statements" id="id49">Continue Statements</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#using-statements" id="id49">Using Statements</a></p></li>
-<li><p><a class="reference internal" href="#declaration-statements" id="id50">Declaration Statements</a></p></li>
-<li><p><a class="reference internal" href="#reference-declaration-statements" id="id51">Reference Declaration Statements</a></p></li>
-<li><p><a class="reference internal" href="#frame-declaration-statements" id="id52">Frame Declaration Statements</a></p></li>
-<li><p><a class="reference internal" href="#destruction-of-local-variables" id="id53">Destruction of Local Variables</a></p></li>
-<li><p><a class="reference internal" href="#call-expressions" id="id54">Call Expressions</a></p></li>
+<li><p><a class="reference internal" href="#using-statements" id="id50">Using Statements</a></p></li>
+<li><p><a class="reference internal" href="#declaration-statements" id="id51">Declaration Statements</a></p></li>
+<li><p><a class="reference internal" href="#reference-declaration-statements" id="id52">Reference Declaration Statements</a></p></li>
+<li><p><a class="reference internal" href="#frame-declaration-statements" id="id53">Frame Declaration Statements</a></p></li>
+<li><p><a class="reference internal" href="#destruction-of-local-variables" id="id54">Destruction of Local Variables</a></p></li>
+<li><p><a class="reference internal" href="#call-expressions" id="id55">Call Expressions</a></p></li>
 </ul>
 </li>
 </ul>
@@ -491,8 +493,18 @@ The compiler can then inspect both the signature and the declared name.</p>
 <h4><a class="toc-backref" href="#id13" role="doc-backlink">Visibility</a><a class="headerlink" href="#visibility" title="Link to this heading"></a></h4>
 <p>Functions whose names start with <code class="docutils literal notranslate"><span class="pre">_</span></code>, such as <code class="docutils literal notranslate"><span class="pre">_add</span></code>, are not visible from outside the file in which they have been declared.</p>
 </section>
+<section id="keeping-a-function-out-of-its-callers">
+<h4><a class="toc-backref" href="#id14" role="doc-backlink">Keeping a function out of its callers</a><a class="headerlink" href="#keeping-a-function-out-of-its-callers" title="Link to this heading"></a></h4>
+<p>With <code class="docutils literal notranslate"><span class="pre">-O2</span></code>, the compiler can copy the body of a function into the functions that call it. This makes calls faster, but a large function called from many places ends up copied many times. <code class="docutils literal notranslate"><span class="pre">&#64;never_inline</span></code>, on the line before a function, keeps a single copy of it:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="p">@</span><span class="n">never_inline</span>
+<span class="kn">fun</span> <span class="n">report_failure</span><span class="p">(</span><span class="nc">Int</span> <span class="n">code</span><span class="p">):</span>
+  <span class="p">...</span>
+</pre></div>
+</div>
+<p>Use it on functions that are large, called from many places and rarely run, such as the one that gives more memory to a full <code class="docutils literal notranslate"><span class="pre">Vector</span></code>. The annotation does not change what a program does. It works on methods and on templates too, where each instance is a single copy. Compile time functions cannot have it.</p>
+</section>
 <section id="template-functions">
-<h4><a class="toc-backref" href="#id14" role="doc-backlink">Template Functions</a><a class="headerlink" href="#template-functions" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id15" role="doc-backlink">Template Functions</a><a class="headerlink" href="#template-functions" title="Link to this heading"></a></h4>
 <p>Write template parameters between the declaration keyword and the name.
 A bare parameter such as <code class="docutils literal notranslate"><span class="pre">T</span></code> stands for a type. A function call deduces
 the parameters by matching the declared argument types against the
@@ -560,7 +572,7 @@ It is checked when the template is used, once <code class="docutils literal notr
 <p>A map can use it too, as in <code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">shape_of</span> <span class="pre">-&gt;</span> <span class="pre">Exactly&lt;Circle&gt;:</span></code>. A function does not
 need it, since it can take a <code class="docutils literal notranslate"><span class="pre">Circle&lt;Radius&gt;</span></code>.</p>
 <section id="traits-with-parameters">
-<h5><a class="toc-backref" href="#id15" role="doc-backlink">Traits with parameters</a><a class="headerlink" href="#traits-with-parameters" title="Link to this heading"></a></h5>
+<h5><a class="toc-backref" href="#id16" role="doc-backlink">Traits with parameters</a><a class="headerlink" href="#traits-with-parameters" title="Link to this heading"></a></h5>
 <p>A trait can have parameters before the type that implements it. They are types or
 values, such as a number or a member of an enum:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">enum</span> <span class="nc">Language</span><span class="p">:</span>
@@ -587,7 +599,7 @@ values, such as a number or a member of an enum:</p>
 <p><code class="docutils literal notranslate"><span class="pre">Bool</span></code> can be written in English, because there is a <code class="docutils literal notranslate"><span class="pre">write</span></code> for it, but not in Italian.</p>
 </section>
 <section id="value-template-arguments">
-<h5><a class="toc-backref" href="#id16" role="doc-backlink">Value template arguments</a><a class="headerlink" href="#value-template-arguments" title="Link to this heading"></a></h5>
+<h5><a class="toc-backref" href="#id17" role="doc-backlink">Value template arguments</a><a class="headerlink" href="#value-template-arguments" title="Link to this heading"></a></h5>
 <p>A parameter declared with a value type, such as <code class="docutils literal notranslate"><span class="pre">Int</span> <span class="pre">N</span></code>, binds a
 constant. The value contributes to the identity of the specialization.
 Inside the function, <code class="docutils literal notranslate"><span class="pre">N</span></code> can be used as an integer or an array length.
@@ -627,7 +639,7 @@ name the resulting specialization.</p></li>
 </ul>
 </section>
 <section id="function-references">
-<h5><a class="toc-backref" href="#id17" role="doc-backlink">Function references</a><a class="headerlink" href="#function-references" title="Link to this heading"></a></h5>
+<h5><a class="toc-backref" href="#id18" role="doc-backlink">Function references</a><a class="headerlink" href="#function-references" title="Link to this heading"></a></h5>
 <p>A <code class="docutils literal notranslate"><span class="pre">Function</span></code> parameter accepts a free function such as <code class="docutils literal notranslate"><span class="pre">increment</span></code> or an
 unbound method such as <code class="docutils literal notranslate"><span class="pre">Counter::add</span></code>. Use the name of the declaring
 class to qualify the method. Overloads and templates are rejected.
@@ -663,7 +675,7 @@ input types exactly. Check the result type with <code class="docutils literal no
 a concrete type.</p>
 </section>
 <section id="variadic-types-and-pack-expansion">
-<h5><a class="toc-backref" href="#id18" role="doc-backlink">Variadic types and pack expansion</a><a class="headerlink" href="#variadic-types-and-pack-expansion" title="Link to this heading"></a></h5>
+<h5><a class="toc-backref" href="#id19" role="doc-backlink">Variadic types and pack expansion</a><a class="headerlink" href="#variadic-types-and-pack-expansion" title="Link to this heading"></a></h5>
 <p>A trailing type parameter with <code class="docutils literal notranslate"><span class="pre">...</span></code> captures zero or more types.
 Dots after a field name expand that field once per type, in order.
 Dots after a type argument forward the pack to another specialization.</p>
@@ -694,7 +706,7 @@ no calls. A bare pack in a scalar position is an error.</p>
 </section>
 </section>
 <section id="compile-time-functions">
-<h4><a class="toc-backref" href="#id19" role="doc-backlink">Compile Time Functions</a><a class="headerlink" href="#compile-time-functions" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id20" role="doc-backlink">Compile Time Functions</a><a class="headerlink" href="#compile-time-functions" title="Link to this heading"></a></h4>
 <p>A function with at least one parameter declared with <code class="docutils literal notranslate"><span class="pre">type</span></code>, or that returns <code class="docutils literal notranslate"><span class="pre">type</span></code>, is a compile time function: the compiler evaluates it while it type checks the program, and it does not exist in the compiled program.</p>
 <p>A compile time function that returns <code class="docutils literal notranslate"><span class="pre">type</span></code> can be called wherever a type is expected, and the call is replaced by the type it returns.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">collections.vector</span>
@@ -750,7 +762,7 @@ no calls. A bare pack in a scalar position is an error.</p>
 </pre></div>
 </div>
 <section id="parameters-and-compile-time-classes">
-<h5><a class="toc-backref" href="#id20" role="doc-backlink">Parameters and Compile Time Classes</a><a class="headerlink" href="#parameters-and-compile-time-classes" title="Link to this heading"></a></h5>
+<h5><a class="toc-backref" href="#id21" role="doc-backlink">Parameters and Compile Time Classes</a><a class="headerlink" href="#parameters-and-compile-time-classes" title="Link to this heading"></a></h5>
 <p>The parameters of a compile time function refer to the arguments of the call: assigning a parameter, or a field of it, changes the variable the caller passed, including a variable holding a type. An argument that is not a variable, such as a literal, is passed as a temporary copy. A compile time function can return nothing, in which case <code class="docutils literal notranslate"><span class="pre">return</span></code> has no value. Such a function can only be called inside other compile time functions, as a statement.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">fun</span> <span class="n">bump</span><span class="p">(</span><span class="nb">type</span> <span class="n">T</span><span class="p">,</span> <span class="n">Int</span> <span class="n">n</span><span class="p">):</span>
     <span class="n">n</span> <span class="o">=</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span>
@@ -796,7 +808,7 @@ no calls. A bare pack in a scalar position is an error.</p>
 <p>Ordinary classes whose fields are <code class="docutils literal notranslate"><span class="pre">Int</span></code>, <code class="docutils literal notranslate"><span class="pre">Bool</span></code>, <code class="docutils literal notranslate"><span class="pre">Float</span></code>, <code class="docutils literal notranslate"><span class="pre">StringLiteral</span></code>, types or such classes can be used in compile time functions too, unless the program declares an <code class="docutils literal notranslate"><span class="pre">init</span></code>, <code class="docutils literal notranslate"><span class="pre">assign</span></code> or <code class="docutils literal notranslate"><span class="pre">drop</span></code> function for them, since compile time evaluation would not run it. A class declared without a field initializer starts with zero, <code class="docutils literal notranslate"><span class="pre">false</span></code>, an empty string and unassigned types. Instances of classes cannot leave compile time functions: outside of them a call returning one can only be printed with <code class="docutils literal notranslate"><span class="pre">static_print</span></code>, and a variable of a compile time class or of kind <code class="docutils literal notranslate"><span class="pre">type</span></code> is an error. Compile time classes cannot have member functions.</p>
 </section>
 <section id="reflection">
-<h5><a class="toc-backref" href="#id21" role="doc-backlink">Reflection</a><a class="headerlink" href="#reflection" title="Link to this heading"></a></h5>
+<h5><a class="toc-backref" href="#id22" role="doc-backlink">Reflection</a><a class="headerlink" href="#reflection" title="Link to this heading"></a></h5>
 <p>These builtin compile time functions describe a type:</p>
 <table class="docutils align-default">
 <thead>
@@ -938,7 +950,7 @@ no calls. A bare pack in a scalar position is an error.</p>
 </section>
 </section>
 <section id="static-print">
-<h4><a class="toc-backref" href="#id22" role="doc-backlink">Static Print</a><a class="headerlink" href="#static-print" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id23" role="doc-backlink">Static Print</a><a class="headerlink" href="#static-print" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">static_print(type</span> <span class="pre">T)</span></code> prints a type and <code class="docutils literal notranslate"><span class="pre">static_print(expression)</span></code> prints a value that is known at compile time, while the program is compiled. Each print is reported as a remark at the line of the statement.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>fun storage(type T) -&gt; type:
     static_print(type T)      # prints the argument of every call
@@ -959,7 +971,7 @@ fun main() -&gt; Int:
 </section>
 </section>
 <section id="type-patterns-and-maps">
-<h3><a class="toc-backref" href="#id23" role="doc-backlink">Type Patterns and Maps</a><a class="headerlink" href="#type-patterns-and-maps" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id24" role="doc-backlink">Type Patterns and Maps</a><a class="headerlink" href="#type-patterns-and-maps" title="Link to this heading"></a></h3>
 <p>Use a type pattern to select a compile-time function by the structure
 of a type. <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">T</span></code> accepts any type, <code class="docutils literal notranslate"><span class="pre">type&lt;Int&gt;</span> <span class="pre">T</span></code> accepts only <code class="docutils literal notranslate"><span class="pre">Int</span></code>,
 and <code class="docutils literal notranslate"><span class="pre">type&lt;T[N]&gt;</span> <span class="pre">A</span></code> matches an array. In the last form <code class="docutils literal notranslate"><span class="pre">A</span></code> names the
@@ -986,7 +998,7 @@ reverse does not hold. The compiler chooses a unique most specific
 match once the arguments are concrete. Incomparable best matches are
 ambiguous. Declaration order and import order do not break ties.</p>
 <section id="declaring-a-map">
-<h4><a class="toc-backref" href="#id24" role="doc-backlink">Declaring a map</a><a class="headerlink" href="#declaring-a-map" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id25" role="doc-backlink">Declaring a map</a><a class="headerlink" href="#declaring-a-map" title="Link to this heading"></a></h4>
 <p>A <code class="docutils literal notranslate"><span class="pre">map</span></code> groups one-input, type-returning overloads. Each line gives
 one or more input patterns followed by <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code> and the result type.
 A comma creates a separate overload for each input. A leading <code class="docutils literal notranslate"><span class="pre">for&lt;...&gt;</span></code>
@@ -1019,7 +1031,7 @@ action bodies. A type needed earlier in a declaration must already
 be available when the compiler checks that declaration.</p>
 </section>
 <section id="checking-what-a-map-gives">
-<h4><a class="toc-backref" href="#id25" role="doc-backlink">Checking what a map gives</a><a class="headerlink" href="#checking-what-a-map-gives" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id26" role="doc-backlink">Checking what a map gives</a><a class="headerlink" href="#checking-what-a-map-gives" title="Link to this heading"></a></h4>
 <p>A map can say which trait its results must have:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">Widget</span><span class="p">:</span>
     <span class="kn">fun</span> <span class="n">is_widget</span><span class="p">(</span><span class="nc">T</span> <span class="n">kind</span><span class="p">)</span>
@@ -1051,7 +1063,7 @@ call is checked each time the rule is used. The trait does not choose
 between rules. It must have a single parameter.</p>
 </section>
 <section id="locating-the-selected-rule">
-<h4><a class="toc-backref" href="#id26" role="doc-backlink">Locating the selected rule</a><a class="headerlink" href="#locating-the-selected-rule" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id27" role="doc-backlink">Locating the selected rule</a><a class="headerlink" href="#locating-the-selected-rule" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">source_location(storage(Bool))</span></code> returns the location of the selected
 result as a <code class="docutils literal notranslate"><span class="pre">StringLiteral</span></code> in <code class="docutils literal notranslate"><span class="pre">file:line:column</span></code> form. Two rules
 returning the same type can have different locations. A bare type
@@ -1061,7 +1073,7 @@ location and a message to <code class="docutils literal notranslate"><span class
 </section>
 </section>
 <section id="paths-and-index-bindings">
-<h3><a class="toc-backref" href="#id27" role="doc-backlink">Paths and Index Bindings</a><a class="headerlink" href="#paths-and-index-bindings" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id28" role="doc-backlink">Paths and Index Bindings</a><a class="headerlink" href="#paths-and-index-bindings" title="Link to this heading"></a></h3>
 <p>A path identifies a type in context. For example, a serializer might
 store two integer fields differently or override the representation
 of a field only when reached through a particular parent.</p>
@@ -1102,7 +1114,7 @@ is an error. The search stops at the first stage with matches.
 A call with just <code class="docutils literal notranslate"><span class="pre">Reading</span></code> has no enclosing path. Ordinary compile-time
 functions can accept a path as data without this map lookup.</p>
 <section id="writing-paths">
-<h4><a class="toc-backref" href="#id28" role="doc-backlink">Writing paths</a><a class="headerlink" href="#writing-paths" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id29" role="doc-backlink">Writing paths</a><a class="headerlink" href="#writing-paths" title="Link to this heading"></a></h4>
 <p>In a type position, <code class="docutils literal notranslate"><span class="pre">Archive.history[I].flags</span></code> abbreviates
 <code class="docutils literal notranslate"><span class="pre">Path&lt;Archive,</span> <span class="pre">&quot;history&quot;,</span> <span class="pre">I,</span> <span class="pre">&quot;flags&quot;&gt;</span></code>. The first argument is the
 root type. A string names a field and a type denotes an index step.
@@ -1115,7 +1127,7 @@ when <code class="docutils literal notranslate"><span class="pre">T</span></code
 field access and subscripting continue to read values.</p>
 </section>
 <section id="constructing-and-capturing-indices">
-<h4><a class="toc-backref" href="#id29" role="doc-backlink">Constructing and capturing indices</a><a class="headerlink" href="#constructing-and-capturing-indices" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id30" role="doc-backlink">Constructing and capturing indices</a><a class="headerlink" href="#constructing-and-capturing-indices" title="Link to this heading"></a></h4>
 <p>Start at <code class="docutils literal notranslate"><span class="pre">Path&lt;Root&gt;</span></code>. <code class="docutils literal notranslate"><span class="pre">field_paths(P)</span></code> returns a compile-time list
 of child paths in field declaration order. It retains the full prefix
 of <code class="docutils literal notranslate"><span class="pre">P</span></code>. <code class="docutils literal notranslate"><span class="pre">indexed_path(P)</span></code> appends an index to an indexable path.
@@ -1149,7 +1161,7 @@ the runtime index. A backend can read that index when visiting an
 element. No particular row or column is known when the map is checked.</p>
 </section>
 <section id="inspecting-a-path">
-<h4><a class="toc-backref" href="#id30" role="doc-backlink">Inspecting a path</a><a class="headerlink" href="#inspecting-a-path" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id31" role="doc-backlink">Inspecting a path</a><a class="headerlink" href="#inspecting-a-path" title="Link to this heading"></a></h4>
 <p>Use <code class="docutils literal notranslate"><span class="pre">path_root(P)</span></code> to recover the starting type and <code class="docutils literal notranslate"><span class="pre">path_steps(P)</span></code>
 to examine the route from the root to the leaf. Both require a path.
 The list excludes the root, so <code class="docutils literal notranslate"><span class="pre">path_steps(type</span> <span class="pre">Path&lt;LogBook&gt;)</span></code> is
@@ -1185,7 +1197,7 @@ themselves need no UI import.</p>
 </section>
 </section>
 <section id="field-iteration">
-<h3><a class="toc-backref" href="#id31" role="doc-backlink">Field Iteration</a><a class="headerlink" href="#field-iteration" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id32" role="doc-backlink">Field Iteration</a><a class="headerlink" href="#field-iteration" title="Link to this heading"></a></h3>
 <p>In an ordinary function, <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">name,</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">object:</span></code> visits the
 fields of a class in declaration order. Omit <code class="docutils literal notranslate"><span class="pre">name</span></code> if only the values
 are needed. The optional name is a <code class="docutils literal notranslate"><span class="pre">StringLiteral</span></code>. The compiler checks
@@ -1226,7 +1238,7 @@ describes the member type. In a compile-time function use
 <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">F</span> <span class="pre">in</span> <span class="pre">field_types(T):</span></code> to iterate over types.</p>
 </section>
 <section id="format-strings-and-generators">
-<h3><a class="toc-backref" href="#id32" role="doc-backlink">Format Strings and Generators</a><a class="headerlink" href="#format-strings-and-generators" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id33" role="doc-backlink">Format Strings and Generators</a><a class="headerlink" href="#format-strings-and-generators" title="Link to this heading"></a></h3>
 <p>Import <code class="docutils literal notranslate"><span class="pre">string</span></code> for the formatting helpers. A <code class="docutils literal notranslate"><span class="pre">gen</span></code> declaration is
 shorthand for a function returning <code class="docutils literal notranslate"><span class="pre">String</span></code> whose body returns one
 multiline format string. Generators support template parameters,
@@ -1256,7 +1268,7 @@ member functions and ordinary overload resolution.</p>
 on the include path. The file contains two lines, <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">2</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">5</span></code>,
 with no trailing newline. A generator can also run in a compiled program.</p>
 <section id="text-and-substitution">
-<h4><a class="toc-backref" href="#id33" role="doc-backlink">Text and substitution</a><a class="headerlink" href="#text-and-substitution" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id34" role="doc-backlink">Text and substitution</a><a class="headerlink" href="#text-and-substitution" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p>Put the opening <code class="docutils literal notranslate"><span class="pre">&quot;&quot;&quot;</span></code> on a line followed only by an optional
 leader character. Put the closing <code class="docutils literal notranslate"><span class="pre">&quot;&quot;&quot;</span></code> first on its line after
@@ -1278,7 +1290,7 @@ retain a newline.</p></li>
 </ul>
 </section>
 <section id="conditional-and-repeated-text">
-<h4><a class="toc-backref" href="#id34" role="doc-backlink">Conditional and repeated text</a><a class="headerlink" href="#conditional-and-repeated-text" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id35" role="doc-backlink">Conditional and repeated text</a><a class="headerlink" href="#conditional-and-repeated-text" title="Link to this heading"></a></h4>
 <p>Write <code class="docutils literal notranslate"><span class="pre">&#64;if</span> <span class="pre">condition:</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;else</span> <span class="pre">if</span> <span class="pre">condition:</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;else:</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;end</span></code>
 on separate lines. Both <code class="docutils literal notranslate"><span class="pre">&#64;for</span> <span class="pre">item</span> <span class="pre">in</span> <span class="pre">items:</span></code> and
 <code class="docutils literal notranslate"><span class="pre">&#64;for</span> <span class="pre">name,</span> <span class="pre">field</span> <span class="pre">of</span> <span class="pre">value:</span></code> use the corresponding loop rules.
@@ -1293,7 +1305,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </section>
 </section>
 <section id="action-functions">
-<h3><a class="toc-backref" href="#id35" role="doc-backlink">Action Functions</a><a class="headerlink" href="#action-functions" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id36" role="doc-backlink">Action Functions</a><a class="headerlink" href="#action-functions" title="Link to this heading"></a></h3>
 <p>Action functions are the most important language feature of the <code class="docutils literal notranslate"><span class="pre">Rulebook</span></code> language. Action functions look like regular functions, except that:</p>
 <ul class="simple">
 <li><p>They are prefixed with <code class="docutils literal notranslate"><span class="pre">act</span></code>, instead of <code class="docutils literal notranslate"><span class="pre">fun</span></code>.</p></li>
@@ -1366,7 +1378,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 <p>Action functions cannot return objects; their return type is instead used to declare a new type.</p>
 </section>
 <section id="frm-and-ctx-qualifiers">
-<h3><a class="toc-backref" href="#id36" role="doc-backlink">Frm and Ctx Qualifiers</a><a class="headerlink" href="#frm-and-ctx-qualifiers" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id37" role="doc-backlink">Frm and Ctx Qualifiers</a><a class="headerlink" href="#frm-and-ctx-qualifiers" title="Link to this heading"></a></h3>
 <p>Variable declarations, action statement arguments, and action function arguments can be optionally marked with the keyword <code class="docutils literal notranslate"><span class="pre">frm</span></code>.</p>
 <p>For example:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">serialization</span><span class="p">.</span><span class="n">print</span>
@@ -1409,7 +1421,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 <p>Context variables are very useful when combined with <code class="docutils literal notranslate"><span class="pre">subaction</span></code> statements.</p>
 </section>
 <section id="action-statements">
-<h3><a class="toc-backref" href="#id37" role="doc-backlink">Action Statements</a><a class="headerlink" href="#action-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id38" role="doc-backlink">Action Statements</a><a class="headerlink" href="#action-statements" title="Link to this heading"></a></h3>
 <p>Action statements are used to specify the points where user information is required. The minimal syntax is as follows:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">action_function</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">ActionFunctionType</span><span class="p">:</span>
     <span class="p">...</span>
@@ -1437,7 +1449,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 </section>
 <section id="actions-statements">
-<h3><a class="toc-backref" href="#id38" role="doc-backlink">Actions Statements</a><a class="headerlink" href="#actions-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id39" role="doc-backlink">Actions Statements</a><a class="headerlink" href="#actions-statements" title="Link to this heading"></a></h3>
 <p>Actions statements are used to express alternative actions, meaning actions that can be performed in any order. For example:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">vending_machine</span><span class="p">(</span><span class="kn">frm</span> <span class="nc">Int</span> <span class="n">target_cost</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">VendingMachine</span><span class="p">:</span>
     <span class="kr">while</span> <span class="n">target_cost</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
@@ -1458,7 +1470,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 </section>
 <section id="subaction-statements">
-<h3><a class="toc-backref" href="#id39" role="doc-backlink">Subaction Statements</a><a class="headerlink" href="#subaction-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id40" role="doc-backlink">Subaction Statements</a><a class="headerlink" href="#subaction-statements" title="Link to this heading"></a></h3>
 <p>Subaction statements allow for the composition of actions. Just like regular functions can call other functions, subaction statements specify that the computation of the current action function must be suspended until the user invokes an action of the specified subaction. For example:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">vending_machine</span><span class="p">(</span><span class="kn">frm</span> <span class="nc">Int</span> <span class="n">target_cost</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">VendingMachine</span><span class="p">:</span>
     <span class="kr">while</span> <span class="n">target_cost</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
@@ -1486,7 +1498,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 <p>The outer action exposes the first machine’s choices until that machine finishes. The next call then goes to the second machine. Its initial cost is marked <code class="docutils literal notranslate"><span class="pre">frm</span></code> because it is needed after the first machine has suspended execution.</p>
 </section>
 <section id="forwarding-context">
-<h3><a class="toc-backref" href="#id40" role="doc-backlink">Forwarding context</a><a class="headerlink" href="#forwarding-context" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id41" role="doc-backlink">Forwarding context</a><a class="headerlink" href="#forwarding-context" title="Link to this heading"></a></h3>
 <p>Use <code class="docutils literal notranslate"><span class="pre">subaction*(first)</span></code> to pass a context argument to each resumed action. Both machines below draw from the same balance.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">vending_machine</span><span class="p">(</span><span class="kn">ctx</span> <span class="nc">Int</span> <span class="n">target_cost</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">VendingMachine</span><span class="p">:</span>
     <span class="kr">while</span> <span class="n">target_cost</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
@@ -1513,7 +1525,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 <p>After two five-unit coins, <code class="docutils literal notranslate"><span class="pre">first</span></code> is zero. The second machine starts with that balance and immediately finishes. The caller only supplies the coins. The outer action passes its stored balance to each inner action.</p>
 <section id="alternative-subaction-statement">
-<h4><a class="toc-backref" href="#id41" role="doc-backlink">Alternative subaction statement</a><a class="headerlink" href="#alternative-subaction-statement" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id42" role="doc-backlink">Alternative subaction statement</a><a class="headerlink" href="#alternative-subaction-statement" title="Link to this heading"></a></h4>
 <p>An alternative can hold one of several action frames. Here the first decision selects a game. Only that game’s actions are then available.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">tic_tac_toe</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">TicTacToe</span><span class="p">:</span>
     <span class="kn">act</span> <span class="n">mark</span><span class="p">()</span>
@@ -1541,7 +1553,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 </section>
 <section id="subaction-statements-on-multiple-values">
-<h4><a class="toc-backref" href="#id42" role="doc-backlink">Subaction statements on multiple values</a><a class="headerlink" href="#subaction-statements-on-multiple-values" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id43" role="doc-backlink">Subaction statements on multiple values</a><a class="headerlink" href="#subaction-statements-on-multiple-values" title="Link to this heading"></a></h4>
 <p>To let the caller advance either game, keep both frames and list them in one <code class="docutils literal notranslate"><span class="pre">subaction*</span></code> statement. The outer action waits until both games finish.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">tic_tac_toe</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">TicTacToe</span><span class="p">:</span>
     <span class="kn">act</span> <span class="n">mark</span><span class="p">()</span>
@@ -1568,7 +1580,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </section>
 </section>
 <section id="context-variables-in-subaction-statements">
-<h3><a class="toc-backref" href="#id43" role="doc-backlink">Context Variables in Subaction Statements</a><a class="headerlink" href="#context-variables-in-subaction-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id44" role="doc-backlink">Context Variables in Subaction Statements</a><a class="headerlink" href="#context-variables-in-subaction-statements" title="Link to this heading"></a></h3>
 <p>Use <code class="docutils literal notranslate"><span class="pre">subaction</span></code> without the star to forward a single step. This example alternates between two independent balances. The outer frame keeps each machine and its balance across calls.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">vending_machine</span><span class="p">(</span><span class="kn">ctx</span> <span class="nc">Int</span> <span class="n">target_cost</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">VendingMachine</span><span class="p">:</span>
     <span class="kr">while</span> <span class="n">target_cost</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -1596,7 +1608,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 </section>
 <section id="return-statements">
-<h3><a class="toc-backref" href="#id44" role="doc-backlink">Return Statements</a><a class="headerlink" href="#return-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id45" role="doc-backlink">Return Statements</a><a class="headerlink" href="#return-statements" title="Link to this heading"></a></h3>
 <p>Functions with a return type must include at least one return statement, and such a return statement must have an expression, as shown in the following snippet:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">sum</span><span class="p">(</span><span class="nc">Int</span> <span class="n">first</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">second</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
   <span class="kr">return</span> <span class="n">first</span> <span class="o">+</span> <span class="n">second</span>
@@ -1605,7 +1617,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 <p>The expression in the return statement must have the same type as the function signature. When a return statement is encountered, the execution of the function immediately terminates, and statements that follow the return statement are not executed.</p>
 </section>
 <section id="if-statements">
-<h3><a class="toc-backref" href="#id45" role="doc-backlink">If Statements</a><a class="headerlink" href="#if-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id46" role="doc-backlink">If Statements</a><a class="headerlink" href="#if-statements" title="Link to this heading"></a></h3>
 <p>If statements can either include an else-branch or not. Here is the syntax for if statements without an else-branch:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">if</span> <span class="n">bool_returning_expression</span><span class="p">():</span>
   <span class="n">some_call1</span><span class="p">()</span>
@@ -1625,7 +1637,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 <p>The else-branch is executed only if the true-branch is not.</p>
 </section>
 <section id="while-statements">
-<h3><a class="toc-backref" href="#id46" role="doc-backlink">While Statements</a><a class="headerlink" href="#while-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id47" role="doc-backlink">While Statements</a><a class="headerlink" href="#while-statements" title="Link to this heading"></a></h3>
 <p>While statements follow this syntax:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">while</span> <span class="n">bool_returning_expression</span><span class="p">():</span>
     <span class="n">call1</span><span class="p">()</span>
@@ -1635,7 +1647,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 <p>The body of the while loop keeps being executed until the condition expression (<code class="docutils literal notranslate"><span class="pre">bool_returning_expression</span></code> in the example) evaluates to false.</p>
 <section id="break-statements">
-<h4><a class="toc-backref" href="#id47" role="doc-backlink">Break Statements</a><a class="headerlink" href="#break-statements" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id48" role="doc-backlink">Break Statements</a><a class="headerlink" href="#break-statements" title="Link to this heading"></a></h4>
 <p>When a break statement is encountered, control flow jumps to the statement following the nearest while statement. For example, the following code prints <code class="docutils literal notranslate"><span class="pre">1</span></code> but not <code class="docutils literal notranslate"><span class="pre">0</span></code>:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">let</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="kr">while</span> <span class="n">x</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
@@ -1649,7 +1661,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 </section>
 <section id="continue-statements">
-<h4><a class="toc-backref" href="#id48" role="doc-backlink">Continue Statements</a><a class="headerlink" href="#continue-statements" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id49" role="doc-backlink">Continue Statements</a><a class="headerlink" href="#continue-statements" title="Link to this heading"></a></h4>
 <p>When a continue statement is encountered, control flow jumps to the statement following the nearest while statement. For example, the following code prints <code class="docutils literal notranslate"><span class="pre">2</span></code> but not <code class="docutils literal notranslate"><span class="pre">1</span></code>:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">let</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="kr">while</span> <span class="n">x</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
@@ -1664,7 +1676,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </section>
 </section>
 <section id="using-statements">
-<h3><a class="toc-backref" href="#id49" role="doc-backlink">Using Statements</a><a class="headerlink" href="#using-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id50" role="doc-backlink">Using Statements</a><a class="headerlink" href="#using-statements" title="Link to this heading"></a></h3>
 <p>Type aliases can be introduced with the use of alias statements. For example:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
     <span class="kr">using</span> <span class="nc">T</span> <span class="o">=</span> <span class="n">type</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
@@ -1681,7 +1693,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 </section>
 <section id="declaration-statements">
-<h3><a class="toc-backref" href="#id50" role="doc-backlink">Declaration Statements</a><a class="headerlink" href="#declaration-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id51" role="doc-backlink">Declaration Statements</a><a class="headerlink" href="#declaration-statements" title="Link to this heading"></a></h3>
 <p>In RL, there are two flavors of declaration statements and three types of storage qualifiers. The simplest declaration statement is an assign declaration statement, in the form:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">let</span> <span class="n">x</span> <span class="o">=</span> <span class="n">exp</span><span class="p">()</span>
 </pre></div>
@@ -1694,7 +1706,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 <p>Construction declaration statements allocate a variable of the type specified after the colon and initialize them by invoking the member function <code class="docutils literal notranslate"><span class="pre">init</span></code> on them.</p>
 </section>
 <section id="reference-declaration-statements">
-<h3><a class="toc-backref" href="#id51" role="doc-backlink">Reference Declaration Statements</a><a class="headerlink" href="#reference-declaration-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id52" role="doc-backlink">Reference Declaration Statements</a><a class="headerlink" href="#reference-declaration-statements" title="Link to this heading"></a></h3>
 <p>Instead of declaring a variable with the keyword <code class="docutils literal notranslate"><span class="pre">let</span></code>, <code class="docutils literal notranslate"><span class="pre">ref</span></code> can be used instead:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">ref</span> <span class="n">x</span> <span class="o">=</span> <span class="n">ref_returning_exp</span><span class="p">()</span>
 </pre></div>
@@ -1702,15 +1714,15 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 <p>In this case, <code class="docutils literal notranslate"><span class="pre">x</span></code> is not a new variable but a reference to the variable returned by <code class="docutils literal notranslate"><span class="pre">ref_returning_exp()</span></code>.</p>
 </section>
 <section id="frame-declaration-statements">
-<h3><a class="toc-backref" href="#id52" role="doc-backlink">Frame Declaration Statements</a><a class="headerlink" href="#frame-declaration-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id53" role="doc-backlink">Frame Declaration Statements</a><a class="headerlink" href="#frame-declaration-statements" title="Link to this heading"></a></h3>
 <p>These special declaration statements are explained in the action function section.</p>
 </section>
 <section id="destruction-of-local-variables">
-<h3><a class="toc-backref" href="#id53" role="doc-backlink">Destruction of Local Variables</a><a class="headerlink" href="#destruction-of-local-variables" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id54" role="doc-backlink">Destruction of Local Variables</a><a class="headerlink" href="#destruction-of-local-variables" title="Link to this heading"></a></h3>
 <p>When a local variable goes out of scope, the compiler calls <code class="docutils literal notranslate"><span class="pre">drop</span></code> on its value. A reference does not own the value it refers to.</p>
 </section>
 <section id="call-expressions">
-<h3><a class="toc-backref" href="#id54" role="doc-backlink">Call Expressions</a><a class="headerlink" href="#call-expressions" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id55" role="doc-backlink">Call Expressions</a><a class="headerlink" href="#call-expressions" title="Link to this heading"></a></h3>
 <p>A free function call supplies its arguments in declaration order.
 A member call such as <code class="docutils literal notranslate"><span class="pre">counter.read()</span></code> supplies the receiver as
 <code class="docutils literal notranslate"><span class="pre">self</span></code>. The compiler uses argument types to resolve overloads and

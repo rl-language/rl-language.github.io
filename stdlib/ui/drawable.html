@@ -323,7 +323,8 @@ you see.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span> <span class="nc">Unseen</span>
 </pre></div>
 </div>
-<p>Shows nothing. In a <code class="docutils literal notranslate"><span class="pre">Column</span></code> or a <code class="docutils literal notranslate"><span class="pre">Row</span></code> it leaves no gap.</p>
+<p>Shows nothing. In a <code class="docutils literal notranslate"><span class="pre">Column</span></code> or a <code class="docutils literal notranslate"><span class="pre">Row</span></code> it leaves no gap. In a <code class="docutils literal notranslate"><span class="pre">Boxed</span></code>, it
+leaves the empty box.</p>
 <p><strong>Example:</strong></p>
 <div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
     <span class="nc">Unit</span><span class="p">.</span><span class="n">id</span> <span class="o">-&gt;</span> <a href="#unseen"><span class="nc">Unseen</span></a>
@@ -1074,6 +1075,14 @@ squares of a row.</p>
 <p><strong>Example:</strong></p>
 <div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
     <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#boxed"><span class="nc">Boxed</span></a><span class="o">&lt;</span><a href="#area"><span class="nc">Area</span></a><span class="p">{</span><span class="n">padding</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">yellow</span><span class="p">},</span> <a href="#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">score</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p>The box hides together with what is inside, as with a <code class="docutils literal notranslate"><span class="pre">When</span></code>. Only a box around
+<code class="docutils literal notranslate"><span class="pre">Unseen</span></code> itself stays, with the size of its <code class="docutils literal notranslate"><span class="pre">Area</span></code>: an empty place that can still
+be clicked. In the example, 0 is an empty square of a board that is a picture.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">map</span> <span class="n">to_scene</span><span class="p">:</span>
+    <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">[</span><span class="nc">Int</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="#switch"><span class="nc">Switch</span></a><span class="o">&lt;</span><a href="#boxed"><span class="nc">Boxed</span></a><span class="o">&lt;</span><a href="#area"><span class="nc">Area</span></a><span class="p">{</span><span class="n">width</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="mi">60</span><span class="p">},</span> <a href="#unseen"><span class="nc">Unseen</span></a><span class="o">&gt;</span><span class="p">,</span> <a href="#picture"><span class="nc">Picture</span></a><span class="o">&lt;</span><span class="s2">"cross.png"</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="o">&gt;&gt;</span>
 </pre></div>
 </div>
 <p><strong>Satisfies:</strong> <a class="reference internal" href="#drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a>.</p>

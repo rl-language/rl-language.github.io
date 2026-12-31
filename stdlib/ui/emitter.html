@@ -283,7 +283,8 @@ over the widget, and what it does.</p>
     <span class="c1"># what each name was made from, to number the next one</span>
     <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">suggestions</span>
     <span class="c1"># the element of each enclosing collection, as the language reads it, and</span>
-    <span class="c1"># its fields that are numbers, which Get reads</span>
+    <span class="c1"># its fields that are numbers, which Get reads. The first is empty when a click</span>
+    <span class="c1"># cannot read the element again</span>
     <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;</span> <span class="n">elements</span>
     <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">String</span><span class="o">&gt;&gt;</span> <span class="n">element_fields</span>
     <span class="c1"># whether the functions of the next Placed take the indices of those too</span>
@@ -739,6 +740,13 @@ is the base.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">steps_type</span><span class="p">(</span><span class="n">type</span> <span class="nc">P</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">type</span>
 </pre></div>
 </div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Q</span><span class="o">&gt;</span> <span class="n">only_field_of</span><span class="p">(</span><span class="nc">Q</span> <span class="n">selector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">StringLiteral</span>
+</pre></div>
+</div>
+<p>The name of the one field that a selector names, and “” when it does not name
+exactly one.</p>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Q</span><span class="o">&gt;</span> <span class="n">field_step</span><span class="p">(</span><span class="nc">Q</span> <span class="n">selector</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">location</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">StringLiteral</span>

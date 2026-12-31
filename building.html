@@ -74,6 +74,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#test-the-language-server">Test the language server</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#build-the-language-server-for-web-pages">Build the language server for web pages</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#run-the-compiler">Run the compiler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#package-for-python">Package for Python</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#running-benchmarks">Running benchmarks</a></li>
@@ -137,10 +138,12 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 </pre></div>
 </div>
 <p>On macOS, add <code class="docutils literal notranslate"><span class="pre">--no-use-lld</span></code>. The script configures, builds, tests and installs RLC. The installed compiler is <code class="docutils literal notranslate"><span class="pre">rlc-release/install/bin/rlc</span></code>.</p>
+<p>On macOS, LLVM and RLC are built to run on macOS 11 and later. An LLVM that was built before, or that is passed with <code class="docutils literal notranslate"><span class="pre">--llvm-dir</span></code>, keeps its own minimum version. To build it again, delete <code class="docutils literal notranslate"><span class="pre">llvm-release</span></code>, <code class="docutils literal notranslate"><span class="pre">llvm-install-release</span></code> and <code class="docutils literal notranslate"><span class="pre">rlc-release</span></code>.</p>
 <ul class="simple">
 <li><p>Omit <code class="docutils literal notranslate"><span class="pre">--no-debug-rlc</span></code> to also build <code class="docutils literal notranslate"><span class="pre">rlc-debug</span></code>. Keep <code class="docutils literal notranslate"><span class="pre">--no-debug-llvm</span></code> to use release LLVM for both compilers.</p></li>
 <li><p>Omit both flags to build debug and release versions of LLVM and RLC.</p></li>
 <li><p>Pass <code class="docutils literal notranslate"><span class="pre">--llvm-dir</span> <span class="pre">/path/to/llvm-install</span></code> to reuse a compatible LLVM installation containing Clang and MLIR. See <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">rlc/build.py</span> <span class="pre">--help</span></code> for linkage and compiler options.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">--no-wasm-lsp</span></code> to skip the <a class="reference internal" href="#build-the-language-server-for-web-pages">language server for web pages</a>, with the emscripten and the parts of LLVM that only it needs.</p></li>
 </ul>
 </section>
 <section id="rebuild-and-run-tests">
@@ -187,6 +190,26 @@ position, as in <code class="docutils literal notranslate"><span class="pre">^</
 not part of the program. The tests are in <code class="docutils literal notranslate"><span class="pre">tool/rlc/test/lsp</span></code>.</p>
 </section>
 </section>
+<section id="build-the-language-server-for-web-pages">
+<h2>Build the language server for web pages<a class="headerlink" href="#build-the-language-server-for-web-pages" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">build.py</span></code> also compiles <code class="docutils literal notranslate"><span class="pre">rlc-lsp</span></code> to WebAssembly, so that an editor in a web page can use it without a server. The result is <code class="docutils literal notranslate"><span class="pre">rlc-lsp.js</span></code> and <code class="docutils literal notranslate"><span class="pre">rlc-lsp.wasm</span></code> in <code class="docutils literal notranslate"><span class="pre">rlc-wasm/install/lib/rlc/wasm</span></code>. The standard library is embedded in them.</p>
+<p>It uses the <code class="docutils literal notranslate"><span class="pre">emcmake</span></code> in <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, or else installs emscripten in <code class="docutils literal notranslate"><span class="pre">emsdk</span></code>. LLVM must be compiled to WebAssembly too, but only about 500 files of it, since the language server has no code generators. They are built in <code class="docutils literal notranslate"><span class="pre">llvm-wasm</span></code> and the language server in <code class="docutils literal notranslate"><span class="pre">rlc-wasm</span></code>. With <code class="docutils literal notranslate"><span class="pre">--llvm-dir</span></code>, the sources of LLVM are downloaded for this.</p>
+<p>After editing sources, rebuild and test it with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ninja<span class="w"> </span>-C<span class="w"> </span>rlc-release<span class="w"> </span>install
+ninja<span class="w"> </span>-C<span class="w"> </span>rlc-wasm<span class="w"> </span>install<span class="w"> </span><span class="nb">test</span>
+</pre></div>
+</div>
+<p>To configure it by hand, run <code class="docutils literal notranslate"><span class="pre">emcmake</span> <span class="pre">cmake</span></code> with <code class="docutils literal notranslate"><span class="pre">-DRLC_WASM_LSP=ON</span></code>, <code class="docutils literal notranslate"><span class="pre">LLVM_DIR</span></code> and <code class="docutils literal notranslate"><span class="pre">MLIR_DIR</span></code> in <code class="docutils literal notranslate"><span class="pre">llvm-wasm</span></code>, and <code class="docutils literal notranslate"><span class="pre">-DRLC_TBLGEN_EXE</span></code> set to the <code class="docutils literal notranslate"><span class="pre">rlc-tblgen</span></code> of a normal build.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rlcLsp</span></code> creates a server. Each message of the protocol is a string with a JSON object, without the header that precedes it on standard input.</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">lsp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">rlcLsp</span><span class="p">({</span><span class="w"> </span><span class="nx">onMessage</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">text</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">text</span><span class="p">))</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">lsp</span><span class="p">.</span><span class="nx">FS</span><span class="p">.</span><span class="nx">mkdirTree</span><span class="p">(</span><span class="s1">'/project'</span><span class="p">);</span>
+<span class="nx">lsp</span><span class="p">.</span><span class="nx">FS</span><span class="p">.</span><span class="nx">writeFile</span><span class="p">(</span><span class="s1">'/project/pieces.rl'</span><span class="p">,</span><span class="w"> </span><span class="nx">source</span><span class="p">);</span>
+<span class="nx">lsp</span><span class="p">.</span><span class="nx">addInclude</span><span class="p">(</span><span class="s1">'/project'</span><span class="p">);</span>
+<span class="nx">lsp</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="nx">jsonrpc</span><span class="o">:</span><span class="w"> </span><span class="s1">'2.0'</span><span class="p">,</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s1">'initialize'</span><span class="p">,</span><span class="w"> </span><span class="nx">params</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">capabilities</span><span class="o">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}));</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">send</span></code> returns after the answers have been given to <code class="docutils literal notranslate"><span class="pre">onMessage</span></code>, so run it in a worker to keep the page responsive. Documents opened with <code class="docutils literal notranslate"><span class="pre">textDocument/didOpen</span></code> need no file. Files that they import do, and are written with <code class="docutils literal notranslate"><span class="pre">FS</span></code>. <code class="docutils literal notranslate"><span class="pre">tool/rlc-lsp-wasm/test/protocol.cjs</span></code> is a complete example.</p>
+</section>
 <section id="run-the-compiler">
 <h2>Run the compiler<a class="headerlink" href="#run-the-compiler" title="Link to this heading"></a></h2>
 <p>Save the <a class="reference internal" href="language-reference.html#rlc"><span class="std std-ref">first example</span></a> as <code class="docutils literal notranslate"><span class="pre">example.rl</span></code> in the workspace. The installed compiler locates its own runtime and standard library.</p>
@@ -206,6 +229,12 @@ ls<span class="w"> </span>rlc-release/dist
 </pre></div>
 </div>
 <p>Install the wheel for your Python version and platform using <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span></code> followed by its path.</p>
+<p>The <a class="reference internal" href="#build-the-language-server-for-web-pages">language server for web pages</a> has a package of its own, <code class="docutils literal notranslate"><span class="pre">rl_language_lsp_wasm</span></code>. It has the version of the compiler, and one wheel works on every system.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ninja<span class="w"> </span>-C<span class="w"> </span>rlc-wasm<span class="w"> </span>pip_package
+ls<span class="w"> </span>rlc-wasm/dist
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">rl_language_lsp_wasm.DIRECTORY</span></code> is the directory of <code class="docutils literal notranslate"><span class="pre">rlc-lsp.js</span></code> and <code class="docutils literal notranslate"><span class="pre">rlc-lsp.wasm</span></code> once it is installed.</p>
 </section>
 <section id="running-benchmarks">
 <h2>Running benchmarks<a class="headerlink" href="#running-benchmarks" title="Link to this heading"></a></h2>

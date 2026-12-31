@@ -220,6 +220,19 @@ is the name of the widget.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget_text</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">K</span> <span class="n">widget</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
 </pre></div>
 </div>
+<p>What a widget is, for the text of the screen.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">describe_widget</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Writes it as what the current widget is.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">short_widget_name</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Not part of widget_text, which is compiled for each type of widget.</p>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">is_plain_argument</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">part</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
@@ -252,10 +265,28 @@ rules of the library.</p>
 </div>
 </div>
 <div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">place_text</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">P</span> <span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">label_step</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">P</span> <span class="n">path</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Game.board.slots[2][0]</p>
+<p>Labels the next box with the last step of a path: slots, or [2]</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">label_index_or_name</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">before</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">count</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Not part of label_step, which is compiled for each path.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">index_or_name</span><span class="p">(</span>
+    <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
+    <span class="nc">StringLiteral</span> <span class="n">name</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">before</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">count</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The last of the first <code class="docutils literal notranslate"><span class="pre">count</span></code> indices, or <code class="docutils literal notranslate"><span class="pre">name</span></code> when only those <code class="docutils literal notranslate"><span class="pre">before</span></code> it are
+known.</p>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">last_step</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">place</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
@@ -277,11 +308,6 @@ rules of the library.</p>
 </pre></div>
 </div>
 <p>The number in the field that a path names.</p>
-</div>
-<div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Paths</span><span class="p">,</span> <span class="nc">Q</span><span class="o">&gt;</span> <span class="n">number_of_field</span><span class="p">(</span><span class="nc">T</span> <span class="n">value</span><span class="p">,</span> <span class="nc">Paths</span> <span class="n">paths</span><span class="p">,</span> <span class="nc">Q</span> <span class="n">selector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
-</pre></div>
-</div>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">T</span><span class="o">&gt;</span> <span class="n">add_element_numbers</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">T</span> <span class="n">element</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">depth</span><span class="p">)</span>
