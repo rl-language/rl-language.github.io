@@ -1,0 +1,413 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>random_action &mdash; Rulebook documentation 0.3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=331064df" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="range" href="range.html" />
+    <link rel="prev" title="python" href="python.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Rulebook documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../language_tour.html">Language Tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../the_inversion_of_control_problem.html">Interactive inversion of control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Games and interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../game-interfaces.html">Show a game on screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface-widgets.html">All the widgets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface-details.html">Interfaces: the details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interface_generation.html">How an interface is generated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui_gameplay.html">UI, Controller, and Gameplay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../4hammer.html">4Hammer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../board_games.html">Board games — build Battleship</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reinforcement learning</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Build a reinforcement learning environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gym_tutorial.html">Build a Gym-style environment in Python</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools and integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../rlc.html">Compiler and tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building.html">Build and test RLC from source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interoperating.html">Interoperation with engines and languages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../language-reference.html">Rulebook language reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Standard library</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="algorithms/index.html">algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entry/index.html">What starts a game</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/index.html">math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="serialization/index.html">serialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui/index.html">User interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="action.html">action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bounded_arg.html">bounded_arg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enum_utils.html">enum_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export.html">export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hidden.html">hidden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine_learning.html">machine_learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="none.html">none</a></li>
+<li class="toctree-l2"><a class="reference internal" href="observation.html">observation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">python</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">random_action</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#constants">Constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fromrandom">FromRandom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#validatedby">ValidatedBy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#partialchoices">PartialChoices</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#functions-on-partialchoices">Functions on PartialChoices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#randomactions">RandomActions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#methods-of-randomactions">Methods of RandomActions</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#functions">Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="range.html">range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rng.html">rng</a></li>
+<li class="toctree-l2"><a class="reference internal" href="string.html">string</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Rulebook documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Standard library</a></li>
+      <li class="breadcrumb-item active">random_action</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/stdlib/random_action.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="random-action">
+<h1>random_action<a class="headerlink" href="#random-action" title="Link to this heading"></a></h1>
+<p>Finds legal actions without listing all of them. The fuzz mode <code class="docutils literal notranslate"><span class="pre">legal</span></code>, <code class="docutils literal notranslate"><span class="pre">rlc-random</span></code>
+and <code class="docutils literal notranslate"><span class="pre">--interpret=show</span></code> use it.</p>
+<p><code class="docutils literal notranslate"><span class="pre">enumerate</span></code> combines all the values of all the arguments of an action, which are
+many when one is a place on a board. A validator of the action can help: if the
+game says how to turn random bytes into an argument that it accepts, with a
+function <code class="docutils literal notranslate"><span class="pre">from_random</span></code>, the values of that argument are not listed.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">move_to</span><span class="p">(</span><a href="bounded_arg.html#bint"><span class="nc">BInt</span></a><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="o">&gt;</span> <span class="n">unit</span><span class="p">,</span> <span class="nc">Place</span> <span class="n">place</span><span class="p">)</span> <span class="p">{</span><span class="n">reach_of</span><span class="p">(</span><span class="n">board</span><span class="p">,</span> <span class="n">unit</span><span class="p">)}</span>
+
+<span class="kn">fun</span> <span class="n">from_random</span><span class="p">(</span><span class="nc">Reach</span> <span class="n">reach</span><span class="p">,</span> <span class="nc">Place</span> <span class="n">out</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">random</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">,</span> <span class="nc">Game</span> <span class="n">game</span><span class="p">):</span>
+    <span class="n">out</span><span class="p">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">reach</span><span class="p">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">parse_choice</span><span class="p">(</span><span class="n">reach</span><span class="p">.</span><span class="n">size</span><span class="p">,</span> <span class="n">random</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">enumerate_partially</span></code> then lists 30 actions <code class="docutils literal notranslate"><span class="pre">move_to</span></code>, one for each unit and all
+with the same place, and <code class="docutils literal notranslate"><span class="pre">complete_action</span></code> looks for a place for one of them.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">random_action</span>
+</pre></div>
+</div>
+<p>It also imports <a class="reference internal" href="action.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">action</span></code></span></a>, <a class="reference internal" href="algorithms/equal.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">algorithms.equal</span></code></span></a>, <a class="reference internal" href="enumeration.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enumeration</span></code></span></a>, <a class="reference internal" href="collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="serialization/print.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.print</span></code></span></a>, <a class="reference internal" href="serialization/to_byte_vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.to_byte_vector</span></code></span></a>, <a class="reference internal" href="string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>.</p>
+<p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/random_action.rl">Source</a></p>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">const</span> <span class="n">COMPLETION_TRIES</span> <span class="o">=</span> <span class="mi">8</span>
+</pre></div>
+</div>
+<p>How many times <code class="docutils literal notranslate"><span class="pre">complete_action</span></code> tries before it gives up.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">const</span> <span class="n">SAMPLES_OF_ACTION</span> <span class="o">=</span> <span class="mi">32</span>
+</pre></div>
+</div>
+<p>How many times <code class="docutils literal notranslate"><span class="pre">list_some</span></code> looks for the missing arguments of an action.</p>
+</div>
+</section>
+<section class="rl-type rl-trait" id="fromrandom">
+<h2>FromRandom<a class="headerlink" href="#fromrandom" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">Arg</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">V</span><span class="o">&gt;</span> <span class="nc">FromRandom</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">from_random</span><span class="p">(</span><span class="nc">V</span> <span class="n">validator</span><span class="p">,</span> <span class="nc">Arg</span> <span class="n">out</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">random</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A validator that can produce an argument of type <code class="docutils literal notranslate"><span class="pre">Arg</span></code> for the actions it is a
+condition of. It writes it in <code class="docutils literal notranslate"><span class="pre">out</span></code>, which should be one that it accepts, but can
+be any: <code class="docutils literal notranslate"><span class="pre">can</span> <span class="pre">apply</span></code> is always asked.</p>
+<p>The bytes are read from <code class="docutils literal notranslate"><span class="pre">index</span></code> on, as <code class="docutils literal notranslate"><span class="pre">parse_choice</span></code> does. The same bytes must
+always give the same argument, otherwise an input that found a mistake cannot be
+played again.</p>
+<p>It can read as many bytes as <code class="docutils literal notranslate"><span class="pre">max_byte_size_of</span></code> returns for the argument, such as 8
+for an <code class="docutils literal notranslate"><span class="pre">Int</span></code>, and the program stops if it reads more. So <code class="docutils literal notranslate"><span class="pre">Arg</span></code> must have a maximum size:
+a <code class="docutils literal notranslate"><span class="pre">BoundedVector</span></code> is fine, and a <code class="docutils literal notranslate"><span class="pre">Vector</span></code> or a <code class="docutils literal notranslate"><span class="pre">String</span></code> is not.</p>
+</section>
+<section class="rl-type rl-trait" id="validatedby">
+<h2>ValidatedBy<a class="headerlink" href="#validatedby" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">S</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="nc">ValidatedBy</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">validators_of</span><span class="p">(</span><span class="nc">K</span> <span class="n">action</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">S</span>
+</pre></div>
+</div>
+<p>An action of a game whose validators are of type <code class="docutils literal notranslate"><span class="pre">S</span></code>. <code class="docutils literal notranslate"><span class="pre">validators_of</span></code> returns a
+different type for each action, so a template has to look for it in
+<code class="docutils literal notranslate"><span class="pre">AnyGameValidators</span></code>, which has all of them.</p>
+</section>
+<section class="rl-type rl-cls" id="partialchoices">
+<h2>PartialChoices<a class="headerlink" href="#partialchoices" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="nc">PartialChoices</span><span class="p">:</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">complete</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">incomplete</span>
+    <span class="c1"># why some of the actions are in neither, as `get_enumeration_errors` says</span>
+    <a href="string.html#id1"><span class="nc">String</span></a> <span class="n">errors</span>
+    <span class="nc">Bool</span> <span class="n">filled</span>
+</pre></div>
+</div>
+<p>What <code class="docutils literal notranslate"><span class="pre">enumerate_partially</span></code> lists for the actions that can wait together. The ones
+with nothing to look for are apart, since <code class="docutils literal notranslate"><span class="pre">can</span> <span class="pre">apply</span></code> is enough for them.</p>
+<section id="functions-on-partialchoices">
+<h3>Functions on PartialChoices<a class="headerlink" href="#functions-on-partialchoices" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Groups</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">fill_partial_choices</span><span class="p">(</span>
+    <a href="#partialchoices"><span class="nc">PartialChoices</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">choices</span><span class="p">,</span>
+    <span class="nc">Groups</span> <span class="n">groups</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">wanted</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">Any</span> <span class="n">any</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Lists the actions of the group that is at <code class="docutils literal notranslate"><span class="pre">wanted</span></code> in <code class="docutils literal notranslate"><span class="pre">groups</span></code>, which is a
+<code class="docutils literal notranslate"><span class="pre">ResumptionGameAction</span></code>.</p>
+</div>
+</section>
+</section>
+<section class="rl-type rl-cls" id="randomactions">
+<h2>RandomActions<a class="headerlink" href="#randomactions" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">Groups</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="nc">RandomActions</span>
+</pre></div>
+</div>
+<p>Picks legal actions of a game, listing as few of them as it can. <code class="docutils literal notranslate"><span class="pre">Groups</span></code> is a
+<code class="docutils literal notranslate"><span class="pre">ResumptionGameAction</span></code>, and <code class="docutils literal notranslate"><span class="pre">A</span></code> an <code class="docutils literal notranslate"><span class="pre">AnyGameAction</span></code>. The <code class="docutils literal notranslate"><span class="pre">any</span></code> of its functions is an
+<code class="docutils literal notranslate"><span class="pre">AnyGameValidators</span></code>.</p>
+<section id="methods-of-randomactions">
+<h3>Methods of RandomActions<a class="headerlink" href="#methods-of-randomactions" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">pick</span><span class="p">(</span><span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Any</span> <span class="n">any</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">random</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">,</span> <span class="nc">A</span> <span class="n">chosen</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Writes in <code class="docutils literal notranslate"><span class="pre">chosen</span></code> a legal action that the bytes pick. Each action counts once,
+however many values has an argument that a validator produces. Returns false if
+it finds none, which proves that there is none only when <code class="docutils literal notranslate"><span class="pre">misses_some</span></code> is false.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="o">&gt;</span> <span class="n">pick_from_all</span><span class="p">(</span><span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">random</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">,</span> <span class="nc">A</span> <span class="n">chosen</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>The same, but every value of every argument is listed, which can be slow.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">misses_some</span><span class="p">(</span><span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Any</span> <span class="n">any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether <code class="docutils literal notranslate"><span class="pre">pick</span></code> can miss legal actions at this place of the game.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">errors_at</span><span class="p">(</span><span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Any</span> <span class="n">any</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Why some actions of this place cannot be found, or an empty string.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">list_some</span><span class="p">(</span><span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Any</span> <span class="n">any</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">number</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends to <code class="docutils literal notranslate"><span class="pre">out</span></code> the actions of this place that can be listed, legal or not, and
+some legal ones of the others: those found by asking the validators
+<code class="docutils literal notranslate"><span class="pre">SAMPLES_OF_ACTION</span></code> times. The same <code class="docutils literal notranslate"><span class="pre">number</span></code>, which
+is not negative, gives the same ones.</p>
+</div>
+</section>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">is_incomplete</span><span class="p">(</span><span class="nc">K</span> <span class="n">action</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Any</span> <span class="n">any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether <code class="docutils literal notranslate"><span class="pre">enumerate_partially</span></code> leaves out some arguments of the action. <code class="docutils literal notranslate"><span class="pre">any</span></code> is an
+<code class="docutils literal notranslate"><span class="pre">AnyGameValidators</span></code>, here and below, and only its type matters.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">partial_enumeration_errors</span><span class="p">(</span><span class="nc">A</span> <span class="n">action</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Any</span> <span class="n">any</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>What <code class="docutils literal notranslate"><span class="pre">get_enumeration_errors</span></code> returns, without the arguments that a validator can
+produce. <code class="docutils literal notranslate"><span class="pre">action</span></code> is an <code class="docutils literal notranslate"><span class="pre">AnyGameAction</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">print_partial_enumeration_errors</span><span class="p">(</span><span class="nc">A</span> <span class="n">action</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Any</span> <span class="n">any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Prints what <code class="docutils literal notranslate"><span class="pre">partial_enumeration_errors</span></code> returns. Returns true if there was nothing to
+print.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">enumerate_partially</span><span class="p">(</span><span class="nc">K</span> <span class="n">action</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Any</span> <span class="n">any</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="o">&gt;</span> <span class="n">out</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appends to <code class="docutils literal notranslate"><span class="pre">out</span></code> the values of an action, as <code class="docutils literal notranslate"><span class="pre">enumerate</span></code> does, but with a single
+one for each argument that a validator can produce: the one it has in <code class="docutils literal notranslate"><span class="pre">action</span></code>.
+If there are none, these are all the actions.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">can_complete</span><span class="p">(</span><span class="nc">K</span> <span class="n">action</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Any</span> <span class="n">any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether the validators of the action were built. They are not when a condition
+before them is false, and then no value of the missing arguments is legal.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">complete_action</span><span class="p">(</span>
+    <span class="nc">K</span> <span class="n">action</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">Any</span> <span class="n">any</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span>
+    <span class="nc">Int</span> <span class="n">index</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Looks for values of the arguments that <code class="docutils literal notranslate"><span class="pre">enumerate_partially</span></code> left out, with which
+<code class="docutils literal notranslate"><span class="pre">action</span></code> can be applied to <code class="docutils literal notranslate"><span class="pre">game</span></code>. Returns false if it does not find them, which
+does not mean that there are none.</p>
+<p>Each try gives a value to all of them. The first reads them from the bytes, so
+that no legal action is out of reach. The others ask the validators, and the bytes
+say which one when many produce the same argument.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Groups</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">random_action</span><span class="p">(</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <a href="#randomactions"><span class="nc">RandomActions</span></a><span class="o">&lt;</span><span class="nc">Groups</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">picker</span><span class="p">,</span>
+    <span class="nc">Any</span> <span class="n">any</span><span class="p">,</span>
+    <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">random</span><span class="p">,</span>
+    <span class="nc">A</span> <span class="n">chosen</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Writes in <code class="docutils literal notranslate"><span class="pre">chosen</span></code> a legal action of a game, picked by random bytes. When the
+validators do not find any it lists all of them. Returns false if there is none.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Groups</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">actions_made_of_bytes</span><span class="p">(</span>
+    <span class="nc">Groups</span> <span class="n">groups</span><span class="p">,</span>
+    <span class="nc">A</span> <span class="n">variant</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">Any</span> <span class="n">any</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;&gt;</span>
+</pre></div>
+</div>
+<p>Returns, for each group of actions that can wait together, those that cannot be listed
+and that a validator can produce. They are what <code class="docutils literal notranslate"><span class="pre">enumerate_partially</span></code> returns.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">max_bytes_of_action</span><span class="p">(</span><span class="nc">A</span> <span class="n">action</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Any</span> <span class="n">any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>Returns the most bytes that <code class="docutils literal notranslate"><span class="pre">make_from_bytes</span></code> reads for this kind of action.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">can_make_from_bytes</span><span class="p">(</span><span class="nc">A</span> <span class="n">action</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Any</span> <span class="n">any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether <code class="docutils literal notranslate"><span class="pre">make_from_bytes</span></code> has a validator to ask in this state of the game.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="p">,</span> <span class="nc">G</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">make_from_bytes</span><span class="p">(</span><span class="nc">A</span> <span class="n">action</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Any</span> <span class="n">any</span><span class="p">,</span> <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>Asks the validators, once, for the arguments that <code class="docutils literal notranslate"><span class="pre">enumerate_partially</span></code> left out, and
+returns how many bytes they read. The action can be illegal.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="python.html" class="btn btn-neutral float-left" title="python" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="range.html" class="btn btn-neutral float-right" title="range" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Massimo Fioravanti.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

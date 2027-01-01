@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=331064df" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -21,7 +21,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="entry.show" href="show.html" />
+    <link rel="next" title="entry.fuzzing" href="fuzzing.html" />
     <link rel="prev" title="entry.fuzz_bytes" href="fuzz_bytes.html" /> 
 </head>
 
@@ -84,10 +84,13 @@
 <li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="fuzzing.html">entry.fuzzing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="show.html">entry.show</a></li>
 <li class="toctree-l3"><a class="reference internal" href="play_ui.html">entry.play_ui</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pygame.html">entry.pygame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pygame_editor.html">entry.pygame_editor</a></li>
 <li class="toctree-l3"><a class="reference internal" href="canvas.html">entry.canvas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="canvas_editor.html">entry.canvas_editor</a></li>
 <li class="toctree-l3"><a class="reference internal" href="learn.html">entry.learn</a></li>
 </ul>
 </li>
@@ -105,6 +108,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../random_action.html">random_action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
@@ -156,9 +160,12 @@ is wrong with the interface as well as with the game.</p>
     <a href="../ui/screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span>
     <span class="c1"># whether the actions can be listed</span>
     <span class="nc">Bool</span> <span class="n">can_list</span>
-    <span class="c1"># the actions of each place where the game waits</span>
+    <span class="c1"># the actions of each place where the game waits, if they can be listed</span>
     <a href="../action.html#actiongroupcache"><span class="nc">ActionGroupCache</span></a><span class="o">&lt;</span><span class="nc">Groups</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">candidates</span>
-    <span class="c1"># all the actions, with the numbers that `play_ui` gives them</span>
+    <span class="c1"># otherwise those found where the game waits now, and what finds them</span>
+    <a href="../ui/play.html#knownactions"><span class="nc">KnownActions</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">known</span>
+    <a href="../random_action.html#randomactions"><span class="nc">RandomActions</span></a><span class="o">&lt;</span><span class="nc">Groups</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">picker</span>
+    <span class="c1"># all the actions, with the numbers that `play_ui` gives them, if they can be listed</span>
     <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">numbered</span>
 </pre></div>
 </div>
@@ -207,7 +214,7 @@ change the game.</p>
 <code class="docutils literal notranslate"><span class="pre">--fuzz-print=tree</span></code>.</p>
 </div>
 <div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">step</span><span class="p">(</span><span class="nc">G</span> <span class="n">game</span><span class="p">)</span>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Any</span><span class="o">&gt;</span> <span class="n">step</span><span class="p">(</span><span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <span class="nc">Any</span> <span class="n">validators</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Plays one step.</p>
@@ -217,10 +224,11 @@ change the game.</p>
 <section id="functions">
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
 <div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><a href="fuzzing.html#playable"><span class="nc">Playable</span></a> <span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Groups</span><span class="o">&gt;</span> <span class="n">fuzz_ui</span><span class="p">(</span>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><a href="fuzzing.html#playable"><span class="nc">Playable</span></a> <span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Groups</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">fuzz_ui</span><span class="p">(</span>
     <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
     <span class="nc">A</span> <span class="n">any</span><span class="p">,</span>
     <span class="nc">Groups</span> <span class="n">groups</span><span class="p">,</span>
+    <span class="nc">Any</span> <span class="n">validators</span><span class="p">,</span>
     <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span>
     <span class="nc">Int</span> <span class="n">printed</span>
 <span class="p">)</span>
@@ -237,7 +245,7 @@ clicks it prints can be given to <code class="docutils literal notranslate"><spa
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="fuzz_bytes.html" class="btn btn-neutral float-left" title="entry.fuzz_bytes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="show.html" class="btn btn-neutral float-right" title="entry.show" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="fuzzing.html" class="btn btn-neutral float-right" title="entry.fuzzing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

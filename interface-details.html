@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=331064df" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -54,6 +54,10 @@
 <li class="toctree-l1"><a class="reference internal" href="game-interfaces.html">Show a game on screen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="interface-widgets.html">All the widgets</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Interfaces: the details</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#editing-a-running-interface">Editing a running interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jump-to-a-rule">Jump to a rule</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#start-faster">Start faster</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#chance-and-other-players">Chance and other players</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#one-screen-for-everyone">One screen for everyone</a></li>
@@ -128,7 +132,7 @@
 <p>This page is for when the <a class="reference internal" href="game-interfaces.html"><span class="std std-doc">guide</span></a> isn’t enough. You don’t need
 to read it from top to bottom.</p>
 <ul class="simple">
-<li><p><strong>Playing:</strong> <a class="reference internal" href="#start-faster">start faster</a>, <a class="reference internal" href="#chance-and-other-players">chance and other
+<li><p><strong>Playing:</strong> <a class="reference internal" href="#editing-a-running-interface">edit a running interface</a>, <a class="reference internal" href="#start-faster">start faster</a>, <a class="reference internal" href="#chance-and-other-players">chance and other
 players</a>, <a class="reference internal" href="#one-screen-for-everyone">one screen for
 everyone</a>, <a class="reference internal" href="#make-a-video">make a video</a>,
 <a class="reference internal" href="#the-browser">the browser</a></p></li>
@@ -136,9 +140,43 @@ everyone</a>, <a class="reference internal" href="#make-a-video">make a video</a
 <a class="reference internal" href="#buttons">buttons</a>, <a class="reference internal" href="#functions">functions</a>, <a class="reference internal" href="#positions">positions</a>,
 <a class="reference internal" href="#places">places</a></p></li>
 <li><p><strong>Extending:</strong> <a class="reference internal" href="#your-own-widget">your own widget</a>, <a class="reference internal" href="#report-an-error">errors</a>,
-<a class="reference internal" href="#test-an-interface-without-a-window"><span class="xref myst">tests</span></a></p></li>
+<a class="reference internal" href="game-interfaces.html#check-it-without-a-window"><span class="std std-ref">tests</span></a></p></li>
 <li><p><strong>Example:</strong> <a class="reference internal" href="#a-large-example">Space Hulk</a></p></li>
 </ul>
+<section id="editing-a-running-interface">
+<h2>Editing a running interface<a class="headerlink" href="#editing-a-running-interface" title="Link to this heading"></a></h2>
+<p>Save <code class="docutils literal notranslate"><span class="pre">game_ui.rl</span></code> or one of its imports to refresh the window while you play.
+<code class="docutils literal notranslate"><span class="pre">rlc-pygame</span></code> keeps the current game position and skips the standard library.
+With <code class="docutils literal notranslate"><span class="pre">--ui</span> <span class="pre">ui.py</span></code>, it watches only <code class="docutils literal notranslate"><span class="pre">ui.py</span></code>. If an edit fails to build or draw,
+the window keeps the previous interface and the terminal shows the error.</p>
+<p>Restart to pick up changes to game logic, native functions or data types.
+Use <code class="docutils literal notranslate"><span class="pre">--no-watch</span></code> to disable reloading. Video recording always uses one interface.</p>
+<section id="jump-to-a-rule">
+<h3>Jump to a rule<a class="headerlink" href="#jump-to-a-rule" title="Link to this heading"></a></h3>
+<p>Run <code class="docutils literal notranslate"><span class="pre">rlc-pygame</span> <span class="pre">game_ui.rl</span> <span class="pre">--editor</span></code> and hold Ctrl over a widget. The outline
+and tooltip identify the widget, its path and its source location. Ctrl+left-click
+opens the matching scene rule. Ctrl+right-click opens the event rule, preferring
+the left button, then the right button, then hover. For generated action buttons,
+both clicks open the <code class="docutils literal notranslate"><span class="pre">ActionButtons</span></code> or <code class="docutils literal notranslate"><span class="pre">LegalButtons</span></code> list that supplies the click.
+If the list cannot be located in the scene rule’s file, the editor opens the
+scene rule. Inspection clicks never play a move.</p>
+<p>For example, to open Vim in a terminal and jump to the rule, run</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">RLC_EDITOR</span><span class="o">=</span>vim<span class="w"> </span>rlc-pygame<span class="w"> </span>game_ui.rl<span class="w"> </span>--editor
+</pre></div>
+</div>
+<p>The runner checks <code class="docutils literal notranslate"><span class="pre">RLC_EDITOR</span></code>, <code class="docutils literal notranslate"><span class="pre">VISUAL</span></code> and <code class="docutils literal notranslate"><span class="pre">EDITOR</span></code> in order. Vim, Neovim,
+GVim and VS Code support line and column navigation. Other editors and the
+system default application receive the file path only.</p>
+<p>Vim and Neovim with timer and JSON support reuse the session launched by this
+game, including across UI reloads. Return to normal mode to follow a pending
+jump. Unsaved buffers remain open. After you quit Vim, the next click starts a
+new session. VS Code uses its most recently active window. The tooltip uses
+the regular UI font size and wraps long paths.</p>
+<p>Only <code class="docutils literal notranslate"><span class="pre">--editor</span></code> loads the <code class="docutils literal notranslate"><span class="pre">pygame_editor</span></code> generator with source locations.
+It works with <code class="docutils literal notranslate"><span class="pre">--no-watch</span></code> and requires RLC source rather than a prebuilt
+<code class="docutils literal notranslate"><span class="pre">--ui</span></code> file or a <code class="docutils literal notranslate"><span class="pre">--video</span></code> recording.</p>
+</section>
+</section>
 <section id="start-faster">
 <h2>Start faster<a class="headerlink" href="#start-faster" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">rlc-pygame</span> <span class="pre">game_ui.rl</span></code> compiles the game every time. To compile it only once,
@@ -237,6 +275,12 @@ This writes the interface as a JavaScript module:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rlc<span class="w"> </span>game_ui.rl<span class="w"> </span>--interpret<span class="o">=</span>canvas<span class="w"> </span>-o<span class="w"> </span>ui.mjs
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">--interpret=canvas_editor</span></code> writes the same module with the source position of
+the rules behind each widget. Set <code class="docutils literal notranslate"><span class="pre">sources</span> <span class="pre">=</span> <span class="pre">[]</span></code> on the <code class="docutils literal notranslate"><span class="pre">Context</span></code> before the first
+frame, and <code class="docutils literal notranslate"><span class="pre">sourceAt(ctx,</span> <span class="pre">[x,</span> <span class="pre">y])</span></code> of <code class="docutils literal notranslate"><span class="pre">base.mjs</span></code> answers with the scene rule of
+the innermost widget there, or with the event rule if its last argument is
+<code class="docutils literal notranslate"><span class="pre">true</span></code>. For a generated button, <code class="docutils literal notranslate"><span class="pre">list</span></code> names the <code class="docutils literal notranslate"><span class="pre">ActionButtons</span></code> or
+<code class="docutils literal notranslate"><span class="pre">LegalButtons</span></code> that it comes from, and <code class="docutils literal notranslate"><span class="pre">path</span></code> its action.</p>
 <p>The page also needs the game itself and its wrapper. <code class="docutils literal notranslate"><span class="pre">module.mjs</span></code> is the program
 compiled with emcc, <code class="docutils literal notranslate"><span class="pre">game.js</span></code> is what <code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">--javascript</span></code> writes, and <code class="docutils literal notranslate"><span class="pre">base.mjs</span></code> is
 in <code class="docutils literal notranslate"><span class="pre">stdlib/ui/canvas</span></code>.

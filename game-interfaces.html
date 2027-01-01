@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=331064df" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -812,6 +812,12 @@ little.</p></li>
 </div>
 <p>This means that a button is missing. The rolls of the dice are listed too, since
 chance makes them and not a player.</p>
+<p>It says <code class="docutils literal notranslate"><span class="pre">there</span> <span class="pre">may</span> <span class="pre">be</span> <span class="pre">others</span></code> when an argument has too many values to list, such as an <code class="docutils literal notranslate"><span class="pre">Int</span></code>,
+and its validator has <a class="reference internal" href="language_tour.html#actions-with-many-values"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">from_random</span></code></span></a>. It then
+lists some of the legal ones.</p>
+<p>A click rule that can never work is an error, here and in the window: nothing can take a
+click on a value that is shown only as text, or as a <code class="docutils literal notranslate"><span class="pre">Caption&lt;&quot;&quot;&gt;</span></code>, which has no width.
+Show it with a <code class="docutils literal notranslate"><span class="pre">Square</span></code>, a <code class="docutils literal notranslate"><span class="pre">Filled</span></code>, a <code class="docutils literal notranslate"><span class="pre">Picture</span></code> or a <code class="docutils literal notranslate"><span class="pre">Button</span></code>.</p>
 </section>
 <section id="look-for-mistakes">
 <h3>Look for mistakes<a class="headerlink" href="#look-for-mistakes" title="Link to this heading"></a></h3>
@@ -829,6 +835,11 @@ file <code class="docutils literal notranslate"><span class="pre">crash-...</spa
 </ul>
 <p>There is nothing to click also when a button is outside of the window, or when another
 one is on top of it.</p>
+<p>When an action has no click on purpose, say so in the interface:</p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">needs_no_click</span><span class="p">(</span><span class="nc">AnyGameAction</span> <span class="n">action</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">action</span> <span class="kr">is</span> <span class="nc">GameSkipToEnd</span>
+</pre></div>
+</div>
 <p>The line that starts with <code class="docutils literal notranslate"><span class="pre">#</span></code> says what is wrong. Play that game again to see its
 clicks:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./fuzz_game<span class="w"> </span>crash-FILENAME

@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=331064df" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -91,6 +91,7 @@
 <li class="toctree-l2"><a class="reference internal" href="none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="observation.html">observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random_action.html">random_action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="range.html">range</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rng.html">rng</a></li>
 <li class="toctree-l2"><a class="reference internal" href="string.html">string</a></li>
@@ -171,26 +172,32 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="entry/canvas.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.canvas</span></code></span></a></p></td>
 <td><p>The generator of the interface of a game for a browser, as JavaScript classes that draw on a canvas: <code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">GAME.rl</span> <span class="pre">--interpret=canvas</span> <span class="pre">-o</span> <span class="pre">FILE.mjs</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="entry/fuzz_bytes.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.fuzz_bytes</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="entry/canvas_editor.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.canvas_editor</span></code></span></a></p></td>
+<td><p>The canvas interface with the source positions of its rules, for an editor that opens them: <code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">GAME.rl</span> <span class="pre">--interpret=canvas_editor</span> <span class="pre">-o</span> <span class="pre">FILE.mjs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="entry/fuzz_bytes.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.fuzz_bytes</span></code></span></a></p></td>
 <td><p>The fuzz mode <code class="docutils literal notranslate"><span class="pre">bytes</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="entry/fuzz_legal.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.fuzz_legal</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="entry/fuzz_legal.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.fuzz_legal</span></code></span></a></p></td>
 <td><p>The fuzz mode <code class="docutils literal notranslate"><span class="pre">legal</span></code>, which is the default</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="entry/fuzz_ui.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.fuzz_ui</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="entry/fuzz_ui.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.fuzz_ui</span></code></span></a></p></td>
 <td><p>The fuzz mode <code class="docutils literal notranslate"><span class="pre">ui</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="entry/fuzzing.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.fuzzing</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="entry/fuzzing.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.fuzzing</span></code></span></a></p></td>
 <td><p>What the fuzz modes of <code class="docutils literal notranslate"><span class="pre">rlc</span></code> share, which are the files <code class="docutils literal notranslate"><span class="pre">entry/fuzz_*.rl</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="entry/learn.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.learn</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="entry/learn.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.learn</span></code></span></a></p></td>
 <td><p>What Python and JavaScript need of a game, to train on it and to show it</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="entry/play_ui.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.play_ui</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="entry/play_ui.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.play_ui</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">GAME.rl</span> <span class="pre">--interpret=play_ui</span></code> plays a game through its interface, as text</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="entry/pygame.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.pygame</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="entry/pygame.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.pygame</span></code></span></a></p></td>
 <td><p>The generator that <code class="docutils literal notranslate"><span class="pre">rlc-pygame</span></code> runs, which writes the interface of a game as Python classes for pygame: <code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">GAME.rl</span> <span class="pre">--interpret=pygame</span> <span class="pre">-o</span> <span class="pre">FILE.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="entry/pygame_editor.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.pygame_editor</span></code></span></a></p></td>
+<td><p>The pygame interface with source positions for rlc-pygame –editor</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="entry/show.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.show</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">rlc</span> <span class="pre">GAME.rl</span> <span class="pre">--interpret=show</span></code> prints the first screen of the interface of a game as text, with what each click does</p></td>
@@ -222,85 +229,88 @@
 <tr class="row-even"><td><p><a class="reference internal" href="python.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">python</span></code></span></a></p></td>
 <td><p>Calls from Rulebook to Python, for programs that Python loads</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="range.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">range</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="random_action.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">random_action</span></code></span></a></p></td>
+<td><p>Finds legal actions without listing all of them</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="range.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">range</span></code></span></a></p></td>
 <td><p>Loops over numbers</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="rng.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">rng</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="rng.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">rng</span></code></span></a></p></td>
 <td><p>Random numbers</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="serialization/print.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.print</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="serialization/print.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.print</span></code></span></a></p></td>
 <td><p>Printing to the standard output</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="serialization/to_byte_vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.to_byte_vector</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="serialization/to_byte_vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.to_byte_vector</span></code></span></a></p></td>
 <td><p>How values are written as bytes and read back</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a></p></td>
 <td><p>Strings, and how values are written as text and read back</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ui/call_now.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.call_now</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/call_now.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.call_now</span></code></span></a></p></td>
 <td><p>Calls the functions that a scene names, for <code class="docutils literal notranslate"><span class="pre">ui.show</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ui/clicks.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.clicks</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/clicks.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.clicks</span></code></span></a></p></td>
 <td><p>Checks the clicks of the events of a widget, and writes what they do</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ui/drawable.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.drawable</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/drawable.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.drawable</span></code></span></a></p></td>
 <td><p>What you can draw: texts, boards, pictures, buttons and animations</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ui/emit_actions.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_actions</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/emit_actions.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_actions</span></code></span></a></p></td>
 <td><p>What the widgets made from actions write: buttons, and the targets of ActionSpots</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ui/emit_animations.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_animations</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/emit_animations.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_animations</span></code></span></a></p></td>
 <td><p>What the widgets of animations write</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ui/emit_parts.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_parts</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/emit_parts.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_parts</span></code></span></a></p></td>
 <td><p>What the widgets that arrange others write: rows and columns, fields, collections, and those that show something part of the time</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ui/emit_shown.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_shown</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/emit_shown.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emit_shown</span></code></span></a></p></td>
 <td><p>What the widgets that show a single value write: texts, shapes and pictures</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ui/emittable.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emittable</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/emittable.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emittable</span></code></span></a></p></td>
 <td><p>Goes through the scene of a game and writes a class for each distinct widget</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ui/emitter.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emitter</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/emitter.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.emitter</span></code></span></a></p></td>
 <td><p>The source of an interface while it is written: a class for each distinct widget, in Python for pygame or in JavaScript for a browser</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ui/event.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.event</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/event.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.event</span></code></span></a></p></td>
 <td><p>What happens when you click something, or move the mouse over it</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ui/interface.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.interface</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/interface.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.interface</span></code></span></a></p></td>
 <td><p>The source of the interface of a game, in Python for pygame or in JavaScript for a browser</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ui/pending_events.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.pending_events</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/pending_events.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.pending_events</span></code></span></a></p></td>
 <td><p>Which widget takes the clicks of a rule of <code class="docutils literal notranslate"><span class="pre">simulation_events</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ui/play.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.play</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/play.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.play</span></code></span></a></p></td>
 <td><p>Plays a game through its interface without a window: what is on the screen, what can be done, and what a click does</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ui/scene.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.scene</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/scene.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.scene</span></code></span></a></p></td>
 <td><p>Draws a game in a window or in a browser</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ui/screen.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.screen</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/screen.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.screen</span></code></span></a></p></td>
 <td><p>What one player sees of a game, and what they can click</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ui/screen_layout.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.screen_layout</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/screen_layout.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.screen_layout</span></code></span></a></p></td>
 <td><p>Where everything on the screen goes</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ui/show.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.show</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/show.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.show</span></code></span></a></p></td>
 <td><p>Shows a game on a <code class="docutils literal notranslate"><span class="pre">Screen</span></code>: what is there, where it is, and what can be clicked</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ui/signatures.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.signatures</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/signatures.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.signatures</span></code></span></a></p></td>
 <td><p>What the functions that a scene names take and return</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ui/targets.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.targets</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/targets.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.targets</span></code></span></a></p></td>
 <td><p>What a click does now, for <code class="docutils literal notranslate"><span class="pre">ui.show</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ui/theme.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.theme</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/theme.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.theme</span></code></span></a></p></td>
 <td><p>Colors, sizes and fonts</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ui/ui_value.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.ui_value</span></code></span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui/ui_value.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.ui_value</span></code></span></a></p></td>
 <td><p>The numbers that a click passes to an action, such as the position of the square that was clicked</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ui/values.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.values</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ui/values.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.values</span></code></span></a></p></td>
 <td><p>The values that a type of the game can have, as an interface shows them and gives them to actions</p></td>
 </tr>
 </tbody>

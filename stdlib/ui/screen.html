@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=331064df" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -21,7 +21,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="ui.show" href="show.html" />
+    <link rel="next" title="ui.screen_layout" href="screen_layout.html" />
     <link rel="prev" title="ui.play" href="play.html" /> 
 </head>
 
@@ -116,6 +116,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="screen_layout.html">ui.screen_layout</a></li>
 <li class="toctree-l3"><a class="reference internal" href="show.html">ui.show</a></li>
 <li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
 </ul>
@@ -131,6 +132,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../random_action.html">random_action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
@@ -172,7 +174,7 @@ it from the keyboard. The fuzz mode <code class="docutils literal notranslate"><
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">screen</span>
 </pre></div>
 </div>
-<p>It also imports <a class="reference internal" href="../string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>, <a class="reference internal" href="../serialization/print.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.print</span></code></span></a>, <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="screen_layout.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.screen_layout</span></code></span></a>.</p>
+<p>It also imports <a class="reference internal" href="../string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>, <a class="reference internal" href="../serialization/print.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.print</span></code></span></a>, <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="screen_layout.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.screen_layout</span></code></span></a>, <a class="reference internal" href="values.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.values</span></code></span></a>.</p>
 <p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/ui/screen.rl">Source</a></p>
 <section id="constants">
 <h2>Constants<a class="headerlink" href="#constants" title="Link to this heading"></a></h2>
@@ -636,6 +638,19 @@ is legal. They take a single line:</p>
 <div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">0</span><span class="p">..</span><span class="mi">12</span><span class="p">]:</span> <a href="drawable.html#switch"><span class="nc">Switch</span></a> <span class="o">&gt;</span> <a href="drawable.html#square"><span class="nc">Square</span></a> <span class="n">gray</span>  <span class="mi">8</span><span class="p">,</span><span class="mi">8</span> <span class="n">to</span> <span class="mi">844</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span> <span class="n">each</span> <span class="n">64x64</span>    <span class="n">targets</span> <span class="mi">0</span><span class="p">..</span><span class="mi">12</span> <span class="p">(</span><span class="n">not</span> <span class="n">legal</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>A mark breaks a run of identical cells in the screen description.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="EqualLines before" src="../../_images/EqualLines_before.png" /></p></td>
+<td><p><img alt="EqualLines after" src="../../_images/EqualLines_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <section id="methods-of-equallines">
 <h3>Methods of EqualLines<a class="headerlink" href="#methods-of-equallines" title="Link to this heading"></a></h3>
 <div class="rl-entry docutils container">
@@ -659,12 +674,6 @@ is legal. They take a single line:</p>
 </pre></div>
 </div>
 <p>Returns a number that is known.</p>
-</div>
-<div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">same_text</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">a</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">b</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
-</pre></div>
-</div>
-<p>Whether two texts are the same.</p>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">count_types</span><span class="p">(</span><span class="nc">A</span> <span class="n">any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
@@ -692,7 +701,7 @@ is legal. They take a single line:</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="play.html" class="btn btn-neutral float-left" title="ui.play" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="show.html" class="btn btn-neutral float-right" title="ui.show" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="screen_layout.html" class="btn btn-neutral float-right" title="ui.screen_layout" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

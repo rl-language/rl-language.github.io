@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=331064df" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -114,7 +114,10 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#action-functions">Action Functions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#frm-and-ctx-qualifiers">Frm and Ctx Qualifiers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#action-statements">Action Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#action-statements">Action Statements</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#validators">Validators</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#actions-statements">Actions Statements</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#subaction-statements">Subaction Statements</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#forwarding-context">Forwarding context</a><ul>
@@ -232,30 +235,34 @@
 </li>
 <li><p><a class="reference internal" href="#action-functions" id="id36">Action Functions</a></p></li>
 <li><p><a class="reference internal" href="#frm-and-ctx-qualifiers" id="id37">Frm and Ctx Qualifiers</a></p></li>
-<li><p><a class="reference internal" href="#action-statements" id="id38">Action Statements</a></p></li>
-<li><p><a class="reference internal" href="#actions-statements" id="id39">Actions Statements</a></p></li>
-<li><p><a class="reference internal" href="#subaction-statements" id="id40">Subaction Statements</a></p></li>
-<li><p><a class="reference internal" href="#forwarding-context" id="id41">Forwarding context</a></p>
+<li><p><a class="reference internal" href="#action-statements" id="id38">Action Statements</a></p>
 <ul>
-<li><p><a class="reference internal" href="#alternative-subaction-statement" id="id42">Alternative subaction statement</a></p></li>
-<li><p><a class="reference internal" href="#subaction-statements-on-multiple-values" id="id43">Subaction statements on multiple values</a></p></li>
+<li><p><a class="reference internal" href="#validators" id="id39">Validators</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#context-variables-in-subaction-statements" id="id44">Context Variables in Subaction Statements</a></p></li>
-<li><p><a class="reference internal" href="#return-statements" id="id45">Return Statements</a></p></li>
-<li><p><a class="reference internal" href="#if-statements" id="id46">If Statements</a></p></li>
-<li><p><a class="reference internal" href="#while-statements" id="id47">While Statements</a></p>
+<li><p><a class="reference internal" href="#actions-statements" id="id40">Actions Statements</a></p></li>
+<li><p><a class="reference internal" href="#subaction-statements" id="id41">Subaction Statements</a></p></li>
+<li><p><a class="reference internal" href="#forwarding-context" id="id42">Forwarding context</a></p>
 <ul>
-<li><p><a class="reference internal" href="#break-statements" id="id48">Break Statements</a></p></li>
-<li><p><a class="reference internal" href="#continue-statements" id="id49">Continue Statements</a></p></li>
+<li><p><a class="reference internal" href="#alternative-subaction-statement" id="id43">Alternative subaction statement</a></p></li>
+<li><p><a class="reference internal" href="#subaction-statements-on-multiple-values" id="id44">Subaction statements on multiple values</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#using-statements" id="id50">Using Statements</a></p></li>
-<li><p><a class="reference internal" href="#declaration-statements" id="id51">Declaration Statements</a></p></li>
-<li><p><a class="reference internal" href="#reference-declaration-statements" id="id52">Reference Declaration Statements</a></p></li>
-<li><p><a class="reference internal" href="#frame-declaration-statements" id="id53">Frame Declaration Statements</a></p></li>
-<li><p><a class="reference internal" href="#destruction-of-local-variables" id="id54">Destruction of Local Variables</a></p></li>
-<li><p><a class="reference internal" href="#call-expressions" id="id55">Call Expressions</a></p></li>
+<li><p><a class="reference internal" href="#context-variables-in-subaction-statements" id="id45">Context Variables in Subaction Statements</a></p></li>
+<li><p><a class="reference internal" href="#return-statements" id="id46">Return Statements</a></p></li>
+<li><p><a class="reference internal" href="#if-statements" id="id47">If Statements</a></p></li>
+<li><p><a class="reference internal" href="#while-statements" id="id48">While Statements</a></p>
+<ul>
+<li><p><a class="reference internal" href="#break-statements" id="id49">Break Statements</a></p></li>
+<li><p><a class="reference internal" href="#continue-statements" id="id50">Continue Statements</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#using-statements" id="id51">Using Statements</a></p></li>
+<li><p><a class="reference internal" href="#declaration-statements" id="id52">Declaration Statements</a></p></li>
+<li><p><a class="reference internal" href="#reference-declaration-statements" id="id53">Reference Declaration Statements</a></p></li>
+<li><p><a class="reference internal" href="#frame-declaration-statements" id="id54">Frame Declaration Statements</a></p></li>
+<li><p><a class="reference internal" href="#destruction-of-local-variables" id="id55">Destruction of Local Variables</a></p></li>
+<li><p><a class="reference internal" href="#call-expressions" id="id56">Call Expressions</a></p></li>
 </ul>
 </li>
 </ul>
@@ -1447,9 +1454,58 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
     <span class="n">print</span><span class="p">(</span><span class="n">can</span> <span class="n">state</span><span class="p">.</span><span class="n">callme</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>  <span class="c1"># true</span>
 </pre></div>
 </div>
+<section id="validators">
+<h4><a class="toc-backref" href="#id39" role="doc-backlink">Validators</a><a class="headerlink" href="#validators" title="Link to this heading"></a></h4>
+<p>A condition of an action statement can also be a value of another type, called a validator. It holds when a function <code class="docutils literal notranslate"><span class="pre">is_valid</span></code> accepts the arguments of the action. A tool that looks for legal arguments can use the validator, instead of trying each value they can have.</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">serialization</span><span class="p">.</span><span class="n">print</span>
+<span class="kn">import</span> <span class="n">action</span>
+
+<span class="kn">cls</span> <span class="nc">Reach</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">start</span>
+    <span class="nc">Int</span> <span class="n">steps</span>
+
+<span class="kn">fun</span> <span class="n">is_valid</span><span class="p">(</span><span class="nc">Reach</span> <span class="n">reach</span><span class="p">,</span> <span class="nc">Walk</span> <span class="n">frame</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">cell</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">cell</span> <span class="o">&gt;</span> <span class="n">reach</span><span class="p">.</span><span class="n">start</span> <span class="o">and</span> <span class="n">cell</span> <span class="o">&lt;=</span> <span class="n">reach</span><span class="p">.</span><span class="n">start</span> <span class="o">+</span> <span class="n">reach</span><span class="p">.</span><span class="n">steps</span>
+
+<span class="kn">fun</span> <span class="n">reach_of</span><span class="p">(</span><span class="nc">Int</span> <span class="n">start</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">steps</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Reach</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">result</span> <span class="p">:</span> <span class="nc">Reach</span>
+    <span class="n">result</span><span class="p">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">start</span>
+    <span class="n">result</span><span class="p">.</span><span class="n">steps</span> <span class="o">=</span> <span class="n">steps</span>
+    <span class="kr">return</span> <span class="n">result</span>
+
+<span class="p">@</span><span class="n">classes</span>
+<span class="kn">act</span> <span class="n">walk</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Walk</span><span class="p">:</span>
+    <span class="kn">frm</span> <span class="n">position</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="kr">while</span> <span class="n">position</span> <span class="o">!=</span> <span class="mi">10</span><span class="p">:</span>
+        <span class="kn">act</span> <span class="n">move_to</span><span class="p">(</span><span class="nc">Int</span> <span class="n">cell</span><span class="p">)</span> <span class="p">{</span><span class="n">position</span> <span class="o">!=</span> <span class="mi">9</span><span class="p">,</span> <span class="n">reach_of</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="mi">3</span><span class="p">)}</span>
+        <span class="n">position</span> <span class="o">=</span> <span class="n">cell</span>
+
+<span class="kn">fun</span> <span class="n">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">state</span> <span class="o">=</span> <span class="n">walk</span><span class="p">()</span>
+    <span class="n">print</span><span class="p">(</span><span class="n">can</span> <span class="n">state</span><span class="p">.</span><span class="n">move_to</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>  <span class="c1"># false</span>
+    <span class="n">print</span><span class="p">(</span><span class="n">can</span> <span class="n">state</span><span class="p">.</span><span class="n">move_to</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>  <span class="c1"># true</span>
+
+    <span class="kr">let</span> <span class="n">action</span> <span class="p">:</span> <span class="nc">WalkMoveTo</span>
+    <span class="kr">let</span> <span class="n">validators</span> <span class="o">=</span> <span class="n">validators_of</span><span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+    <span class="kr">let</span> <span class="n">reach</span> <span class="o">=</span> <span class="n">validators</span><span class="p">.</span><span class="n">first</span>
+    <span class="kr">if</span> <span class="n">reach</span> <span class="kr">is</span> <span class="nc">Reach</span><span class="p">:</span>
+        <span class="n">print</span><span class="p">(</span><span class="n">reach</span><span class="p">.</span><span class="n">steps</span><span class="p">)</span>  <span class="c1"># 3</span>
+    <span class="kr">return</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">is_valid</span></code> receives the validator, the frame of the action function that declares the action, the <code class="docutils literal notranslate"><span class="pre">ctx</span></code> variables of that action function, and the arguments of the action. It can be a template of the frame, to serve many action functions. It is an error if there is none for the type of the validator.</p>
+<p>An action function with <code class="docutils literal notranslate"><span class="pre">&#64;classes</span></code> has the function <code class="docutils literal notranslate"><span class="pre">validators_of</span></code>, which takes an action and what <code class="docutils literal notranslate"><span class="pre">can</span> <span class="pre">apply</span></code> takes after it, and returns the validators of that action. They are the ones of the action function that declares the action, also when it is reached by a <code class="docutils literal notranslate"><span class="pre">subaction</span></code>. They are in a class named after both, such as <code class="docutils literal notranslate"><span class="pre">WalkMoveToValidators</span></code>, with the fields <code class="docutils literal notranslate"><span class="pre">first</span></code>, <code class="docutils literal notranslate"><span class="pre">second</span></code>, up to <code class="docutils literal notranslate"><span class="pre">tenth</span></code>, and then <code class="docutils literal notranslate"><span class="pre">validator_11</span></code>. The type of each field is an alternative, as <code class="docutils literal notranslate"><span class="pre">Bool</span> <span class="pre">|</span> <span class="pre">Reach</span></code>: it holds <code class="docutils literal notranslate"><span class="pre">false</span></code> when the action cannot be made now, or when a condition written before the first validator is false. Conditions written after a validator do not matter to <code class="docutils literal notranslate"><span class="pre">validators_of</span></code>, so a condition that reads the arguments being looked for goes after it.</p>
+<ul class="simple">
+<li><p>The type is an alternative, such as <code class="docutils literal notranslate"><span class="pre">AnyWalkMoveToValidators</span></code>, when many frames used by a <code class="docutils literal notranslate"><span class="pre">subaction</span></code> give validators to the same action.</p></li>
+<li><p>It is the empty class <code class="docutils literal notranslate"><span class="pre">WalkNoValidators</span></code> when the action has no validators.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">validators_of</span></code> also takes an <code class="docutils literal notranslate"><span class="pre">AnyWalkAction</span></code>. It returns a <code class="docutils literal notranslate"><span class="pre">ResumptionWalkValidators</span></code>, an alternative with one member for each group of actions, in the order of <code class="docutils literal notranslate"><span class="pre">ResumptionWalkAction</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AnyWalkValidators</span></code> is an alternative of all the types that it can return for one action.</p></li>
+</ul>
+<p>The fuzzer uses a validator to find arguments when there is a function <code class="docutils literal notranslate"><span class="pre">from_random</span></code> for it, which can read at most as many bytes as the argument takes when it is saved. See <a class="reference internal" href="language_tour.html#actions-with-many-values"><span class="std std-ref">the language tour</span></a>.</p>
+</section>
 </section>
 <section id="actions-statements">
-<h3><a class="toc-backref" href="#id39" role="doc-backlink">Actions Statements</a><a class="headerlink" href="#actions-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id40" role="doc-backlink">Actions Statements</a><a class="headerlink" href="#actions-statements" title="Link to this heading"></a></h3>
 <p>Actions statements are used to express alternative actions, meaning actions that can be performed in any order. For example:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">vending_machine</span><span class="p">(</span><span class="kn">frm</span> <span class="nc">Int</span> <span class="n">target_cost</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">VendingMachine</span><span class="p">:</span>
     <span class="kr">while</span> <span class="n">target_cost</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
@@ -1470,7 +1526,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 </section>
 <section id="subaction-statements">
-<h3><a class="toc-backref" href="#id40" role="doc-backlink">Subaction Statements</a><a class="headerlink" href="#subaction-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id41" role="doc-backlink">Subaction Statements</a><a class="headerlink" href="#subaction-statements" title="Link to this heading"></a></h3>
 <p>Subaction statements allow for the composition of actions. Just like regular functions can call other functions, subaction statements specify that the computation of the current action function must be suspended until the user invokes an action of the specified subaction. For example:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">vending_machine</span><span class="p">(</span><span class="kn">frm</span> <span class="nc">Int</span> <span class="n">target_cost</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">VendingMachine</span><span class="p">:</span>
     <span class="kr">while</span> <span class="n">target_cost</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
@@ -1498,7 +1554,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 <p>The outer action exposes the first machine’s choices until that machine finishes. The next call then goes to the second machine. Its initial cost is marked <code class="docutils literal notranslate"><span class="pre">frm</span></code> because it is needed after the first machine has suspended execution.</p>
 </section>
 <section id="forwarding-context">
-<h3><a class="toc-backref" href="#id41" role="doc-backlink">Forwarding context</a><a class="headerlink" href="#forwarding-context" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id42" role="doc-backlink">Forwarding context</a><a class="headerlink" href="#forwarding-context" title="Link to this heading"></a></h3>
 <p>Use <code class="docutils literal notranslate"><span class="pre">subaction*(first)</span></code> to pass a context argument to each resumed action. Both machines below draw from the same balance.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">vending_machine</span><span class="p">(</span><span class="kn">ctx</span> <span class="nc">Int</span> <span class="n">target_cost</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">VendingMachine</span><span class="p">:</span>
     <span class="kr">while</span> <span class="n">target_cost</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
@@ -1525,7 +1581,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 <p>After two five-unit coins, <code class="docutils literal notranslate"><span class="pre">first</span></code> is zero. The second machine starts with that balance and immediately finishes. The caller only supplies the coins. The outer action passes its stored balance to each inner action.</p>
 <section id="alternative-subaction-statement">
-<h4><a class="toc-backref" href="#id42" role="doc-backlink">Alternative subaction statement</a><a class="headerlink" href="#alternative-subaction-statement" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id43" role="doc-backlink">Alternative subaction statement</a><a class="headerlink" href="#alternative-subaction-statement" title="Link to this heading"></a></h4>
 <p>An alternative can hold one of several action frames. Here the first decision selects a game. Only that game’s actions are then available.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">tic_tac_toe</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">TicTacToe</span><span class="p">:</span>
     <span class="kn">act</span> <span class="n">mark</span><span class="p">()</span>
@@ -1553,7 +1609,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 </section>
 <section id="subaction-statements-on-multiple-values">
-<h4><a class="toc-backref" href="#id43" role="doc-backlink">Subaction statements on multiple values</a><a class="headerlink" href="#subaction-statements-on-multiple-values" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id44" role="doc-backlink">Subaction statements on multiple values</a><a class="headerlink" href="#subaction-statements-on-multiple-values" title="Link to this heading"></a></h4>
 <p>To let the caller advance either game, keep both frames and list them in one <code class="docutils literal notranslate"><span class="pre">subaction*</span></code> statement. The outer action waits until both games finish.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">tic_tac_toe</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">TicTacToe</span><span class="p">:</span>
     <span class="kn">act</span> <span class="n">mark</span><span class="p">()</span>
@@ -1577,10 +1633,11 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
     <span class="kr">return</span> <span class="mi">1</span>
 </pre></div>
 </div>
+<p>The frames must have different types. Two frames of the same type wait for the same actions, so <code class="docutils literal notranslate"><span class="pre">state.move()</span></code> would not tell which one to advance. Listing them is an error.</p>
 </section>
 </section>
 <section id="context-variables-in-subaction-statements">
-<h3><a class="toc-backref" href="#id44" role="doc-backlink">Context Variables in Subaction Statements</a><a class="headerlink" href="#context-variables-in-subaction-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id45" role="doc-backlink">Context Variables in Subaction Statements</a><a class="headerlink" href="#context-variables-in-subaction-statements" title="Link to this heading"></a></h3>
 <p>Use <code class="docutils literal notranslate"><span class="pre">subaction</span></code> without the star to forward a single step. This example alternates between two independent balances. The outer frame keeps each machine and its balance across calls.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">act</span> <span class="n">vending_machine</span><span class="p">(</span><span class="kn">ctx</span> <span class="nc">Int</span> <span class="n">target_cost</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">VendingMachine</span><span class="p">:</span>
     <span class="kr">while</span> <span class="n">target_cost</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -1608,7 +1665,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 </section>
 <section id="return-statements">
-<h3><a class="toc-backref" href="#id45" role="doc-backlink">Return Statements</a><a class="headerlink" href="#return-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id46" role="doc-backlink">Return Statements</a><a class="headerlink" href="#return-statements" title="Link to this heading"></a></h3>
 <p>Functions with a return type must include at least one return statement, and such a return statement must have an expression, as shown in the following snippet:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">sum</span><span class="p">(</span><span class="nc">Int</span> <span class="n">first</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">second</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
   <span class="kr">return</span> <span class="n">first</span> <span class="o">+</span> <span class="n">second</span>
@@ -1617,7 +1674,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 <p>The expression in the return statement must have the same type as the function signature. When a return statement is encountered, the execution of the function immediately terminates, and statements that follow the return statement are not executed.</p>
 </section>
 <section id="if-statements">
-<h3><a class="toc-backref" href="#id46" role="doc-backlink">If Statements</a><a class="headerlink" href="#if-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id47" role="doc-backlink">If Statements</a><a class="headerlink" href="#if-statements" title="Link to this heading"></a></h3>
 <p>If statements can either include an else-branch or not. Here is the syntax for if statements without an else-branch:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">if</span> <span class="n">bool_returning_expression</span><span class="p">():</span>
   <span class="n">some_call1</span><span class="p">()</span>
@@ -1637,7 +1694,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 <p>The else-branch is executed only if the true-branch is not.</p>
 </section>
 <section id="while-statements">
-<h3><a class="toc-backref" href="#id47" role="doc-backlink">While Statements</a><a class="headerlink" href="#while-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id48" role="doc-backlink">While Statements</a><a class="headerlink" href="#while-statements" title="Link to this heading"></a></h3>
 <p>While statements follow this syntax:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">while</span> <span class="n">bool_returning_expression</span><span class="p">():</span>
     <span class="n">call1</span><span class="p">()</span>
@@ -1647,7 +1704,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 <p>The body of the while loop keeps being executed until the condition expression (<code class="docutils literal notranslate"><span class="pre">bool_returning_expression</span></code> in the example) evaluates to false.</p>
 <section id="break-statements">
-<h4><a class="toc-backref" href="#id48" role="doc-backlink">Break Statements</a><a class="headerlink" href="#break-statements" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id49" role="doc-backlink">Break Statements</a><a class="headerlink" href="#break-statements" title="Link to this heading"></a></h4>
 <p>When a break statement is encountered, control flow jumps to the statement following the nearest while statement. For example, the following code prints <code class="docutils literal notranslate"><span class="pre">1</span></code> but not <code class="docutils literal notranslate"><span class="pre">0</span></code>:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">let</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="kr">while</span> <span class="n">x</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
@@ -1661,7 +1718,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 </section>
 <section id="continue-statements">
-<h4><a class="toc-backref" href="#id49" role="doc-backlink">Continue Statements</a><a class="headerlink" href="#continue-statements" title="Link to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id50" role="doc-backlink">Continue Statements</a><a class="headerlink" href="#continue-statements" title="Link to this heading"></a></h4>
 <p>When a continue statement is encountered, control flow jumps to the statement following the nearest while statement. For example, the following code prints <code class="docutils literal notranslate"><span class="pre">2</span></code> but not <code class="docutils literal notranslate"><span class="pre">1</span></code>:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">let</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="kr">while</span> <span class="n">x</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
@@ -1676,7 +1733,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </section>
 </section>
 <section id="using-statements">
-<h3><a class="toc-backref" href="#id50" role="doc-backlink">Using Statements</a><a class="headerlink" href="#using-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id51" role="doc-backlink">Using Statements</a><a class="headerlink" href="#using-statements" title="Link to this heading"></a></h3>
 <p>Type aliases can be introduced with the use of alias statements. For example:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Int</span><span class="p">:</span>
     <span class="kr">using</span> <span class="nc">T</span> <span class="o">=</span> <span class="n">type</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
@@ -1693,7 +1750,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 </div>
 </section>
 <section id="declaration-statements">
-<h3><a class="toc-backref" href="#id51" role="doc-backlink">Declaration Statements</a><a class="headerlink" href="#declaration-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id52" role="doc-backlink">Declaration Statements</a><a class="headerlink" href="#declaration-statements" title="Link to this heading"></a></h3>
 <p>In RL, there are two flavors of declaration statements and three types of storage qualifiers. The simplest declaration statement is an assign declaration statement, in the form:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kr">let</span> <span class="n">x</span> <span class="o">=</span> <span class="n">exp</span><span class="p">()</span>
 </pre></div>
@@ -1706,7 +1763,7 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 <p>Construction declaration statements allocate a variable of the type specified after the colon and initialize them by invoking the member function <code class="docutils literal notranslate"><span class="pre">init</span></code> on them.</p>
 </section>
 <section id="reference-declaration-statements">
-<h3><a class="toc-backref" href="#id52" role="doc-backlink">Reference Declaration Statements</a><a class="headerlink" href="#reference-declaration-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id53" role="doc-backlink">Reference Declaration Statements</a><a class="headerlink" href="#reference-declaration-statements" title="Link to this heading"></a></h3>
 <p>Instead of declaring a variable with the keyword <code class="docutils literal notranslate"><span class="pre">let</span></code>, <code class="docutils literal notranslate"><span class="pre">ref</span></code> can be used instead:</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">ref</span> <span class="n">x</span> <span class="o">=</span> <span class="n">ref_returning_exp</span><span class="p">()</span>
 </pre></div>
@@ -1714,15 +1771,15 @@ see <a class="reference internal" href="game-interfaces.html"><span class="std s
 <p>In this case, <code class="docutils literal notranslate"><span class="pre">x</span></code> is not a new variable but a reference to the variable returned by <code class="docutils literal notranslate"><span class="pre">ref_returning_exp()</span></code>.</p>
 </section>
 <section id="frame-declaration-statements">
-<h3><a class="toc-backref" href="#id53" role="doc-backlink">Frame Declaration Statements</a><a class="headerlink" href="#frame-declaration-statements" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id54" role="doc-backlink">Frame Declaration Statements</a><a class="headerlink" href="#frame-declaration-statements" title="Link to this heading"></a></h3>
 <p>These special declaration statements are explained in the action function section.</p>
 </section>
 <section id="destruction-of-local-variables">
-<h3><a class="toc-backref" href="#id54" role="doc-backlink">Destruction of Local Variables</a><a class="headerlink" href="#destruction-of-local-variables" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id55" role="doc-backlink">Destruction of Local Variables</a><a class="headerlink" href="#destruction-of-local-variables" title="Link to this heading"></a></h3>
 <p>When a local variable goes out of scope, the compiler calls <code class="docutils literal notranslate"><span class="pre">drop</span></code> on its value. A reference does not own the value it refers to.</p>
 </section>
 <section id="call-expressions">
-<h3><a class="toc-backref" href="#id55" role="doc-backlink">Call Expressions</a><a class="headerlink" href="#call-expressions" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id56" role="doc-backlink">Call Expressions</a><a class="headerlink" href="#call-expressions" title="Link to this heading"></a></h3>
 <p>A free function call supplies its arguments in declaration order.
 A member call such as <code class="docutils literal notranslate"><span class="pre">counter.read()</span></code> supplies the receiver as
 <code class="docutils literal notranslate"><span class="pre">self</span></code>. The compiler uses argument types to resolve overloads and

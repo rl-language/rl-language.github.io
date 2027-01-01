@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=331064df" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -112,6 +112,7 @@
 <li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
 <li class="toctree-l3"><a class="reference internal" href="play.html">ui.play</a></li>
 <li class="toctree-l3"><a class="reference internal" href="screen.html">ui.screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen_layout.html">ui.screen_layout</a></li>
 <li class="toctree-l3"><a class="reference internal" href="show.html">ui.show</a></li>
 <li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
 </ul>
@@ -127,6 +128,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../random_action.html">random_action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
@@ -181,6 +183,19 @@ of <code class="docutils literal notranslate"><span class="pre">simulation_event
 <p><code class="docutils literal notranslate"><span class="pre">add_clicks</span></code> adds the clicks to a list, from which the interface is generated.
 <code class="docutils literal notranslate"><span class="pre">add_targets</span></code> adds what they do now to the current widget, for <code class="docutils literal notranslate"><span class="pre">ui.show</span></code>. You never
 call them.</p>
+<p>The green outline marks an available click.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Event before" src="../../_images/Event_before.png" /></p></td>
+<td><p><img alt="Event after" src="../../_images/Event_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Satisfied by:</strong> <a class="reference internal" href="#events"><code class="docutils literal notranslate"><span class="pre">Events</span></code></a>, <a class="reference internal" href="#firstlegal"><code class="docutils literal notranslate"><span class="pre">FirstLegal</span></code></a>, <a class="reference internal" href="#onclick"><code class="docutils literal notranslate"><span class="pre">OnClick</span></code></a>, <a class="reference internal" href="#onhover"><code class="docutils literal notranslate"><span class="pre">OnHover</span></code></a>, <a class="reference internal" href="#onrightclick"><code class="docutils literal notranslate"><span class="pre">OnRightClick</span></code></a>.</p>
 </section>
 <section class="rl-type rl-cls" id="onclick">
@@ -196,6 +211,19 @@ arguments, in order.</p>
     <span class="kr">for</span><span class="o">&lt;</span><span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">[</span><span class="nc">Y</span><span class="p">][</span><span class="nc">X</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">GameMark</span><span class="p">,</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span>
 </pre></div>
 </div>
+<p>Click the upper right square to mark column 2, row 0.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="OnClick before" src="../../_images/OnClick_before.png" /></p></td>
+<td><p><img alt="OnClick after" src="../../_images/OnClick_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Satisfies:</strong> <a class="reference internal" href="#event"><code class="docutils literal notranslate"><span class="pre">Event</span></code></a>.</p>
 </section>
 <section class="rl-type rl-cls" id="onrightclick">
@@ -215,6 +243,19 @@ shoots at it.</p>
     <span class="o">&gt;</span>
 </pre></div>
 </div>
+<p>Select the first unit and right-click the second to shoot.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="OnRightClick before" src="../../_images/OnRightClick_before.png" /></p></td>
+<td><p><img alt="OnRightClick after" src="../../_images/OnRightClick_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Satisfies:</strong> <a class="reference internal" href="#event"><code class="docutils literal notranslate"><span class="pre">Event</span></code></a>.</p>
 </section>
 <section class="rl-type rl-cls" id="select">
@@ -233,6 +274,19 @@ border, and a second click forgets it. <code class="docutils literal notranslate
     <span class="nc">GameHeal</span><span class="p">.</span><span class="n">unit</span> <span class="o">-&gt;</span> <a href="ui_value.html#selected"><span class="nc">Selected</span></a><span class="o">&lt;</span><span class="s2">"unit"</span><span class="o">&gt;</span>
 </pre></div>
 </div>
+<p>Click the second unit to select it.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Select before" src="../../_images/Select_before.png" /></p></td>
+<td><p><img alt="Select after" src="../../_images/Select_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Satisfies:</strong> <a class="reference internal" href="clicks.html#selectsvalue"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">SelectsValue</span></code></span></a>.</p>
 <section id="functions-on-select">
 <h3>Functions on Select<a class="headerlink" href="#functions-on-select" title="Link to this heading"></a></h3>
@@ -256,6 +310,19 @@ with the same name.</p>
     <span class="kr">for</span><span class="o">&lt;</span><span class="nc">I</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="nc">I</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="#onhover"><span class="nc">OnHover</span></a><span class="o">&lt;</span><a href="#select"><span class="nc">Select</span></a><span class="o">&lt;</span><span class="s2">"looked"</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">I</span><span class="o">&gt;</span>
 </pre></div>
 </div>
+<p>Hover over the first unit to reveal its health.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="OnHover before" src="../../_images/OnHover_before.png" /></p></td>
+<td><p><img alt="OnHover after" src="../../_images/OnHover_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Satisfies:</strong> <a class="reference internal" href="#event"><code class="docutils literal notranslate"><span class="pre">Event</span></code></a>.</p>
 </section>
 <section class="rl-type rl-cls" id="actionfrom">
@@ -279,6 +346,19 @@ interface makes it.</p>
     <span class="kr">for</span><span class="o">&lt;</span><span class="nc">I</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">units</span><span class="p">[</span><span class="nc">I</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><a href="#actionfrom"><span class="nc">ActionFrom</span></a><span class="o">&lt;</span><span class="n">heal_fully</span><span class="o">&gt;</span><span class="p">,</span> <span class="nc">I</span><span class="o">&gt;</span>
 </pre></div>
 </div>
+<p>Click the first unit to restore full health.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="ActionFrom before" src="../../_images/ActionFrom_before.png" /></p></td>
+<td><p><img alt="ActionFrom after" src="../../_images/ActionFrom_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Satisfies:</strong> <a class="reference internal" href="clicks.html#functionaction"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">FunctionAction</span></code></span></a>.</p>
 <section id="functions-on-actionfrom">
 <h3>Functions on ActionFrom<a class="headerlink" href="#functions-on-actionfrom" title="Link to this heading"></a></h3>
@@ -305,6 +385,19 @@ interface makes it.</p>
     <span class="o">&gt;</span>
 </pre></div>
 </div>
+<p>Select the first unit and right-click the second to heal it.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Events before" src="../../_images/Events_before.png" /></p></td>
+<td><p><img alt="Events after" src="../../_images/Events_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Satisfies:</strong> <a class="reference internal" href="#event"><code class="docutils literal notranslate"><span class="pre">Event</span></code></a>.</p>
 </section>
 <section class="rl-type rl-cls" id="firstlegal">
@@ -324,6 +417,19 @@ legal, the click heals it.</p>
     <span class="o">&gt;</span>
 </pre></div>
 </div>
+<p>With no shooter selected, the first legal click heals instead.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="FirstLegal before" src="../../_images/FirstLegal_before.png" /></p></td>
+<td><p><img alt="FirstLegal after" src="../../_images/FirstLegal_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Satisfies:</strong> <a class="reference internal" href="#event"><code class="docutils literal notranslate"><span class="pre">Event</span></code></a>.</p>
 </section>
 <section class="rl-type rl-map" id="id1">
@@ -334,6 +440,19 @@ legal, the click heals it.</p>
 </div>
 <p>What a click does on every widget of a type, wherever it is. Most games use
 <code class="docutils literal notranslate"><span class="pre">simulation_events</span></code> instead.</p>
+<p>The green outline marks an available click.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="events before" src="../../_images/events_function_before.png" /></p></td>
+<td><p><img alt="events after" src="../../_images/events_function_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section class="rl-type rl-map" id="simulation-events">
 <h2>simulation_events<a class="headerlink" href="#simulation-events" title="Link to this heading"></a></h2>
@@ -348,6 +467,19 @@ legal, the click heals it.</p>
     <span class="kr">for</span><span class="o">&lt;</span><span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span> <span class="nc">Game</span><span class="p">.</span><span class="n">board</span><span class="p">[</span><span class="nc">Y</span><span class="p">][</span><span class="nc">X</span><span class="p">]</span> <span class="o">-&gt;</span> <a href="#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">GameMark</span><span class="p">,</span> <span class="nc">X</span><span class="p">,</span> <span class="nc">Y</span><span class="o">&gt;</span>
 </pre></div>
 </div>
+<p>Click the upper right square to mark column 2, row 0.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="simulation_events before" src="../../_images/simulation_events_before.png" /></p></td>
+<td><p><img alt="simulation_events after" src="../../_images/simulation_events_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <p>The click goes to the widget that draws that part of the game. See
 <code class="docutils literal notranslate"><span class="pre">Clickable</span></code>.</p>
 </section>

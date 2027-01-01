@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=331064df" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -69,7 +69,10 @@
 <li class="toctree-l1"><a class="reference internal" href="rlc.html">Compiler and tools</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Build and test RLC from source</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#prepare-the-workspace">Prepare the workspace</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#build-the-compiler">Build the compiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-the-compiler">Build the compiler</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#build-for-windows-from-linux">Build for Windows from Linux</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#rebuild-and-run-tests">Rebuild and run tests</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#test-the-language-server">Test the language server</a></li>
 </ul>
@@ -139,12 +142,25 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 </div>
 <p>On macOS, add <code class="docutils literal notranslate"><span class="pre">--no-use-lld</span></code>. The script configures, builds, tests and installs RLC. The installed compiler is <code class="docutils literal notranslate"><span class="pre">rlc-release/install/bin/rlc</span></code>.</p>
 <p>On macOS, LLVM and RLC are built to run on macOS 11 and later. An LLVM that was built before, or that is passed with <code class="docutils literal notranslate"><span class="pre">--llvm-dir</span></code>, keeps its own minimum version. To build it again, delete <code class="docutils literal notranslate"><span class="pre">llvm-release</span></code>, <code class="docutils literal notranslate"><span class="pre">llvm-install-release</span></code> and <code class="docutils literal notranslate"><span class="pre">rlc-release</span></code>.</p>
+<p>On Windows, use <code class="docutils literal notranslate"><span class="pre">--no-debug-llvm</span> <span class="pre">--no-debug-rlc</span></code> in a Visual Studio developer shell. LLVM and RLC include the C and C++ runtimes, so the programs run without the Visual C++ redistributable. An LLVM that was built before keeps the runtime it was built with. To build it again, delete <code class="docutils literal notranslate"><span class="pre">llvm-release</span></code>, <code class="docutils literal notranslate"><span class="pre">llvm-install-release</span></code> and <code class="docutils literal notranslate"><span class="pre">rlc-release</span></code>.</p>
 <ul class="simple">
 <li><p>Omit <code class="docutils literal notranslate"><span class="pre">--no-debug-rlc</span></code> to also build <code class="docutils literal notranslate"><span class="pre">rlc-debug</span></code>. Keep <code class="docutils literal notranslate"><span class="pre">--no-debug-llvm</span></code> to use release LLVM for both compilers.</p></li>
 <li><p>Omit both flags to build debug and release versions of LLVM and RLC.</p></li>
 <li><p>Pass <code class="docutils literal notranslate"><span class="pre">--llvm-dir</span> <span class="pre">/path/to/llvm-install</span></code> to reuse a compatible LLVM installation containing Clang and MLIR. See <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">rlc/build.py</span> <span class="pre">--help</span></code> for linkage and compiler options.</p></li>
 <li><p>Pass <code class="docutils literal notranslate"><span class="pre">--no-wasm-lsp</span></code> to skip the <a class="reference internal" href="#build-the-language-server-for-web-pages">language server for web pages</a>, with the emscripten and the parts of LLVM that only it needs.</p></li>
 </ul>
+<section id="build-for-windows-from-linux">
+<h3>Build for Windows from Linux<a class="headerlink" href="#build-for-windows-from-linux" title="Link to this heading"></a></h3>
+<p>After a release build on Linux, install Wine and run</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>rlc/crossbuild.py
+</pre></div>
+</div>
+<p>It builds, for Windows on x64, the parts of LLVM that RLC uses in <code class="docutils literal notranslate"><span class="pre">llvm-windows</span></code> and the compiler in <code class="docutils literal notranslate"><span class="pre">rlc-windows/install</span></code>. The headers and libraries of Windows are downloaded in <code class="docutils literal notranslate"><span class="pre">windows-sdk</span></code> from Microsoft, whose <a class="reference external" href="https://visualstudio.microsoft.com/license-terms/">license</a> applies to them. <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> prints the commands, and <code class="docutils literal notranslate"><span class="pre">--llvm-dir</span></code> selects an LLVM other than that of <code class="docutils literal notranslate"><span class="pre">build.py</span></code>.</p>
+<p>To make the pip package for Windows, in <code class="docutils literal notranslate"><span class="pre">rlc-windows/dist</span></code>, run</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ninja<span class="w"> </span>-C<span class="w"> </span>rlc-windows<span class="w"> </span>pip_package
+</pre></div>
+</div>
+</section>
 </section>
 <section id="rebuild-and-run-tests">
 <h2>Rebuild and run tests<a class="headerlink" href="#rebuild-and-run-tests" title="Link to this heading"></a></h2>

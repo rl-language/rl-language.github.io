@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=331064df" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -58,6 +58,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#use-cases">Use Cases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#automatic-testing">Automatic Testing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#why-this-matters">Why This Matters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#actions-with-many-values">Actions with many values</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#finite-interactive-programs">Finite Interactive Programs</a><ul>
@@ -480,7 +481,7 @@ rlc<span class="w"> </span>file.rl<span class="w"> </span>-o<span class="w"> </s
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">legal</span></code></p></td>
-<td><p>lists all the actions and plays a legal one each time. This is the default</p></td>
+<td><p>lists all the actions and plays a legal one each time. This is the default. The game can <a class="reference internal" href="#actions-with-many-values">help it to find them</a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bytes</span></code></p></td>
 <td><p>reads the actions from random bytes, and skips the illegal ones. Use it when the actions cannot be listed, as here, where an argument is any <code class="docutils literal notranslate"><span class="pre">Int</span></code></p></td>
@@ -518,6 +519,62 @@ function <code class="docutils literal notranslate"><span class="pre">fuzz</span
 <p>To use it in many programs, put a file <code class="docutils literal notranslate"><span class="pre">entry/fuzz_NAME.rl</span></code> in a folder given with
 <code class="docutils literal notranslate"><span class="pre">-i</span></code> and pass <code class="docutils literal notranslate"><span class="pre">--fuzz-mode=NAME</span></code>. <a class="reference internal" href="stdlib/entry/fuzz_legal.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry/fuzz_legal.rl</span></code></span></a>
 is a short one to start from.</p>
+</section>
+<section id="actions-with-many-values">
+<h3>Actions with many values<a class="headerlink" href="#actions-with-many-values" title="Link to this heading"></a></h3>
+<p>The mode <code class="docutils literal notranslate"><span class="pre">legal</span></code> asks about every value of every argument, which is slow when one is a
+place on a large board, and impossible when one is an <code class="docutils literal notranslate"><span class="pre">Int</span></code>. If the action has a
+<a class="reference internal" href="language-reference.html#validators"><span class="std std-ref">validator</span></a>, write a function <code class="docutils literal notranslate"><span class="pre">from_random</span></code> that turns
+random bytes into an argument it accepts:</p>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">action</span>
+
+<span class="kn">cls</span> <span class="nc">Reach</span><span class="p">:</span>
+    <span class="nc">Int</span> <span class="n">start</span>
+
+<span class="kn">fun</span> <span class="n">reach_of</span><span class="p">(</span><span class="nc">Int</span> <span class="n">start</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Reach</span><span class="p">:</span>
+    <span class="kr">let</span> <span class="n">reach</span> <span class="p">:</span> <span class="nc">Reach</span>
+    <span class="n">reach</span><span class="p">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">start</span>
+    <span class="kr">return</span> <span class="n">reach</span>
+
+<span class="kn">fun</span> <span class="n">is_valid</span><span class="p">(</span><span class="nc">Reach</span> <span class="n">reach</span><span class="p">,</span> <span class="nc">Walk</span> <span class="n">frame</span><span class="p">,</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="o">&gt;</span> <span class="n">cell</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">cell</span><span class="p">.</span><span class="n">value</span> <span class="o">&gt;</span> <span class="n">reach</span><span class="p">.</span><span class="n">start</span> <span class="o">and</span> <span class="n">cell</span><span class="p">.</span><span class="n">value</span> <span class="o">&lt;=</span> <span class="n">reach</span><span class="p">.</span><span class="n">start</span> <span class="o">+</span> <span class="mi">3</span>
+
+<span class="kn">fun</span> <span class="n">from_random</span><span class="p">(</span><span class="nc">Reach</span> <span class="n">reach</span><span class="p">,</span> <span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="o">&gt;</span> <span class="n">cell</span><span class="p">,</span> <span class="nc">Vector</span><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">random</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">index</span><span class="p">,</span> <span class="nc">Walk</span> <span class="n">walk</span><span class="p">):</span>
+    <span class="n">cell</span> <span class="o">=</span> <span class="n">reach</span><span class="p">.</span><span class="n">start</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">parse_choice</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">random</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+
+<span class="p">@</span><span class="n">classes</span>
+<span class="kn">act</span> <span class="n">walk</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nc">Walk</span><span class="p">:</span>
+    <span class="kn">frm</span> <span class="n">position</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="kr">while</span> <span class="n">position</span> <span class="o">&lt;</span> <span class="mi">900</span><span class="p">:</span>
+        <span class="kn">act</span> <span class="n">move_to</span><span class="p">(</span><span class="nc">BInt</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="o">&gt;</span> <span class="n">cell</span><span class="p">)</span> <span class="p">{</span><span class="n">reach_of</span><span class="p">(</span><span class="n">position</span><span class="p">)}</span>
+        <span class="n">position</span> <span class="o">=</span> <span class="n">cell</span><span class="p">.</span><span class="n">value</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">cell</span></code> is the argument to write, and the last parameter is the game. The fuzzer lists
+one <code class="docutils literal notranslate"><span class="pre">move_to</span></code> instead of 1000, and asks <code class="docutils literal notranslate"><span class="pre">from_random</span></code> for the cell. The other arguments
+of the action are listed as before. It checks each answer with <code class="docutils literal notranslate"><span class="pre">can</span> <span class="pre">apply</span></code>, so a wrong
+one is not a mistake. After a few of them it picks another action, and when it finds none
+at all it lists every value. With <code class="docutils literal notranslate"><span class="pre">--fuzz-print=actions</span></code> it then prints
+<code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">from_random</span> <span class="pre">found</span> <span class="pre">this</span> <span class="pre">action:</span></code>, which tells that a <code class="docutils literal notranslate"><span class="pre">from_random</span></code> misses something.</p>
+<p><code class="docutils literal notranslate"><span class="pre">from_random</span></code> can read at most as many bytes as its argument takes when it is saved, such as
+8 for an <code class="docutils literal notranslate"><span class="pre">Int</span></code>, and the program stops if it reads more. <code class="docutils literal notranslate"><span class="pre">parse_choice</span></code> reads one byte for up
+to 256 choices. So the argument must have a maximum size: a <code class="docutils literal notranslate"><span class="pre">BoundedVector</span></code> is fine, while a
+<code class="docutils literal notranslate"><span class="pre">Vector</span></code> or a <code class="docutils literal notranslate"><span class="pre">String</span></code> is an error.</p>
+<p>The actions of a list are picked equally often, and one with a <code class="docutils literal notranslate"><span class="pre">from_random</span></code> counts once,
+however many values it has.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rlc-random</span></code> finds actions in the same way. <code class="docutils literal notranslate"><span class="pre">--fuzz-mode=ui</span></code>, <code class="docutils literal notranslate"><span class="pre">--interpret=show</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--interpret=play_ui</span></code> only ask <code class="docutils literal notranslate"><span class="pre">from_random</span></code> when the actions cannot be listed, as with an
+<code class="docutils literal notranslate"><span class="pre">Int</span></code>, and then they look at some of the legal ones. The other tools, such as <code class="docutils literal notranslate"><span class="pre">rlc-pygame</span></code>,
+list all the values, so there an <code class="docutils literal notranslate"><span class="pre">Int</span></code> still has to be a <code class="docutils literal notranslate"><span class="pre">BInt</span></code>.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">rlc-learn</span></code> the network picks an action that cannot be listed, and then the bytes that
+<code class="docutils literal notranslate"><span class="pre">from_random</span></code> reads, one at a time. If they make an illegal action it picks again, and after
+eight illegal ones in a row a random legal action is played. The metric
+<code class="docutils literal notranslate"><span class="pre">episode/illegal_actions</span></code> tells how many were illegal, among those made from bytes. It stays
+at 0 if <code class="docutils literal notranslate"><span class="pre">from_random</span></code> only makes legal values. An argument with 256 choices or fewer takes
+one byte, and is easier to learn than one that takes more.</p>
+<p>When an argument can be neither listed nor made by a <code class="docutils literal notranslate"><span class="pre">from_random</span></code>, <code class="docutils literal notranslate"><span class="pre">rlc-random</span></code> and the
+modes <code class="docutils literal notranslate"><span class="pre">legal</span></code> and <code class="docutils literal notranslate"><span class="pre">ui</span></code> stop at the start and say which one it is. The mode <code class="docutils literal notranslate"><span class="pre">bytes</span></code> needs
+neither.</p>
 </section>
 </section>
 <section id="finite-interactive-programs">

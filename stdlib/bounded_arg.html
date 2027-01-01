@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=331064df" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -103,6 +103,7 @@
 <li class="toctree-l2"><a class="reference internal" href="none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="observation.html">observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random_action.html">random_action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="range.html">range</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rng.html">rng</a></li>
 <li class="toctree-l2"><a class="reference internal" href="string.html">string</a></li>
@@ -158,7 +159,7 @@ the observation of machine learning.</p>
 <p>An integer from <code class="docutils literal notranslate"><span class="pre">min</span></code> (inclusive) to <code class="docutils literal notranslate"><span class="pre">max</span></code> (exclusive). For example,
 <code class="docutils literal notranslate"><span class="pre">BInt&lt;0,</span> <span class="pre">3&gt;</span></code> enumerates 0, 1 and 2. The default observation encodes these
 choices as a one-hot vector.</p>
-<p><strong>Satisfies:</strong> <a class="reference internal" href="serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="ui/values.html#knowsbounds"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">KnowsBounds</span></code></span></a>, <a class="reference internal" href="string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>, <a class="reference internal" href="observation.html#tensorable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Tensorable</span></code></span></a>.</p>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="serialization/to_byte_vector.html#boundedinbytes"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BoundedInBytes</span></code></span></a>, <a class="reference internal" href="serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="ui/values.html#knowsbounds"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">KnowsBounds</span></code></span></a>, <a class="reference internal" href="string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>, <a class="reference internal" href="observation.html#tensorable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Tensorable</span></code></span></a>.</p>
 <section id="methods-of-bint">
 <h3>Methods of BInt<a class="headerlink" href="#methods-of-bint" title="Link to this heading"></a></h3>
 <div class="rl-entry docutils container">
@@ -230,6 +231,11 @@ one that is not.</p>
 values and in eight otherwise.</p>
 </div>
 <div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="n">min</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">max_byte_size</span><span class="p">(</span><a href="#bint"><span class="nc">BInt</span></a><span class="o">&lt;</span><span class="n">min</span><span class="p">,</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="n">min</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">parse_from_vector</span><span class="p">(</span>
     <a href="#bint"><span class="nc">BInt</span></a><span class="o">&lt;</span><span class="n">min</span><span class="p">,</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">to_add</span><span class="p">,</span>
     <a href="collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">output</span><span class="p">,</span>
@@ -276,7 +282,7 @@ for all the others.</p>
 <p>Use it for quantities, where close numbers mean similar things, and when all
 of the values are about as frequent, as health points or a distance. Use
 <code class="docutils literal notranslate"><span class="pre">BInt</span></code> for choices.</p>
-<p><strong>Satisfies:</strong> <a class="reference internal" href="serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>, <a class="reference internal" href="observation.html#tensorable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Tensorable</span></code></span></a>.</p>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="serialization/to_byte_vector.html#boundedinbytes"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BoundedInBytes</span></code></span></a>, <a class="reference internal" href="serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="ui/values.html#knowsbounds"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">KnowsBounds</span></code></span></a>, <a class="reference internal" href="string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>, <a class="reference internal" href="observation.html#tensorable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Tensorable</span></code></span></a>.</p>
 <section id="methods-of-linearlydistributedint">
 <h3>Methods of LinearlyDistributedInt<a class="headerlink" href="#methods-of-linearlydistributedint" title="Link to this heading"></a></h3>
 <div class="rl-entry docutils container">
@@ -355,6 +361,11 @@ one that is not.</p>
 </div>
 <p>Writes the distance from <code class="docutils literal notranslate"><span class="pre">min</span></code>, in one byte if there are fewer than 256
 values and in eight otherwise.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="n">min</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">max_byte_size</span><span class="p">(</span><a href="#linearlydistributedint"><span class="nc">LinearlyDistributedInt</span></a><span class="o">&lt;</span><span class="n">min</span><span class="p">,</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="n">min</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">max</span><span class="o">&gt;</span> <span class="n">parse_from_vector</span><span class="p">(</span>

@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=331064df" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -102,6 +102,7 @@
 <li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
 <li class="toctree-l3"><a class="reference internal" href="play.html">ui.play</a></li>
 <li class="toctree-l3"><a class="reference internal" href="screen.html">ui.screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen_layout.html">ui.screen_layout</a></li>
 <li class="toctree-l3"><a class="reference internal" href="show.html">ui.show</a></li>
 <li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
 </ul>
@@ -117,6 +118,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../random_action.html">random_action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
@@ -175,6 +177,20 @@ python/rlc/pygame_ui/base.py.</p>
 <p>Returns the interface of a game as JavaScript classes, for the base classes
 of stdlib/ui/canvas/base.mjs. They read the game through the wrapper that
 rlc –javascript writes.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">javascript_classes_with_sources</span><span class="p">(</span><span class="nc">T</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>The same classes, which also say where the rules behind each widget are:
+see sourceAt of stdlib/ui/canvas/base.mjs.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">check_interface</span><span class="p">(</span><span class="nc">T</span> <span class="n">game</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Finds the mistakes in the interface of a game that <code class="docutils literal notranslate"><span class="pre">rlc-pygame</span></code> finds, such as a rule
+of <code class="docutils literal notranslate"><span class="pre">simulation_events</span></code> without a widget to click. It writes nothing.</p>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">export_runtime_functions</span><span class="p">()</span>

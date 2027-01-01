@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=331064df" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -76,12 +76,14 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Standard library</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../algorithms/index.html">algorithms</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../collections/index.html">collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../entry/index.html">What starts a game</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../math/index.html">math</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">serialization</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="print.html">serialization.print</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">serialization.to_byte_vector</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#bytevectorserializable">ByteVectorSerializable</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bytevectorparsable">ByteVectorParsable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#boundedinbytes">BoundedInBytes</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
 </ul>
 </li>
@@ -93,12 +95,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../diagnostics.html">diagnostics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enum_utils.html">enum_utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../enumeration.html">enumeration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export.html">export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../hidden.html">hidden</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../learn.html">learn</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../machine_learning.html">machine_learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../random_action.html">random_action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
@@ -162,6 +165,16 @@ through their fields.</p>
 <p><code class="docutils literal notranslate"><span class="pre">parse_from_vector</span></code> reads from the byte at <code class="docutils literal notranslate"><span class="pre">index</span></code> on and moves <code class="docutils literal notranslate"><span class="pre">index</span></code>
 after what it read. It returns false if that is not possible.</p>
 <p><strong>Satisfied by:</strong> <a class="reference internal" href="../bounded_arg.html#bint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BInt</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Bool</span></code>, <a class="reference internal" href="../collections/vector.html#boundedvector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BoundedVector</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Byte</span></code>, <a class="reference internal" href="../collections/dictionary.html#dict"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Dict</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Float</span></code>, <a class="reference internal" href="../hidden.html#id1"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Hidden</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Int</span></code>, <a class="reference internal" href="../bounded_arg.html#linearlydistributedint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LinearlyDistributedInt</span></code></span></a>, <a class="reference internal" href="../string.html#id1"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">String</span></code></span></a>, <a class="reference internal" href="../collections/vector.html#vector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Vector</span></code></span></a>, every <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>.</p>
+</section>
+<section class="rl-type rl-trait" id="boundedinbytes">
+<h2>BoundedInBytes<a class="headerlink" href="#boundedinbytes" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">BoundedInBytes</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">max_byte_size</span><span class="p">(</span><span class="nc">T</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>A type that says how many bytes <code class="docutils literal notranslate"><span class="pre">as_byte_vector</span></code> can return for it. One that implements
+<code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code> must implement it too, or it counts as one without a maximum.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="../bounded_arg.html#bint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BInt</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Bool</span></code>, <a class="reference internal" href="../collections/vector.html#boundedvector"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BoundedVector</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Byte</span></code>, <code class="docutils literal notranslate"><span class="pre">Float</span></code>, <a class="reference internal" href="../hidden.html#id1"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Hidden</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">Int</span></code>, <a class="reference internal" href="../bounded_arg.html#linearlydistributedint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LinearlyDistributedInt</span></code></span></a>, every <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>.</p>
 </section>
 <section id="functions">
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
@@ -283,6 +296,29 @@ if that is not possible.</p>
 </div>
 <p>The same, from the byte at <code class="docutils literal notranslate"><span class="pre">read_bytes</span></code> on. <code class="docutils literal notranslate"><span class="pre">read_bytes</span></code> is moved after what
 is read.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">max_byte_size</span><span class="p">(</span><span class="nc">Int</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+<span class="kn">fun</span> <span class="n">max_byte_size</span><span class="p">(</span><span class="nc">Float</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+<span class="kn">fun</span> <span class="n">max_byte_size</span><span class="p">(</span><span class="nc">Bool</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+<span class="kn">fun</span> <span class="n">max_byte_size</span><span class="p">(</span><span class="nc">Byte</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+<span class="kn">fun</span><span class="o">&lt;</span><a href="../enum_utils.html#enum"><span class="nc">Enum</span></a> <span class="nc">T</span><span class="o">&gt;</span> <span class="n">max_byte_size</span><span class="p">(</span><span class="nc">T</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">max_size</span><span class="o">&gt;</span> <span class="n">max_byte_size</span><span class="p">(</span><a href="../collections/vector.html#boundedvector"><span class="nc">BoundedVector</span></a><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="n">max_size</span><span class="o">&gt;</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">X</span><span class="o">&gt;</span> <span class="n">max_byte_size</span><span class="p">(</span><span class="nc">T</span><span class="p">[</span><span class="nc">X</span><span class="p">]</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>The same as an Int for the number of elements, and as many elements as it can have.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">max_byte_size_of</span><span class="p">(</span><span class="nc">T</span> <span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>Returns the most bytes that <code class="docutils literal notranslate"><span class="pre">as_byte_vector</span></code> returns for a value of this type, or -1 if
+there is no maximum, as with a <code class="docutils literal notranslate"><span class="pre">Vector</span></code> or a <code class="docutils literal notranslate"><span class="pre">String</span></code>. Only the type of <code class="docutils literal notranslate"><span class="pre">obj</span></code> matters.</p>
 </div>
 </section>
 </section>

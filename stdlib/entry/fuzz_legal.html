@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=331064df" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -83,10 +83,13 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="fuzz_bytes.html">entry.fuzz_bytes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fuzz_ui.html">entry.fuzz_ui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fuzzing.html">entry.fuzzing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="show.html">entry.show</a></li>
 <li class="toctree-l3"><a class="reference internal" href="play_ui.html">entry.play_ui</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pygame.html">entry.pygame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pygame_editor.html">entry.pygame_editor</a></li>
 <li class="toctree-l3"><a class="reference internal" href="canvas.html">entry.canvas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="canvas_editor.html">entry.canvas_editor</a></li>
 <li class="toctree-l3"><a class="reference internal" href="learn.html">entry.learn</a></li>
 </ul>
 </li>
@@ -104,6 +107,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../random_action.html">random_action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
@@ -139,20 +143,24 @@
              
   <section id="entry-fuzz-legal">
 <h1>entry.fuzz_legal<a class="headerlink" href="#entry-fuzz-legal" title="Link to this heading"></a></h1>
-<p>The fuzz mode <code class="docutils literal notranslate"><span class="pre">legal</span></code>, which is the default. It lists the actions that are legal
-and plays one of them, so every step is a move of the game.</p>
+<p>The fuzz mode <code class="docutils literal notranslate"><span class="pre">legal</span></code>, which is the default. It looks for the actions that are
+legal and plays one of them, so every step is a move of the game.</p>
+<p>It lists the actions and asks <code class="docutils literal notranslate"><span class="pre">can</span> <span class="pre">apply</span></code> about each. When a validator can produce
+an argument, with a function <code class="docutils literal notranslate"><span class="pre">from_random</span></code>, the values of that argument are not
+listed: see <code class="docutils literal notranslate"><span class="pre">random_action</span></code>.</p>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">entry</span><span class="p">.</span><span class="n">fuzz_legal</span>
 </pre></div>
 </div>
-<p>It also imports <a class="reference internal" href="../action.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">action</span></code></span></a>, <a class="reference internal" href="../enumeration.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enumeration</span></code></span></a>, <a class="reference internal" href="fuzzing.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.fuzzing</span></code></span></a>, <a class="reference internal" href="../serialization/print.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.print</span></code></span></a>, <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>.</p>
+<p>It also imports <a class="reference internal" href="../action.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">action</span></code></span></a>, <a class="reference internal" href="fuzzing.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">entry.fuzzing</span></code></span></a>, <a class="reference internal" href="../random_action.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">random_action</span></code></span></a>, <a class="reference internal" href="../serialization/print.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.print</span></code></span></a>, <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>.</p>
 <p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/entry/fuzz_legal.rl">Source</a></p>
 <section id="functions">
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
 <div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><a href="fuzzing.html#playable"><span class="nc">Playable</span></a> <span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Groups</span><span class="o">&gt;</span> <span class="n">fuzz_legal</span><span class="p">(</span>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><a href="fuzzing.html#playable"><span class="nc">Playable</span></a> <span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Groups</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">fuzz_legal</span><span class="p">(</span>
     <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
     <span class="nc">A</span> <span class="n">any</span><span class="p">,</span>
     <span class="nc">Groups</span> <span class="n">groups</span><span class="p">,</span>
+    <span class="nc">Any</span> <span class="n">validators</span><span class="p">,</span>
     <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">Byte</span><span class="o">&gt;</span> <span class="n">input</span><span class="p">,</span>
     <span class="nc">Int</span> <span class="n">printed</span>
 <span class="p">)</span>

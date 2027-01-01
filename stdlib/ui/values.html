@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=331064df" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -107,6 +107,7 @@
 <li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
 <li class="toctree-l3"><a class="reference internal" href="play.html">ui.play</a></li>
 <li class="toctree-l3"><a class="reference internal" href="screen.html">ui.screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen_layout.html">ui.screen_layout</a></li>
 <li class="toctree-l3"><a class="reference internal" href="show.html">ui.show</a></li>
 <li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
 </ul>
@@ -122,6 +123,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../random_action.html">random_action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
@@ -203,7 +205,7 @@ A type that is not <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <p>A number that knows its bounds, as <code class="docutils literal notranslate"><span class="pre">BInt</span></code>.</p>
-<p><strong>Satisfied by:</strong> <a class="reference internal" href="../bounded_arg.html#bint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BInt</span></code></span></a>.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="../bounded_arg.html#bint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BInt</span></code></span></a>, <a class="reference internal" href="../bounded_arg.html#linearlydistributedint"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LinearlyDistributedInt</span></code></span></a>.</p>
 </section>
 <section class="rl-type rl-cls" id="heldtypes">
 <h2>HeldTypes<a class="headerlink" href="#heldtypes" title="Link to this heading"></a></h2>
@@ -235,6 +237,12 @@ types.</p>
 <code class="docutils literal notranslate"><span class="pre">Enumerable</span></code> class with a single field, <code class="docutils literal notranslate"><span class="pre">Int</span> <span class="pre">value</span></code>.</p>
 </div>
 <div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">same_text</span><span class="p">(</span><span class="nc">StringLiteral</span> <span class="n">a</span><span class="p">,</span> <span class="nc">StringLiteral</span> <span class="n">b</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether two texts are the same.</p>
+</div>
+<div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="n">only_has_value</span><span class="p">(</span><span class="nc">T</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
 </pre></div>
 </div>
@@ -248,6 +256,9 @@ types.</p>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">Low</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">High</span><span class="o">&gt;</span> <span class="n">known_bounds</span><span class="p">(</span><a href="../bounded_arg.html#bint"><span class="nc">BInt</span></a><span class="o">&lt;</span><span class="nc">Low</span><span class="p">,</span> <span class="nc">High</span><span class="o">&gt;</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#valuebounds"><span class="nc">ValueBounds</span></a>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Int</span> <span class="nc">Low</span><span class="p">,</span> <span class="nc">Int</span> <span class="nc">High</span><span class="o">&gt;</span> <span class="n">known_bounds</span><span class="p">(</span>
+    <a href="../bounded_arg.html#linearlydistributedint"><span class="nc">LinearlyDistributedInt</span></a><span class="o">&lt;</span><span class="nc">Low</span><span class="p">,</span> <span class="nc">High</span><span class="o">&gt;</span> <span class="n">value</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="#valuebounds"><span class="nc">ValueBounds</span></a>
 </pre></div>
 </div>
 </div>

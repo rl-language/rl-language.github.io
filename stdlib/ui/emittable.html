@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=331064df" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -88,6 +88,7 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">ui.emittable</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#emittable">Emittable</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#hasevents">HasEvents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#canshowemptytext">CanShowEmptyText</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#cursor">Cursor</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#the-path-of-a-value">The path of a value</a></li>
@@ -109,6 +110,7 @@
 <li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
 <li class="toctree-l3"><a class="reference internal" href="play.html">ui.play</a></li>
 <li class="toctree-l3"><a class="reference internal" href="screen.html">ui.screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen_layout.html">ui.screen_layout</a></li>
 <li class="toctree-l3"><a class="reference internal" href="show.html">ui.show</a></li>
 <li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
 </ul>
@@ -124,6 +126,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../random_action.html">random_action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
@@ -193,6 +196,16 @@ returns its class.</p>
 <p>A widget that has its own events, as <code class="docutils literal notranslate"><span class="pre">Button</span></code> and <code class="docutils literal notranslate"><span class="pre">WithEvents</span></code>.</p>
 <p><strong>Satisfied by:</strong> <a class="reference internal" href="drawable.html#button"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Button</span></code></span></a>, <a class="reference internal" href="drawable.html#withevents"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">WithEvents</span></code></span></a>.</p>
 </section>
+<section class="rl-type rl-trait" id="canshowemptytext">
+<h2>CanShowEmptyText<a class="headerlink" href="#canshowemptytext" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span> <span class="nc">CanShowEmptyText</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">shows_empty_text</span><span class="p">(</span><span class="nc">T</span> <span class="n">widget</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>A widget T that can show a text that is empty. That has no width, so nobody can
+click it.</p>
+<p><strong>Satisfied by:</strong> <a class="reference internal" href="drawable.html#caption"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Caption</span></code></span></a>, <a class="reference internal" href="drawable.html#switch"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Switch</span></code></span></a>, <a class="reference internal" href="drawable.html#withevents"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">WithEvents</span></code></span></a>, <a class="reference internal" href="drawable.html#withsizes"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">WithSizes</span></code></span></a>.</p>
+</section>
 <section class="rl-type rl-cls" id="cursor">
 <h2>Cursor<a class="headerlink" href="#cursor" title="Link to this heading"></a></h2>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="nc">Cursor</span><span class="p">:</span>
@@ -219,8 +232,18 @@ again, as that of an animation.</p>
     <a href="drawable.html#withevents"><span class="nc">WithEvents</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">H</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">,</span>
     <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">ResolvedClick</span><span class="o">&gt;</span> <span class="n">clicks</span>
 <span class="p">)</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">StringLiteral</span> <span class="nc">Title</span><span class="o">&gt;</span> <span class="n">shows_empty_text</span><span class="p">(</span><a href="drawable.html#caption"><span class="nc">Caption</span></a><span class="o">&lt;</span><span class="nc">Title</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><a href="theme.html#id1"><span class="nc">Sizes</span></a> <span class="nc">S</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">shows_empty_text</span><span class="p">(</span><a href="drawable.html#withsizes"><span class="nc">WithSizes</span></a><span class="o">&lt;</span><span class="nc">S</span><span class="p">,</span> <span class="nc">K</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">shows_empty_text</span><span class="p">(</span><a href="drawable.html#switch"><span class="nc">Switch</span></a><span class="o">&lt;</span><span class="nc">Kinds</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+<span class="kn">fun</span><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">H</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">shows_empty_text</span><span class="p">(</span><a href="drawable.html#withevents"><span class="nc">WithEvents</span></a><span class="o">&lt;</span><span class="nc">K</span><span class="p">,</span> <span class="nc">H</span><span class="p">...</span><span class="o">&gt;</span> <span class="n">widget</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
 </pre></div>
 </div>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">K</span><span class="o">&gt;</span> <span class="n">any_shows_empty_text</span><span class="p">(</span><span class="nc">K</span> <span class="n">widget</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether a widget in the fields of <code class="docutils literal notranslate"><span class="pre">widget</span></code> can show an empty text.</p>
 </div>
 </section>
 <section id="the-path-of-a-value">

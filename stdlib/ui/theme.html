@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=331064df" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -104,6 +104,7 @@
 <li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
 <li class="toctree-l3"><a class="reference internal" href="play.html">ui.play</a></li>
 <li class="toctree-l3"><a class="reference internal" href="screen.html">ui.screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen_layout.html">ui.screen_layout</a></li>
 <li class="toctree-l3"><a class="reference internal" href="show.html">ui.show</a></li>
 <li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
 </ul>
@@ -119,6 +120,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../random_action.html">random_action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
@@ -179,7 +181,20 @@
 </div>
 <p>The colors that have a name. <code class="docutils literal notranslate"><span class="pre">none</span></code> is the usual color of the interface, and
 <code class="docutils literal notranslate"><span class="pre">tint</span></code> is the color that the <code class="docutils literal notranslate"><span class="pre">Tinted</span></code> around a widget gives.</p>
-<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>, <a class="reference internal" href="../enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>.</p>
+<p>Change the named color from red to blue.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Palette before" src="../../_images/Palette_before.png" /></p></td>
+<td><p><img alt="Palette after" src="../../_images/Palette_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#boundedinbytes"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BoundedInBytes</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>, <a class="reference internal" href="../enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>.</p>
 </section>
 <section class="rl-type rl-cls" id="rgb">
 <h3>Rgb<a class="headerlink" href="#rgb" title="Link to this heading"></a></h3>
@@ -196,6 +211,19 @@
     <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="drawable.html#filled"><span class="nc">Filled</span></a><span class="o">&lt;</span><a href="drawable.html#rectangle"><span class="nc">Rectangle</span></a><span class="p">{</span><span class="n">width</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <a href="#rgb"><span class="nc">Rgb</span></a><span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="mi">47</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="mi">56</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="mi">73</span><span class="p">}}</span><span class="o">&gt;</span>
 </pre></div>
 </div>
+<p>Replace green with a custom slate color.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Rgb before" src="../../_images/Rgb_before.png" /></p></td>
+<td><p><img alt="Rgb after" src="../../_images/Rgb_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <p><code class="docutils literal notranslate"><span class="pre">transparency</span></code> is how much you see of what is behind, from 0 for nothing to 100
 for everything.</p>
 </section>
@@ -205,6 +233,19 @@ for everything.</p>
 </pre></div>
 </div>
 <p>A color: a name such as <code class="docutils literal notranslate"><span class="pre">red</span></code>, or an <code class="docutils literal notranslate"><span class="pre">Rgb</span></code>.</p>
+<p>Replace green with a custom slate color.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Color before" src="../../_images/Color_before.png" /></p></td>
+<td><p><img alt="Color after" src="../../_images/Color_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="functions">
 <h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
@@ -220,6 +261,19 @@ for everything.</p>
     <span class="kr">return</span> <span class="n">rgb</span><span class="p">(</span><span class="mi">190</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>Tint the symbol and number by owner.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="rgb before" src="../../_images/rgb_function_before.png" /></p></td>
+<td><p><img alt="rgb after" src="../../_images/rgb_function_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">rgb</span><span class="p">(</span><span class="nc">Int</span> <span class="n">r</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">g</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">b</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">transparency</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="#rgb"><span class="nc">Rgb</span></a>
@@ -238,7 +292,20 @@ for everything.</p>
 </pre></div>
 </div>
 <p>What a size is when you do not write it: the usual one.</p>
-<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>, <a class="reference internal" href="../enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>.</p>
+<p>Change the color and inherit the outer font size.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Inherit before" src="../../_images/Inherit_before.png" /></p></td>
+<td><p><img alt="Inherit after" src="../../_images/Inherit_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#boundedinbytes"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BoundedInBytes</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>, <a class="reference internal" href="../enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>.</p>
 </section>
 <section class="rl-type rl-using" id="size">
 <h3>Size<a class="headerlink" href="#size" title="Link to this heading"></a></h3>
@@ -246,6 +313,19 @@ for everything.</p>
 </pre></div>
 </div>
 <p>A size in pixels, or the usual one.</p>
+<p>Increase the font size while using the default font.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Size before" src="../../_images/Size_before.png" /></p></td>
+<td><p><img alt="Size after" src="../../_images/Size_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section class="rl-type rl-enum" id="weight">
 <h3>Weight<a class="headerlink" href="#weight" title="Link to this heading"></a></h3>
@@ -256,7 +336,20 @@ for everything.</p>
 </pre></div>
 </div>
 <p>How thick a text is. <code class="docutils literal notranslate"><span class="pre">theme</span></code> is the usual thickness.</p>
-<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>, <a class="reference internal" href="../enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>.</p>
+<p>Enlarge the score and make it bold.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Weight before" src="../../_images/Weight_before.png" /></p></td>
+<td><p><img alt="Weight after" src="../../_images/Weight_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Satisfies:</strong> <a class="reference internal" href="../serialization/to_byte_vector.html#boundedinbytes"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BoundedInBytes</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorParsable</span></code></span></a>, <a class="reference internal" href="../serialization/to_byte_vector.html#bytevectorserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ByteVectorSerializable</span></code></span></a>, <a class="reference internal" href="../enum_utils.html#enum"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enum</span></code></span></a>, <a class="reference internal" href="../enumeration.html#enumerable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Enumerable</span></code></span></a>, <a class="reference internal" href="../string.html#stringparsable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringParsable</span></code></span></a>, <a class="reference internal" href="../string.html#stringserializable"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StringSerializable</span></code></span></a>.</p>
 </section>
 <section class="rl-type rl-cls" id="id1">
 <h3>Sizes<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
@@ -282,6 +375,19 @@ change.</p>
     <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="drawable.html#withsizes"><span class="nc">WithSizes</span></a><span class="o">&lt;</span><a href="#id1"><span class="nc">Sizes</span></a><span class="p">{</span><span class="n">font</span><span class="p">:</span> <span class="mi">32</span><span class="p">,</span> <span class="n">font_name</span><span class="p">:</span> <span class="s2">"fonts/map.ttf"</span><span class="p">},</span> <a href="drawable.html#field"><span class="nc">Field</span></a><span class="o">&lt;</span><span class="nc">Game</span><span class="p">.</span><span class="n">score</span><span class="o">&gt;&gt;</span>
 </pre></div>
 </div>
+<p>Increase the font size while using the default font.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Sizes before" src="../../_images/Sizes_before.png" /></p></td>
+<td><p><img alt="Sizes after" src="../../_images/Sizes_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section class="rl-type rl-cls" id="buttons">
 <h3>Buttons<a class="headerlink" href="#buttons" title="Link to this heading"></a></h3>
@@ -304,6 +410,19 @@ change.</p>
     <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="drawable.html#withbuttons"><span class="nc">WithButtons</span></a><span class="o">&lt;</span><a href="#buttons"><span class="nc">Buttons</span></a><span class="p">{</span><span class="n">color</span><span class="p">:</span> <span class="n">orange</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="n">shadow</span><span class="p">:</span> <span class="mi">6</span><span class="p">},</span> <a href="drawable.html#button"><span class="nc">Button</span></a><span class="o">&lt;</span><span class="s2">"Wait"</span><span class="p">,</span> <a href="event.html#onclick"><span class="nc">OnClick</span></a><span class="o">&lt;</span><span class="nc">GameWait</span><span class="o">&gt;&gt;&gt;</span>
 </pre></div>
 </div>
+<p>Round the corners and add a shadow.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Buttons before" src="../../_images/Buttons_before.png" /></p></td>
+<td><p><img alt="Buttons after" src="../../_images/Buttons_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
 <section id="themes">
@@ -327,6 +446,19 @@ change.</p>
 </pre></div>
 </div>
 <p>The colors of the whole interface. What you leave out keeps its usual color.</p>
+<p>Switch the game to light text on a dark background.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Colors before" src="../../_images/Colors_before.png" /></p></td>
+<td><p><img alt="Colors after" src="../../_images/Colors_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section class="rl-type rl-cls" id="theme">
 <h3>Theme<a class="headerlink" href="#theme" title="Link to this heading"></a></h3>
@@ -335,6 +467,19 @@ change.</p>
 </pre></div>
 </div>
 <p>What a rule of <code class="docutils literal notranslate"><span class="pre">to_theme</span></code> gives: the colors of a game.</p>
+<p>Switch the game to light text on a dark background.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Theme before" src="../../_images/Theme_before.png" /></p></td>
+<td><p><img alt="Theme after" src="../../_images/Theme_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <section id="methods-of-theme">
 <h4>Methods of Theme<a class="headerlink" href="#methods-of-theme" title="Link to this heading"></a></h4>
 <div class="rl-entry docutils container">
@@ -356,6 +501,19 @@ change.</p>
     <span class="nc">Game</span> <span class="o">-&gt;</span> <a href="#theme"><span class="nc">Theme</span></a><span class="o">&lt;</span><a href="#id2"><span class="nc">Colors</span></a><span class="p">{</span><span class="n">background</span><span class="p">:</span> <span class="n">black</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="n">white</span><span class="p">}</span><span class="o">&gt;</span>
 </pre></div>
 </div>
+<p>Switch the game to light text on a dark background.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="to_theme before" src="../../_images/to_theme_before.png" /></p></td>
+<td><p><img alt="to_theme after" src="../../_images/to_theme_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
 </section>

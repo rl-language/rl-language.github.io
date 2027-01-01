@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=331064df" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -98,11 +98,14 @@
 <li class="toctree-l3"><a class="reference internal" href="call_now.html">ui.call_now</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">ui.play</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#knownactions">KnownActions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sayswhatneedsnoclick">SaysWhatNeedsNoClick</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#hasplayers">HasPlayers</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="screen.html">ui.screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen_layout.html">ui.screen_layout</a></li>
 <li class="toctree-l3"><a class="reference internal" href="show.html">ui.show</a></li>
 <li class="toctree-l3"><a class="reference internal" href="targets.html">ui.targets</a></li>
 </ul>
@@ -118,6 +121,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../random_action.html">random_action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
@@ -159,8 +163,70 @@ the folder <code class="docutils literal notranslate"><span class="pre">entry</s
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">play</span>
 </pre></div>
 </div>
-<p>It also imports <a class="reference internal" href="../action.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">action</span></code></span></a>, <a class="reference internal" href="../algorithms/equal.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">algorithms.equal</span></code></span></a>, <a class="reference internal" href="../algorithms/hash.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">algorithms.hash</span></code></span></a>, <a class="reference internal" href="../enumeration.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enumeration</span></code></span></a>, <a class="reference internal" href="../string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>, <a class="reference internal" href="../serialization/print.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.print</span></code></span></a>, <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="show.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.show</span></code></span></a>.</p>
+<p>It also imports <a class="reference internal" href="../action.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">action</span></code></span></a>, <a class="reference internal" href="../algorithms/equal.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">algorithms.equal</span></code></span></a>, <a class="reference internal" href="../algorithms/hash.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">algorithms.hash</span></code></span></a>, <a class="reference internal" href="../enumeration.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">enumeration</span></code></span></a>, <a class="reference internal" href="../string.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">string</span></code></span></a>, <a class="reference internal" href="../random_action.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">random_action</span></code></span></a>, <a class="reference internal" href="../serialization/print.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">serialization.print</span></code></span></a>, <a class="reference internal" href="../collections/vector.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">collections.vector</span></code></span></a>, <a class="reference internal" href="show.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ui.show</span></code></span></a>.</p>
 <p><a class="reference external" href="https://github.com/rl-language/rlc/blob/master/stdlib/ui/play.rl">Source</a></p>
+<section class="rl-type rl-cls" id="knownactions">
+<h2>KnownActions<a class="headerlink" href="#knownactions" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">cls</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="nc">KnownActions</span><span class="p">:</span>
+    <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">all</span>
+    <span class="c1"># whether `all` is only for the place where the game waits</span>
+    <span class="nc">Bool</span> <span class="n">is_partial</span>
+    <span class="c1"># why the others cannot be listed, and whether there may be others</span>
+    <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">errors</span>
+    <span class="nc">Bool</span> <span class="n">misses_some</span>
+</pre></div>
+</div>
+<p>The actions that a game can be asked about. The place of an action in <code class="docutils literal notranslate"><span class="pre">all</span></code> is its
+number.</p>
+<section id="functions-on-knownactions">
+<h3>Functions on KnownActions<a class="headerlink" href="#functions-on-knownactions" title="Link to this heading"></a></h3>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Groups</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">find_actions</span><span class="p">(</span>
+    <a href="#knownactions"><span class="nc">KnownActions</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">known</span><span class="p">,</span>
+    <a href="../random_action.html#randomactions"><span class="nc">RandomActions</span></a><span class="o">&lt;</span><span class="nc">Groups</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">picker</span><span class="p">,</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">Any</span> <span class="n">validators</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Changes <code class="docutils literal notranslate"><span class="pre">known</span></code> to the actions of the place where the game waits. <code class="docutils literal notranslate"><span class="pre">picker</span></code> can be kept for
+the next time, so that it does not list the same actions again.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">others_text</span><span class="p">(</span><a href="#knownactions"><span class="nc">KnownActions</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">known</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+</pre></div>
+</div>
+<p>Returns what is said of a list of actions when there may be others.</p>
+</div>
+</section>
+</section>
+<section class="rl-type rl-trait" id="sayswhatneedsnoclick">
+<h2>SaysWhatNeedsNoClick<a class="headerlink" href="#sayswhatneedsnoclick" title="Link to this heading"></a></h2>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="nc">SaysWhatNeedsNoClick</span><span class="p">:</span>
+    <span class="kn">fun</span> <span class="n">needs_no_click</span><span class="p">(</span><span class="nc">A</span> <span class="n">action</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>An action that an interface can leave without a click on purpose, as one that is only
+for programs. The interface defines the function:</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-rl notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">needs_no_click</span><span class="p">(</span><span class="nc">AnyGameAction</span> <span class="n">action</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span><span class="p">:</span>
+    <span class="kr">return</span> <span class="n">action</span> <span class="kr">is</span> <span class="nc">GameSkipToEnd</span>
+</pre></div>
+</div>
+<p>The game can leave an automated action off the screen. The rule only affects the coverage check.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="SaysWhatNeedsNoClick before" src="../../_images/SaysWhatNeedsNoClick_before.png" /></p></td>
+<td><p><img alt="SaysWhatNeedsNoClick after" src="../../_images/SaysWhatNeedsNoClick_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
+</section>
 <section class="rl-type rl-trait" id="hasplayers">
 <h2>HasPlayers<a class="headerlink" href="#hasplayers" title="Link to this heading"></a></h2>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">trait</span><span class="o">&lt;</span><span class="nc">G</span><span class="o">&gt;</span> <span class="nc">HasPlayers</span><span class="p">:</span>
@@ -177,6 +243,20 @@ the folder <code class="docutils literal notranslate"><span class="pre">entry</s
 </div>
 <p>Returns the actions of a game with all of their arguments, or none when they are
 too many to list, as with an argument that is an <code class="docutils literal notranslate"><span class="pre">Int</span></code>.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">Groups</span><span class="p">,</span> <span class="nc">Any</span><span class="o">&gt;</span> <span class="n">known_actions</span><span class="p">(</span>
+    <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
+    <span class="nc">A</span> <span class="n">any</span><span class="p">,</span>
+    <span class="nc">Groups</span> <span class="n">groups</span><span class="p">,</span>
+    <span class="nc">Any</span> <span class="n">validators</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <a href="#knownactions"><span class="nc">KnownActions</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Returns the actions of a game with all of their arguments. When they are too many to
+list, as with an argument that is an <code class="docutils literal notranslate"><span class="pre">Int</span></code>, it returns those of the place where the game
+waits: all of the ones that can be listed, and some of the others, if a validator
+has <code class="docutils literal notranslate"><span class="pre">from_random</span></code> for them.</p>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">can_play</span><span class="p">(</span><span class="nc">A</span> <span class="n">action</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
@@ -235,6 +315,12 @@ when a player selects a unit and then the square where it goes.</p>
 </div>
 </div>
 <div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">is_left_out</span><span class="p">(</span><span class="nc">A</span> <span class="n">action</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Bool</span>
+</pre></div>
+</div>
+<p>Whether the interface leaves an action without a click on purpose.</p>
+</div>
+<div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">actions_without_click</span><span class="p">(</span>
     <a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span>
     <span class="nc">G</span> <span class="n">game</span><span class="p">,</span>
@@ -244,7 +330,7 @@ when a player selects a unit and then the square where it goes.</p>
 </pre></div>
 </div>
 <p>Returns the positions in <code class="docutils literal notranslate"><span class="pre">moves</span></code> of the legal actions that no click plays, whatever is
-selected. <code class="docutils literal notranslate"><span class="pre">legal</span></code> are the positions of those that are legal. The screen must have been
+selected, without those that need none. <code class="docutils literal notranslate"><span class="pre">legal</span></code> are the positions of those that are legal. The screen must have been
 shown with <code class="docutils literal notranslate"><span class="pre">finds_after_selecting</span></code>.</p>
 </div>
 <div class="rl-entry docutils container">
@@ -274,13 +360,13 @@ arguments of the clicks depends on what is selected.</p>
 <p>The number of the action of a player, or -1 for chance.</p>
 </div>
 <div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">legal_actions_text</span><span class="p">(</span><span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">moves</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">legal_actions_text</span><span class="p">(</span><span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <a href="#knownactions"><span class="nc">KnownActions</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">known</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
 </pre></div>
 </div>
 <p>Returns the legal actions on the turn of chance, which nobody clicks.</p>
 </div>
 <div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen_text</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">moves</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen_text</span><span class="p">(</span><a href="screen.html#screen"><span class="nc">Screen</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">screen</span><span class="p">,</span> <span class="nc">G</span> <span class="n">game</span><span class="p">,</span> <a href="#knownactions"><span class="nc">KnownActions</span></a><span class="o">&lt;</span><span class="nc">A</span><span class="o">&gt;</span> <span class="n">known</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
 </pre></div>
 </div>
 <p>Returns the text of the screen, with the legal actions that no click plays.</p>

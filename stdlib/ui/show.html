@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=efe4656f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=331064df" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="ui.targets" href="targets.html" />
-    <link rel="prev" title="ui.screen" href="screen.html" /> 
+    <link rel="prev" title="ui.screen_layout" href="screen_layout.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -99,6 +99,7 @@
 <li class="toctree-l3"><a class="reference internal" href="pending_events.html">ui.pending_events</a></li>
 <li class="toctree-l3"><a class="reference internal" href="play.html">ui.play</a></li>
 <li class="toctree-l3"><a class="reference internal" href="screen.html">ui.screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen_layout.html">ui.screen_layout</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">ui.show</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#showable">Showable</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#texts">Texts</a></li>
@@ -129,6 +130,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../none.html">none</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../observation.html">observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../python.html">python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../random_action.html">random_action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../range.html">range</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../rng.html">rng</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../string.html">string</a></li>
@@ -174,6 +176,19 @@ contains it:</p>
 <span class="n">walk</span> <span class="mi">2</span><span class="p">:</span> <span class="n">give</span> <span class="n">a</span> <span class="n">place</span> <span class="kr">in</span> <span class="n">the</span> <span class="n">window</span> <span class="n">to</span> <span class="n">each</span> <span class="n">box</span><span class="p">,</span> <span class="n">from</span> <span class="n">the</span> <span class="n">outermost</span>
 </pre></div>
 </div>
+<p>Changing the container rearranges the same child boxes.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="show before" src="../../_images/show_before.png" /></p></td>
+<td><p><img alt="show after" src="../../_images/show_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <p>The text of a <code class="docutils literal notranslate"><span class="pre">Screen</span></code> has a line for each widget, with its place, its size, and
 what a click does:</p>
 <p><strong>Example:</strong></p>
@@ -183,6 +198,19 @@ what a click does:</p>
     <span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <a href="drawable.html#switch"><span class="nc">Switch</span></a> <span class="o">&gt;</span> <a href="drawable.html#square"><span class="nc">Square</span></a>  <span class="mi">78</span><span class="p">,</span><span class="mi">34</span> <span class="n">64x64</span>  <span class="n">target</span> <span class="mi">1</span><span class="p">:</span> <span class="nc">GameMark</span> <span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
 </pre></div>
 </div>
+<p>Legal targets gain a green outline. Occupied cells stay unmarked.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="show before" src="../../_images/show2_before.png" /></p></td>
+<td><p><img alt="show after" src="../../_images/show2_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="n">ui</span><span class="p">.</span><span class="n">show</span>
 </pre></div>
 </div>
@@ -206,6 +234,19 @@ is the name of the widget.</p>
     <span class="kr">return</span> <span class="l">true</span>
 </pre></div>
 </div>
+<p>A bar with a value of seven out of ten, illustrated with two rectangles.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="Showable before" src="../../_images/Showable_before.png" /></p></td>
+<td><p><img alt="Showable after" src="../../_images/Showable_after.png" /></p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="texts">
 <h2>Texts<a class="headerlink" href="#texts" title="Link to this heading"></a></h2>
@@ -246,6 +287,12 @@ names of types start with a capital letter.</p>
 </pre></div>
 </div>
 <p>The text of a value, as a <code class="docutils literal notranslate"><span class="pre">Label</span></code> writes it.</p>
+</div>
+<div class="rl-entry docutils container">
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">V</span><span class="o">&gt;</span> <span class="n">value_length</span><span class="p">(</span><span class="nc">V</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">Int</span>
+</pre></div>
+</div>
+<p>How many characters <code class="docutils literal notranslate"><span class="pre">value_text</span></code> returns. It makes no copy of a <code class="docutils literal notranslate"><span class="pre">String</span></code>.</p>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">quoted_text</span><span class="p">(</span><a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../string.html#id1"><span class="nc">String</span></a>
@@ -515,11 +562,11 @@ large as that one.</p>
 </div>
 </div>
 <div class="rl-entry docutils container">
-<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">text_lines</span><span class="p">(</span><a href="screen_layout.html#widgetsizes"><span class="nc">WidgetSizes</span></a> <span class="n">look</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">width</span><span class="p">)</span> <span class="o">-&gt;</span> <a href="../collections/vector.html#vector"><span class="nc">Vector</span></a><span class="o">&lt;</span><a href="../string.html#id1"><span class="nc">String</span></a><span class="o">&gt;</span>
+<div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span> <span class="n">size_paragraph</span><span class="p">(</span><a href="screen_layout.html#screenlayout"><span class="nc">ScreenLayout</span></a> <span class="n">boxes</span><span class="p">,</span> <a href="../string.html#id1"><span class="nc">String</span></a> <span class="n">text</span><span class="p">,</span> <span class="nc">Int</span> <span class="n">width</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The lines of a text that continues on the next one after <code class="docutils literal notranslate"><span class="pre">width</span></code> pixels. It is only
-cut between two words.</p>
+<p>Gives to the current box the size of a text that continues on the next line after
+<code class="docutils literal notranslate"><span class="pre">width</span></code> pixels. It is only cut between two words.</p>
 </div>
 <div class="rl-entry docutils container">
 <div class="highlight-rlc notranslate"><div class="highlight"><pre><span></span><span class="kn">fun</span><span class="o">&lt;</span><span class="nc">G</span><span class="p">,</span> <span class="nc">A</span><span class="p">,</span> <span class="nc">V</span><span class="p">,</span> <span class="nc">C</span><span class="p">,</span> <span class="nc">P</span><span class="o">&gt;</span> <span class="n">show</span><span class="p">(</span>
@@ -1558,7 +1605,7 @@ nothing can be clicked, so there it only returns.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="screen.html" class="btn btn-neutral float-left" title="ui.screen" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="screen_layout.html" class="btn btn-neutral float-left" title="ui.screen_layout" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="targets.html" class="btn btn-neutral float-right" title="ui.targets" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
